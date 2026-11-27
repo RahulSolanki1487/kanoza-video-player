@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<title>Kinora desktop player with folder playlist</title>
+
+<style>
+body{margin:0}
+a{color:inherit}
+button,input{font-family:inherit}
+</style></head>
+<body data-rendered="1">
+
+
+<div style="width: 1280px; height: 900px; box-sizing: border-box; padding: 32px; background: #ffffff; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #212529; font-size: 16px; display: flex; gap: 24px; align-items: flex-start">
+
+<div style="flex: 2 1 0; min-width: 0; border: 1px solid #dee2e6; border-radius: 6px; overflow: hidden; background: #ffffff">
+<div style="aspect-ratio: 16 / 9; background: #212529; position: relative; display: flex; align-items: center; justify-content: center">
+<span style="position: absolute; top: 12px; left: 16px; color: #adb5bd; font-size: 13px">Video frame</span>
+<button aria-label="Play" style="width: 72px; height: 72px; border-radius: 50%; border: 0; background: #0d6efd; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3v10l8-5z"></path></svg></button>
+</div>
+<div style="background: #f8f9fa; border-top: 1px solid #dee2e6; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; height: 16px; display: flex; align-items: center" aria-label="Seek bar">
+<div style="position: absolute; left: 0; right: 0; height: 6px; border-radius: 3px; background: #dee2e6"></div>
+<div style="position: absolute; left: 0; width: 52%; height: 6px; border-radius: 3px; background: #ced4da"></div>
+<div style="position: absolute; left: 0; width: 30%; height: 6px; border-radius: 3px; background: #0d6efd"></div>
+<div style="position: absolute; left: calc(30% - 8px); width: 16px; height: 16px; border-radius: 50%; background: #0d6efd"></div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<div style="display: flex; gap: 4px">
+<button aria-label="Previous video" style="width: 38px; height: 36px; border: 1px solid #dee2e6; border-radius: 6px; background: #ffffff; color: #212529; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 3h2v10H3zM13 3v10L6 8z"></path></svg></button>
+<button aria-label="Pause" style="width: 42px; height: 36px; border: 1px solid #0d6efd; border-radius: 6px; background: #0d6efd; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"></path></svg></button>
+<button aria-label="Next video" style="width: 38px; height: 36px; border: 1px solid #dee2e6; border-radius: 6px; background: #ffffff; color: #212529; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11 3h2v10h-2zM3 3v10l7-5z"></path></svg></button>
+</div>
+<button aria-label="Mute" style="width: 38px; height: 36px; border: 1px solid #dee2e6; border-radius: 6px; background: #ffffff; color: #212529; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z" fill="currentColor"></path><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4"></path></svg></button>
+<div style="width: 84px; height: 6px; border-radius: 3px; background: #dee2e6"><div style="width: 70%; height: 6px; border-radius: 3px; background: #0d6efd"></div></div>
+<span style="font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; margin-left: 6px">3:42 / 12:15</span>
+<div style="margin-left: auto; display: flex; gap: 8px">
+<button style="height: 36px; padding: 0 12px; border: 1px solid #dee2e6; border-radius: 6px; background: #ffffff; color: #212529; font-size: 14px; display: flex; align-items: center; gap: 6px">Auto (720p)<svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 6l5 5 5-5z"></path></svg></button>
+<button style="height: 36px; padding: 0 12px; border: 1px solid #dee2e6; border-radius: 6px; background: #ffffff; color: #212529; font-size: 14px">1×</button>
+<button aria-label="Captions" style="height: 36px; padding: 0 10px; border: 1px solid #dee2e6; border-radius: 6px; background: #ffffff; color: #212529; font-size: 13px; font-weight: 600">CC</button>
+<button aria-label="Fullscreen" style="width: 38px; height: 36px; border: 1px solid #dee2e6; border-radius: 6px; background: #ffffff; color: #212529; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"></path></svg></button>
+</div>
+</div>
+</div>
+<div style="padding: 16px 20px 20px">
+<h1 style="margin: 0 0 4px; font-size: 20px; font-weight: 500">02 · Account setup</h1>
+<p style="margin: 0; font-size: 14px; color: #6c757d">projects/onboarding/02-account-setup/master.m3u8 · HLS adaptive · 12:15</p>
+</div>
+</div>
+
+<div style="flex: 1 1 0; min-width: 0; border: 1px solid #dee2e6; border-radius: 6px; overflow: hidden; background: #ffffff; display: flex; flex-direction: column">
+<div style="padding: 12px 16px; background: #f8f9fa; border-bottom: 1px solid #dee2e6; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Onboarding videos</h2>
+<span style="font-size: 13px; color: #6c757d">24 videos</span>
+</div>
+<nav aria-label="Folder" style="font-size: 13px; color: #6c757d">projects / <span style="color: #212529">onboarding</span></nav>
+<div style="display: flex; gap: 8px">
+<label style="flex: 1; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Search videos</span><input placeholder="Search this folder" style="flex: 1 1 0%; min-width: 0px; height: 34px; box-sizing: border-box; padding: 4px 10px; border: 1px solid rgb(222, 226, 230); border-radius: 6px; background: rgb(255, 255, 255); color: rgb(33, 37, 41); font-size: 14px;"></label>
+<button style="height: 34px; padding: 0 10px; border: 1px solid #dee2e6; border-radius: 6px; background: #ffffff; color: #212529; font-size: 14px; display: flex; align-items: center; gap: 6px">Name<svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 6l5 5 5-5z"></path></svg></button>
+</div>
+</div>
+<div>
+
+<button style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; cursor: pointer; background: #ffffff; color: #212529;">
+<div style="width: 80px; height: 45px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">3:12</span></div>
+<div style="flex: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">01 · Welcome to the platform</span>
+<span style="font-size: 12px; color: #6c757d">HLS · Adaptive</span>
+</div>
+
+
+</button>
+
+<button style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; cursor: pointer; background: #0d6efd; color: #ffffff;">
+<div style="width: 80px; height: 45px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">12:15</span></div>
+<div style="flex: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">02 · Account setup</span>
+<span style="font-size: 12px; color: #ffffff">Now playing · HLS</span>
+</div>
+
+
+</button>
+
+<button style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; cursor: pointer; background: #ffffff; color: #212529;">
+<div style="width: 80px; height: 45px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">8:40</span></div>
+<div style="flex: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">03 · Creating your first project</span>
+<span style="font-size: 12px; color: #6c757d">HLS · Adaptive</span>
+</div>
+
+
+</button>
+
+<button style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; cursor: pointer; background: #ffffff; color: #212529;">
+<div style="width: 80px; height: 45px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">5:05</span></div>
+<div style="flex: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">04 · Inviting your team</span>
+<span style="font-size: 12px; color: #6c757d">MP4</span>
+</div>
+
+
+</button>
+
+<button style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; cursor: pointer; background: #ffffff; color: #212529;">
+<div style="width: 80px; height: 45px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">9:58</span></div>
+<div style="flex: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">05 · Roles and permissions</span>
+<span style="font-size: 12px; color: #6c757d">HLS · Adaptive</span>
+</div>
+
+
+</button>
+
+<button style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; cursor: pointer; background: #ffffff; color: #212529;">
+<div style="width: 80px; height: 45px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">6:21</span></div>
+<div style="flex: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">06 · Uploading media</span>
+<span style="font-size: 12px; color: #6c757d">HLS · Adaptive</span>
+</div>
+
+
+</button>
+
+<button style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; cursor: pointer; background: #ffffff; color: #212529;">
+<div style="width: 80px; height: 45px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">7:44</span></div>
+<div style="flex: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">07 · Field demo (raw upload)</span>
+<span style="font-size: 12px; color: #6c757d">AVI</span>
+</div>
+<span style="flex: none; background: #ffc107; color: #000; font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 4px">Needs conversion</span>
+
+</button>
+
+<button style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; cursor: pointer; background: #ffffff; color: #212529;">
+<div style="width: 80px; height: 45px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">11:02</span></div>
+<div style="flex: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">08 · Reports and exports</span>
+<span style="font-size: 12px; color: #6c757d">HLS · Adaptive</span>
+</div>
+
+
+</button>
+
+<button style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; cursor: pointer; background: #ffffff; color: #212529;">
+<div style="width: 80px; height: 45px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">4:47</span></div>
+<div style="flex: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">09 · Billing basics</span>
+<span style="font-size: 12px; color: #6c757d">MP4</span>
+</div>
+
+
+</button>
+
+<button style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; cursor: pointer; background: #ffffff; color: #212529;">
+<div style="width: 80px; height: 45px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">2:30</span></div>
+<div style="flex: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">10 · Getting help</span>
+<span style="font-size: 12px; color: #6c757d">WebM</span>
+</div>
+
+
+</button>
+
+</div>
+<div style="margin-top: auto; padding: 10px 16px; border-top: 1px solid #dee2e6; display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 13px; color: #6c757d">1–10 of 24</span>
+<nav aria-label="Playlist pages" style="display: flex; gap: 4px; font-size: 14px">
+<a href="#" aria-label="Previous page" style="padding: 4px 10px; border: 1px solid #dee2e6; border-radius: 6px; color: #6c757d; text-decoration: none">‹</a>
+<a href="#" aria-current="page" style="padding: 4px 10px; border: 1px solid #0d6efd; border-radius: 6px; background: #0d6efd; color: #ffffff; text-decoration: none">1</a>
+<a href="#" style="padding: 4px 10px; border: 1px solid #dee2e6; border-radius: 6px; color: #0d6efd; text-decoration: none">2</a>
+<a href="#" style="padding: 4px 10px; border: 1px solid #dee2e6; border-radius: 6px; color: #0d6efd; text-decoration: none">3</a>
+<a href="#" aria-label="Next page" style="padding: 4px 10px; border: 1px solid #dee2e6; border-radius: 6px; color: #0d6efd; text-decoration: none">›</a>
+</nav>
+</div>
+</div>
+
+</div>
+
+
+
+
+</body></html>
