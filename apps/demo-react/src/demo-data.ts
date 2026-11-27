@@ -10,6 +10,8 @@ export const vodItems: PlaylistItem[] = [
   { id: 'flower', title: 'Flower with captions (MP4)', src: FLOWER, durationSec: 29, tracks: [{ src: VTT, label: 'English', lang: 'en', default: true }, { src: VTT, label: 'Español', lang: 'es' }] },
   { id: 'avi', title: 'Field demo (raw)', src: 'https://example.com/field-demo.avi', durationSec: 464, playable: false },
   { id: 'rtmp', title: 'Camera 1 (RTMP)', src: 'rtmp://example.com/live/cam1' },
+  // Extra rows so paging (10 per page) can be tried in the local-array mode.
+  ...Array.from({ length: 8 }, (_, i): PlaylistItem => ({ id: `extra-${i + 1}`, title: `Extra video ${i + 1}`, src: FLOWER, durationSec: 29 })),
 ];
 
 /** The live design: a stream that is live, one reconnecting and one that ended. */

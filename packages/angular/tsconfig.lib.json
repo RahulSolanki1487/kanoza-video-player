@@ -1,5 +1,6 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": { "noEmit": false, "outDir": "./out-tsc/lib", "declaration": true, "declarationMap": true, "types": [] },
-  "exclude": ["**/*.spec.ts"]
+  "include": ["src"],
+  "exclude": ["**/*.spec.ts", "test"]
 }

@@ -7,8 +7,9 @@
     "moduleResolution": "bundler",
     "verbatimModuleSyntax": false,
     "isolatedModules": false,
-    "noEmit": true
+    "noEmit": true,
+    "types": ["vitest/globals"]
   },
   "angularCompilerOptions": { "strictTemplates": true, "strictInjectionParameters": true },
-  "include": ["src"]
+  "include": ["src", "test"]
 }
