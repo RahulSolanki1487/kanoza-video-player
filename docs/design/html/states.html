@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<title>Kinora player states</title>
+
+<style>
+body{margin:0}
+a{color:#0d6efd}a:hover{color:#0a58ca}
+button{font-family:inherit}
+</style></head>
+<body data-rendered="1">
+
+
+<div style="width: 1280px; height: 800px; box-sizing: border-box; padding: 32px; background: #fff; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #212529; font-size: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; align-content: start">
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Loading / buffering</h2>
+<div style="border: 1px solid #dee2e6; border-radius: 6px; overflow: hidden">
+<div style="aspect-ratio: 16 / 9; background: #212529; display: flex; align-items: center; justify-content: center">
+<div role="status" aria-label="Loading" style="width: 40px; height: 40px; box-sizing: border-box; border: 4px solid #fff; border-right-color: transparent; border-radius: 50%"></div>
+</div>
+<div style="background: #f8f9fa; border-top: 1px solid #dee2e6; padding: 8px 10px; display: flex; align-items: center; gap: 8px">
+<button aria-label="Pause" style="width: 38px; height: 34px; border: 1px solid #0d6efd; border-radius: 6px; background: #0d6efd; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"></path></svg></button>
+<span style="font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px">0:48 / 8:40</span>
+<span style="margin-left: auto; font-size: 13px; color: #6c757d">Buffering…</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Unsupported format</h2>
+<div style="border: 1px solid #dee2e6; border-radius: 6px; overflow: hidden">
+<div style="aspect-ratio: 16 / 9; background: #212529; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
+<div role="alert" style="background: #fff3cd; border: 1px solid #ffe69c; color: #664d03; border-radius: 6px; padding: 12px 14px; font-size: 13px; line-height: 1.45; display: flex; flex-direction: column; gap: 8px">
+<strong style="font-size: 14px">This video can't play in this browser</strong>
+<span>“Field demo.avi” is an AVI file. Convert it to MP4 (H.264) or HLS to play it here.</span>
+<button style="align-self: flex-start; height: 32px; padding: 0 12px; border: 1px solid #664d03; border-radius: 6px; background: transparent; color: #664d03; font-size: 13px">Play next video</button>
+</div>
+</div>
+<div style="background: #f8f9fa; border-top: 1px solid #dee2e6; padding: 8px 10px; display: flex; align-items: center; gap: 8px; opacity: .55">
+<button aria-label="Play" disabled="" style="width: 38px; height: 34px; border: 1px solid #dee2e6; border-radius: 6px; background: #fff; color: #212529; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3v10l8-5z"></path></svg></button>
+<span style="font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px">0:00 / --:--</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Network error</h2>
+<div style="border: 1px solid #dee2e6; border-radius: 6px; overflow: hidden">
+<div style="aspect-ratio: 16 / 9; background: #212529; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
+<div role="alert" style="background: #f8d7da; border: 1px solid #f1aeb5; color: #58151c; border-radius: 6px; padding: 12px 14px; font-size: 13px; line-height: 1.45; display: flex; flex-direction: column; gap: 8px">
+<strong style="font-size: 14px">Couldn't load this video</strong>
+<span>Check your connection. Retried 3 times.</span>
+<button style="align-self: flex-start; height: 32px; padding: 0 12px; border: 0; border-radius: 6px; background: #dc3545; color: #fff; font-size: 13px">Try again</button>
+</div>
+</div>
+<div style="background: #f8f9fa; border-top: 1px solid #dee2e6; padding: 8px 10px; display: flex; align-items: center; gap: 8px; opacity: .55">
+<button aria-label="Play" disabled="" style="width: 38px; height: 34px; border: 1px solid #dee2e6; border-radius: 6px; background: #fff; color: #212529; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3v10l8-5z"></path></svg></button>
+<span style="font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px">2:10 / 9:58</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">RTMP link (not in v1)</h2>
+<div style="border: 1px solid #dee2e6; border-radius: 6px; overflow: hidden">
+<div style="aspect-ratio: 16 / 9; background: #212529; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
+<div role="alert" style="background: #e2e3e5; border: 1px solid #c4c8cb; color: #2b2f32; border-radius: 6px; padding: 12px 14px; font-size: 13px; line-height: 1.45; display: flex; flex-direction: column; gap: 6px">
+<strong style="font-size: 14px">RTMP streams aren't supported yet</strong>
+<span>Use an HLS (.m3u8) or DASH (.mpd) link for this stream. RTMP support is planned for v2.</span>
+</div>
+</div>
+<div style="background: #f8f9fa; border-top: 1px solid #dee2e6; padding: 8px 10px; display: flex; align-items: center; gap: 8px; opacity: .55">
+<button aria-label="Play" disabled="" style="width: 38px; height: 34px; border: 1px solid #dee2e6; border-radius: 6px; background: #fff; color: #212529; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3v10l8-5z"></path></svg></button>
+<span style="font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px">rtmp://…/live/cam1</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Private link expired</h2>
+<div style="border: 1px solid #dee2e6; border-radius: 6px; overflow: hidden">
+<div style="aspect-ratio: 16 / 9; background: #212529; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px">
+<div role="status" aria-label="Refreshing" style="width: 32px; height: 32px; box-sizing: border-box; border: 3px solid #fff; border-right-color: transparent; border-radius: 50%"></div>
+<span style="color: #fff; font-size: 14px">Refreshing access…</span>
+<span style="color: #ced4da; font-size: 12px">Resumes at 6:02</span>
+</div>
+<div style="background: #f8f9fa; border-top: 1px solid #dee2e6; padding: 8px 10px; display: flex; align-items: center; gap: 8px">
+<button aria-label="Pause" style="width: 38px; height: 34px; border: 1px solid #0d6efd; border-radius: 6px; background: #0d6efd; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"></path></svg></button>
+<span style="font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px">6:02 / 11:02</span>
+<span style="margin-left: auto; font-size: 12px; color: #6c757d">Signed URL mode</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Empty folder (playlist)</h2>
+<div style="border: 1px solid #dee2e6; border-radius: 6px; overflow: hidden">
+<div style="padding: 12px 16px; background: #f8f9fa; border-bottom: 1px solid #dee2e6; display: flex; align-items: baseline; justify-content: space-between">
+<span style="font-size: 15px; font-weight: 600">Q4 recordings</span>
+<span style="font-size: 13px; color: #6c757d">0 videos</span>
+</div>
+<div style="padding: 40px 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<svg width="40" height="40" viewBox="0 0 16 16" fill="none" stroke="#6c757d" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 4.5v8h13v-7H8L6.5 4H1.5z"></path></svg>
+<strong style="font-size: 15px">No videos in this folder</strong>
+<span style="font-size: 13px; color: #6c757d">Files you upload to recordings/q4/ will show here.</span>
+<button style="margin-top: 4px; height: 34px; padding: 0 12px; border: 1px solid #0d6efd; border-radius: 6px; background: #fff; color: #0d6efd; font-size: 13px">Refresh</button>
+</div>
+</div>
+</section>
+
+</div>
+
+
+
+
+</body></html>

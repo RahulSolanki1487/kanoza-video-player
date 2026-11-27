@@ -1,0 +1,35 @@
+{
+  "name": "@kinora/player",
+  "version": "0.1.0",
+  "description": "Kinora adaptive video player web component (<kinora-player>).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": ["./src/define.ts", "./dist/define.js"],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./define": { "types": "./dist/define.d.ts", "import": "./dist/define.js" }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "lit": "^3.3.0"
+  },
+  "peerDependencies": {
+    "hls.js": "~1.7.4"
+  },
+  "peerDependenciesMeta": {
+    "hls.js": { "optional": true }
+  },
+  "devDependencies": {
+    "hls.js": "~1.7.4",
+    "jsdom": "^26.1.0",
+    "vitest": "^3.2.4"
+  }
+}

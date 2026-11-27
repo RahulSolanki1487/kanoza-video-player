@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<title>Kinora mobile player with stacked playlist</title>
+
+<style>
+body{margin:0}
+a{color:#0d6efd}a:hover{color:#0a58ca}
+button{font-family:inherit}
+</style></head>
+<body data-rendered="1">
+
+
+<div style="width: 390px; height: 1400px; box-sizing: border-box; background: #fff; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #212529; font-size: 16px; display: flex; flex-direction: column">
+
+<div style="aspect-ratio: 16 / 9; background: #212529; position: relative; display: flex; align-items: center; justify-content: center">
+<span style="position: absolute; top: 10px; left: 12px; color: #adb5bd; font-size: 12px">Video frame</span>
+<button aria-label="Play" style="width: 60px; height: 60px; border-radius: 50%; border: 0; background: #0d6efd; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3v10l8-5z"></path></svg></button>
+</div>
+
+<div style="background: #f8f9fa; border-bottom: 1px solid #dee2e6; padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 6px">
+<div style="position: relative; height: 20px; display: flex; align-items: center" aria-label="Seek bar">
+<div style="position: absolute; left: 0; right: 0; height: 6px; border-radius: 3px; background: #dee2e6"></div>
+<div style="position: absolute; left: 0; width: 52%; height: 6px; border-radius: 3px; background: #ced4da"></div>
+<div style="position: absolute; left: 0; width: 30%; height: 6px; border-radius: 3px; background: #0d6efd"></div>
+<div style="position: absolute; left: calc(30% - 10px); width: 20px; height: 20px; border-radius: 50%; background: #0d6efd"></div>
+</div>
+<div style="display: flex; align-items: center; gap: 4px">
+<button aria-label="Pause" style="width: 44px; height: 44px; border: 0; border-radius: 6px; background: #0d6efd; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"></path></svg></button>
+<button aria-label="Next video" style="width: 44px; height: 44px; border: 0; background: transparent; color: #212529; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11 3h2v10h-2zM3 3v10l7-5z"></path></svg></button>
+<button aria-label="Mute" style="width: 44px; height: 44px; border: 0; background: transparent; color: #212529; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z" fill="currentColor"></path><path d="M11 5.5a3.5 3.5 0 0 1 0 5"></path></svg></button>
+<span style="font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px">3:42 / 12:15</span>
+<button aria-label="Settings: quality and speed" style="margin-left: auto; width: 44px; height: 44px; border: 0; background: transparent; color: #212529; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 4h7M12 4h2M2 12h2M7 12h7M2 8h3M8 8h6"></path><circle cx="10.5" cy="4" r="1.5"></circle><circle cx="5.5" cy="12" r="1.5"></circle><circle cx="6.5" cy="8" r="1.5"></circle></svg></button>
+<button aria-label="Fullscreen" style="width: 44px; height: 44px; border: 0; background: transparent; color: #212529; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"></path></svg></button>
+</div>
+</div>
+
+<div style="padding: 14px 16px 12px; border-bottom: 1px solid #dee2e6">
+<h1 style="margin: 0 0 2px; font-size: 18px; font-weight: 500">02 · Account setup</h1>
+<p style="margin: 0; font-size: 13px; color: #6c757d">HLS adaptive · Auto (480p) · 12:15</p>
+</div>
+
+<div style="padding: 12px 16px; background: #f8f9fa; border-bottom: 1px solid #dee2e6; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Onboarding videos</h2>
+<span style="font-size: 13px; color: #6c757d">24 videos</span>
+</div>
+<label style="display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Search videos</span><input placeholder="Search this folder" style="flex: 1 1 0%; min-width: 0px; height: 44px; box-sizing: border-box; padding: 6px 12px; border: 1px solid rgb(222, 226, 230); border-radius: 6px; font-size: 16px; font-family: inherit;"></label>
+</div>
+
+<div>
+
+<button style="width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 10px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; background: #fff; color: #212529;">
+<div style="width: 96px; height: 54px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">3:12</span></div>
+<div style="min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: 500">01 · Welcome to the platform</span>
+<span style="font-size: 13px; color: #6c757d">HLS · Adaptive</span>
+
+</div>
+</button>
+
+<button style="width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 10px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; background: #0d6efd; color: #fff;">
+<div style="width: 96px; height: 54px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">12:15</span></div>
+<div style="min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: 500">02 · Account setup</span>
+<span style="font-size: 13px; color: #fff">Now playing</span>
+
+</div>
+</button>
+
+<button style="width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 10px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; background: #fff; color: #212529;">
+<div style="width: 96px; height: 54px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">8:40</span></div>
+<div style="min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: 500">03 · Creating your first project</span>
+<span style="font-size: 13px; color: #6c757d">HLS · Adaptive</span>
+
+</div>
+</button>
+
+<button style="width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 10px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; background: #fff; color: #212529;">
+<div style="width: 96px; height: 54px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">5:05</span></div>
+<div style="min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: 500">04 · Inviting your team</span>
+<span style="font-size: 13px; color: #6c757d">MP4</span>
+
+</div>
+</button>
+
+<button style="width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 10px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; background: #fff; color: #212529;">
+<div style="width: 96px; height: 54px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">9:58</span></div>
+<div style="min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: 500">05 · Roles and permissions</span>
+<span style="font-size: 13px; color: #6c757d">HLS · Adaptive</span>
+
+</div>
+</button>
+
+<button style="width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 10px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; background: #fff; color: #212529;">
+<div style="width: 96px; height: 54px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">6:21</span></div>
+<div style="min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: 500">06 · Uploading media</span>
+<span style="font-size: 13px; color: #6c757d">HLS · Adaptive</span>
+
+</div>
+</button>
+
+<button style="width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 10px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; background: #fff; color: #212529;">
+<div style="width: 96px; height: 54px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">7:44</span></div>
+<div style="min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: 500">07 · Field demo (raw upload)</span>
+<span style="font-size: 13px; color: #6c757d">AVI</span>
+<span style="align-self: flex-start; background: #ffc107; color: #000; font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 4px">Needs conversion</span>
+</div>
+</button>
+
+<button style="width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 10px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; background: #fff; color: #212529;">
+<div style="width: 96px; height: 54px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">11:02</span></div>
+<div style="min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: 500">08 · Reports and exports</span>
+<span style="font-size: 13px; color: #6c757d">HLS · Adaptive</span>
+
+</div>
+</button>
+
+<button style="width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 10px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; background: #fff; color: #212529;">
+<div style="width: 96px; height: 54px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">4:47</span></div>
+<div style="min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: 500">09 · Billing basics</span>
+<span style="font-size: 13px; color: #6c757d">MP4</span>
+
+</div>
+</button>
+
+<button style="width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 10px 16px; border: 0; border-bottom: 1px solid #dee2e6; font-family: inherit; background: #fff; color: #212529;">
+<div style="width: 96px; height: 54px; border-radius: 4px; background: #343a40; position: relative; flex: none"><span style="position: absolute; right: 3px; bottom: 3px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 0 4px; border-radius: 3px">2:30</span></div>
+<div style="min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: 500">10 · Getting help</span>
+<span style="font-size: 13px; color: #6c757d">WebM</span>
+
+</div>
+</button>
+
+</div>
+
+<div style="padding: 14px 16px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<nav aria-label="Playlist pages" style="display: flex">
+<a href="#" aria-label="Previous page" style="min-width: 44px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid #dee2e6; border-radius: 6px 0 0 6px; color: #6c757d; text-decoration: none">‹</a>
+<a href="#" aria-current="page" style="min-width: 44px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid #0d6efd; background: #0d6efd; color: #fff; text-decoration: none">1</a>
+<a href="#" style="min-width: 44px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid #dee2e6; border-left: 0; text-decoration: none">2</a>
+<a href="#" style="min-width: 44px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid #dee2e6; border-left: 0; text-decoration: none">3</a>
+<a href="#" aria-label="Next page" style="min-width: 44px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid #dee2e6; border-left: 0; border-radius: 0 6px 6px 0; text-decoration: none">›</a>
+</nav>
+<span style="font-size: 13px; color: #6c757d">1–10 of 24</span>
+</div>
+
+</div>
+
+
+
+
+</body></html>

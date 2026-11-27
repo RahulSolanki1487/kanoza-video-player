@@ -1,0 +1,163 @@
+# Kinora v1 — Delivery Plan
+
+As of 27 Nov 2026 · Owner: Rahul
+
+Kinora v1 ships in five phases over about 8 weeks with one developer and Claude. Each phase ends with a gate: working code in the demo app, tests passing, and a check against the approved designs in [`docs/design/`](design/README.md).
+
+> This file is the source of truth for the plan. Tick items here in PRs as they land. (Drafted in the doc [Kinora v1 — Delivery Plan](https://claude.ai/artifact/DxcR5Rfa7P1XK5WsPVtCNs).)
+
+## At a glance
+
+```mermaid
+flowchart LR
+  P0["Phase 0<br/>Done<br/>Setup, design"]:::done --> P1["Phase 1<br/>Week 1–2<br/>Core player"]
+  P1 -->|Gate 1| P2["Phase 2<br/>Week 3–4<br/>Folder playlist"]
+  P2 -->|Gate 2| P3["Phase 3<br/>Week 5–6<br/>Full coverage"]
+  P3 -->|Gate 3| P4["Phase 4<br/>Week 7–8<br/>Hardening"]
+  P4 -->|v1.0 on npm| V2["v2<br/>After 1.0<br/>RTMP live"]:::later
+  classDef done fill:#d1e7dd,stroke:#198754;
+  classDef later stroke-dasharray: 4 4;
+```
+
+Each gate means: you try the demo, and the next phase starts only when it passes. Weeks assume one developer working with Claude, with no fixed deadline.
+
+## Phase 0 — Foundation (done)
+
+The research, design and repo setup are finished, on branch `feat/phase-1-core`.
+
+- [x] Research and architecture doc, with RTMP moved to v2 ([architecture.md](architecture.md))
+- [x] Name chosen (Kinora); repo `kinora-video-player`; Apache-2.0 license
+- [x] Screen designs approved and saved in `docs/design/` (desktop, mobile, live, website, states, theming)
+- [x] Monorepo with npm workspaces and shared TypeScript config
+- [ ] Move the CI workflow and PR template from `docs/setup/github/` into `.github/` (see the README there)
+- [x] Decision records 0001–0004 in [`docs/adr/`](adr/README.md)
+- [ ] Push the branch and open the first PR
+- [ ] Create the free `@kinora` organization on npm, to reserve the package names
+
+## Phase 1 — Core player (week 1–2)
+
+**Goal:** a working `<kinora-player>` that plays MP4/WebM and HLS, with the approved Bootstrap UI, theming and a local playlist, usable from plain HTML and React.
+
+**Deliverables**
+
+- [x] Lit element rendered in light DOM, so the host site's Bootstrap theme applies
+- [x] Engines: native `<video>` and hls.js (loaded only when a `.m3u8` plays), with automatic quality switching, a size cap and a data-saver cap
+- [x] Control bar: play/pause, previous/next, seek, volume, time, quality menu, speed menu, captions, fullscreen
+- [x] Theming: 10 `--kinora-*` CSS variables that fall back to Bootstrap's, `theme="light | dark | auto"`, and white or black text on the accent, whichever is more readable
+- [x] Playlist panel: 10 per page, numbered pages, search, `hide-thumbnails`, "Needs conversion" badge, using a playlist from a local array (`StaticProvider`)
+- [x] States: buffering, unsupported format, network error with retry, RTMP "not in v1" message, empty folder
+- [x] Basic live HLS: LIVE badge, "behind live" readout, Go live button
+- [x] Keyboard shortcuts: Space/K, ←/→, ↑/↓, M, F, N/P
+- [x] Unit tests for source detection, engine choice, formatting, theme contrast and the playlist sources
+- [x] `npm install`, type-check and build pass on your machine
+- [x] `@kinora/react` wrapper with typed props and events
+- [x] React demo app with sample HLS, MP4, an RTMP link (to show the message) and a playlist
+- [x] README with quick start and theming guide
+
+**Exit criteria (gate)**
+
+- The demo plays the Mux and Apple HLS test streams and the Google sample MP4 in Chrome, Firefox, Safari and on an iPhone.
+- The quality menu shows the stream's levels and switches between them; with Auto, quality drops when DevTools throttles the network to Slow 4G.
+- Desktop, mobile and states screens match `docs/design/`.
+- `npm test` and `npm run typecheck` pass in CI.
+
+## Phase 2 — Folder playlist from cloud storage (week 3–4)
+
+**Goal:** point the player at a folder in S3, Azure Blob or Google Cloud Storage and get the 10-per-page list, with public URLs by default and signed URLs as an option.
+
+**Deliverables**
+
+- [ ] Reference backend `server/video-api` (Node.js + Fastify, TypeScript) serving `GET /api/videos?folder=&page=&pageSize=&cursor=&q=`
+- [ ] Storage adapters behind one interface: AWS S3 and S3-compatible storage (MinIO, Cloudflare R2), Azure Blob, Google Cloud Storage
+- [ ] Lists video files only, keeps fetching until a page has 10 results, and maps each storage page token to an opaque cursor
+- [ ] Prefers an HLS `master.m3u8` next to a file when one exists; marks AVI/WMV/FLV as `playable: false`
+- [ ] `accessMode: public | signed`, with signed links per cloud: S3 presigned URLs, Azure user-delegation SAS, GCS V4 signed URLs
+- [ ] Player: signed-link refresh before expiry, resuming at the same time ("Refreshing access…" state from the designs)
+- [ ] Player: `requestHeaders` / `withCredentials` documented for token-protected HLS segments
+- [ ] Pagination: Prev/Next using page tokens by default, numbered pages when the backend returns a total count
+- [ ] Docker Compose dev stack with MinIO and sample videos, so the playlist works locally without a cloud account
+- [ ] Setup guide: bucket CORS (`Range` header; expose `Content-Range`, `Accept-Ranges`), content types, `+faststart` for MP4s
+- [ ] Integration tests for each adapter (MinIO in CI; Azure and GCS through their local emulators, Azurite and fake-gcs-server)
+
+**Exit criteria (gate)**
+
+- The demo lists a MinIO folder of 24+ videos, 10 per page, and plays any item when it is clicked.
+- The same backend runs unchanged against a real S3 bucket and an Azure container, configured only through environment variables.
+- A signed link that expires during playback refreshes without the viewer noticing more than a brief spinner.
+
+## Phase 3 — Full format and framework coverage (week 5–6)
+
+**Goal:** DASH, Angular and Vue, and live streams that hold up when the signal drops.
+
+**Deliverables**
+
+- [ ] DASH engine on Shaka Player 5.3.x, loaded only when a `.mpd` plays; same quality menu and events as HLS
+- [ ] `@kinora/angular`: standalone component, `@Input`/`@Output`, engine work running outside Angular's change detection
+- [ ] `@kinora/vue`: Vue 3 wrapper with `v-model:page`, typed events
+- [ ] One demo app each for Angular and Vue, matching the React demo
+- [ ] Captions: WebVTT tracks from the source and from HLS manifests, a CC menu to pick a language
+- [ ] Live polish: reconnecting state, "stream ended" state, and a list of live, reconnecting and ended streams in the demo (from the live design)
+- [ ] Mobile settings button that combines quality, speed and captions, as in the mobile design
+- [ ] Picture-in-picture button where the browser supports it
+- [ ] Server-side rendering check: the element registers only in the browser in Next.js, Nuxt and Angular SSR
+
+**Exit criteria (gate)**
+
+- The DASH-IF test vectors play with automatic quality switching in Chrome, Firefox and Edge.
+- The same player config works in the React, Angular and Vue demos with no framework-specific code in the core.
+- A live HLS stream that drops for 20 seconds shows "Reconnecting" and resumes by itself.
+
+## Phase 4 — Hardening and v1.0 release (week 7–8)
+
+**Goal:** prove it works everywhere it claims to, and publish it to npm.
+
+**Deliverables**
+
+- [ ] End-to-end tests with Playwright on Chromium, Firefox and WebKit: play, seek, quality switch, playlist paging, every error state
+- [ ] Real-device pass on iPhone (iOS 17+ and one iOS 16 device) and Android Chrome, through BrowserStack or real phones
+- [ ] Accessibility audit: keyboard-only use, screen reader labels, contrast in light, dark and the three theme examples (axe in CI)
+- [ ] Size budget checked in CI: core without engines under 30 KB gzipped; hls.js and Shaka loaded only when needed
+- [ ] Reference transcode job: FFmpeg script and container that turn an uploaded file into an HLS ladder (240p–1080p) plus a poster image
+- [ ] Numbered paging for large folders: an optional index (SQLite or Redis) kept up to date by storage events
+- [ ] `kinora-stats` event with bandwidth, bitrate, buffer and dropped frames, for analytics
+- [ ] Docs site (GitHub Pages): getting started per framework, theming, backend setup, live demos
+- [ ] Release tooling: Changesets for versions and changelog; npm publish with provenance from GitHub Actions
+- [ ] Commit `package-lock.json`; CI switches to `npm ci`
+- [ ] Publish `@kinora/player`, `@kinora/react`, `@kinora/angular` and `@kinora/vue` at 1.0.0
+
+**Exit criteria (gate)**
+
+- All end-to-end tests pass on the three browser engines; no open bugs marked P1.
+- A new user can follow the docs from `npm install` to a themed player with a folder playlist in under 15 minutes.
+- The packages install and run in a fresh Vite app for each framework.
+
+## v2 — RTMP live and beyond (after v1.0, about 3 weeks)
+
+- [ ] MediaMTX deployment guide (Docker) that takes RTMP in and puts LL-HLS and WebRTC out, with publish/read auth hooks
+- [ ] Live quality ladder: FFmpeg next to MediaMTX producing 3–4 renditions
+- [ ] `rtmpResolver` option that maps `rtmp://` links to the server's HLS / WebRTC URLs
+- [ ] WebRTC (WHEP) engine and `latencyMode: 'realtime'` for under-1-second latency
+- [ ] Later ideas, not committed: DRM through Shaka (Widevine, FairPlay, PlayReady), a Video.js v10 skin option, HTTP-FLV via mpegts.js, chapters and thumbnails on the seek bar
+
+## How we work
+
+- **One branch and one PR per phase** (`feat/phase-N-…`). Claude writes and commits locally; you review, push and merge.
+- **Every PR:** type-check, unit tests and build in CI; check UI changes against `docs/design/`; update `docs/architecture.md` or add an ADR when a decision changes.
+- **Library versions pinned** (hls.js `~1.7.4`, Shaka `~5.3`), with Renovate PRs gated by the end-to-end tests.
+- **Gate review at the end of each phase:** you try the demo; we fix or move items before starting the next phase.
+
+## Risks
+
+| Risk | Effect | What we do |
+| --- | --- | --- |
+| Package installs blocked in Claude's sandbox | Claude can't run the real build | Claude type-checks against local stand-ins; you run `npm install && npm run build` at each gate |
+| iOS quirks (ManagedMediaSource, autoplay rules) | Stalls or no autoplay on iPhone | Real-device test from Phase 1; muted autoplay; native fallback |
+| Signed HLS segments | Private streams fail after the first file | CDN signed cookies or per-request tokens (Phase 2 guide) |
+| Raw uploads that browsers can't play | "Why won't my video play?" support load | Clear "Needs conversion" state now; transcode job in Phase 4 |
+| Engine libraries change | Forced upgrades | Engines behind one interface; pinned versions |
+
+## Answered questions (27 Nov 2026)
+
+- **Backend language:** Node.js (Fastify) only. No .NET version.
+- **Source videos:** raw MP4s in buckets, not HLS. Players must handle progressive MP4 well (`+faststart`, Range/CORS setup). The quality menu and Auto mode depend on the source: they appear only for adaptive sources (HLS/DASH with several levels) and are hidden for plain MP4, with no error. The FFmpeg transcode job stays in Phase 4.
+- **First real end-to-end test cloud:** Azure Blob. Build and verify the Azure adapter (user-delegation SAS) first in Phase 2, then S3 and GCS.

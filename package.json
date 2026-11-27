@@ -1,0 +1,26 @@
+{
+  "name": "kinora-video-player",
+  "private": true,
+  "description": "Kinora: an adaptive video player web component with a folder playlist, for Angular, React and Vue.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RahulSolanki1487/kinora-video-player.git"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @kinora/player && npm run build -w @kinora/react",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm test -w @kinora/player",
+    "dev": "npm run dev -w demo-react"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
