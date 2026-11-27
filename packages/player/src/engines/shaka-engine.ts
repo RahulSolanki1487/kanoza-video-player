@@ -67,6 +67,14 @@ export class ShakaEngine implements PlaybackEngine {
       if (headers) Object.assign(request.headers, headers);
     });
 
+    // A segment downloaded again: the connection is back, even if playback never stalled.
+    net?.registerResponseFilter((type) => {
+      if (type === shaka.net.NetworkingEngine.RequestType.SEGMENT && this.retries > 0) {
+        this.retries = 0;
+        events.onReconnecting?.(false);
+      }
+    });
+
     const publishLevels = () => events.onLevels(toShakaLevels(player.getVariantTracks()));
     player.addEventListener('trackschanged', publishLevels);
     player.addEventListener('adaptation', () => {

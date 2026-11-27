@@ -5,7 +5,8 @@
   "license": "Apache-2.0",
   "scripts": {
     "build": "ng-packagr -p ng-package.json -c tsconfig.lib.prod.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run && node test/ssr-check.mjs"
   },
   "dependencies": {
     "@kinora/player": "^0.1.0",
@@ -21,6 +22,10 @@
     "@angular/compiler-cli": "^21.2.0",
     "@angular/core": "^21.2.0",
     "ng-packagr": "^21.2.0",
-    "rxjs": "^7.8.0"
+    "rxjs": "^7.8.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@angular/platform-server": "^21.2.0",
+    "vitest": "^3.2.4",
+    "jsdom": "^26.1.0"
   }
 }
