@@ -39,6 +39,11 @@ kinora-player .kinora-menu button { display: block; width: 100%; text-align: lef
 kinora-player .kinora-menu button:hover { background: var(--_surface); }
 kinora-player .kinora-menu button[aria-checked="true"] { font-weight: 600; color: var(--_accent); }
 kinora-player .kinora-live { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; font-size: .8rem; padding: .15rem .5rem; border-radius: 999px; background: #dc3545; color: #fff; }
+kinora-player .kinora-btn.is-live { color: #dc3545; border-color: #dc3545; font-weight: 600; }
+kinora-player .kinora-btn.is-live::before { content: ''; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; margin-right: .4rem; }
+kinora-player .kinora-mobile-only { display: none; }
+kinora-player .kinora-settings { min-width: 12rem; max-height: min(60vh, 11rem); overflow: auto; }
+kinora-player .kinora-settings h6 { margin: .35rem .85rem .1rem; font-size: .7rem; text-transform: uppercase; letter-spacing: .04em; color: var(--_muted); }
 kinora-player .kinora-live.is-behind { background: var(--_muted); }
 kinora-player .kinora-meta { padding: .75rem 1rem; }
 kinora-player .kinora-meta h2 { font-size: 1.25rem; margin: 0 0 .15rem; }
@@ -62,7 +67,7 @@ kinora-player .kinora-playlist-foot { display: flex; align-items: center; justif
 kinora-player .kinora-empty { text-align: center; padding: 2.5rem 1rem; color: var(--_muted); }
 kinora-player .kinora-empty svg { width: 2.5rem; height: 2.5rem; }
 kinora-player .kinora-page.is-active { background: var(--_accent); border-color: var(--_accent); color: var(--_on-accent); }
-@media (max-width: 575.98px) { kinora-player .kinora-btn { min-width: 2.75rem; height: 2.75rem; } kinora-player .kinora-item { min-height: 2.75rem; } kinora-player .kinora-volume { display: none; } }
+@media (max-width: 575.98px) { kinora-player .kinora-controls .kinora-row { flex-wrap: nowrap; gap: .35rem; } kinora-player .kinora-prev { display: none; } kinora-player .kinora-time { font-size: .8rem; } kinora-player .kinora-menu { max-width: calc(100vw - 3rem); } kinora-player .kinora-desktop-only { display: none; } kinora-player .kinora-mobile-only { display: block; } kinora-player .kinora-btn { min-width: 2.75rem; height: 2.75rem; } kinora-player .kinora-item { min-height: 2.75rem; } kinora-player .kinora-volume { display: none; } }
 `;
 
 let injected = false;

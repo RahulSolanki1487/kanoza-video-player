@@ -6,8 +6,8 @@ describe('formatTime', () => {
 });
 describe('formatBehindLive', () => {
   it('reads Live near the edge', () => expect(formatBehindLive(1)).toBe('Live'));
-  it('seconds', () => expect(formatBehindLive(12.4)).toBe('12s behind live'));
-  it('minutes', () => expect(formatBehindLive(130)).toBe('2:10 behind live'));
+  it('seconds as m:ss', () => expect(formatBehindLive(42)).toBe('−0:42 behind live'));
+  it('minutes', () => expect(formatBehindLive(130)).toBe('−2:10 behind live'));
 });
 describe('quality + speed labels', () => {
   it('auto with height', () => expect(formatQualityLabel(true, 720)).toBe('Auto (720p)'));

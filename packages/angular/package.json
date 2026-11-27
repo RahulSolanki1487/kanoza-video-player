@@ -1,0 +1,26 @@
+{
+  "name": "@kinora/angular",
+  "version": "0.1.0",
+  "description": "Angular wrapper for the Kinora video player (standalone component).",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "ng-packagr -p ng-package.json -c tsconfig.lib.prod.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@kinora/player": "^0.1.0",
+    "tslib": "^2.8.0"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=19.0.0",
+    "@angular/core": ">=19.0.0"
+  },
+  "devDependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/compiler-cli": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "ng-packagr": "^21.2.0",
+    "rxjs": "^7.8.0"
+  }
+}

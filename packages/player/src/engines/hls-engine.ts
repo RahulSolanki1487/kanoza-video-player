@@ -1,5 +1,6 @@
 import type Hls from 'hls.js';
 import type { ErrorData, Level } from 'hls.js';
+import { policyFor } from '../core/reconnect.js';
 import type { EngineEvents, EngineOptions, PlaybackEngine, QualityLevel, VideoSource } from '../types.js';
 
 /** Maps hls.js levels into the engine-neutral shape. */
@@ -32,6 +33,8 @@ export class HlsEngine implements PlaybackEngine {
   private hls: Hls | null = null;
   private video: HTMLVideoElement | null = null;
   private retries = 0;
+  private retryTimer: ReturnType<typeof setTimeout> | undefined;
+  private liveHint = false;
 
   async attach(video: HTMLVideoElement, source: VideoSource, options: EngineOptions, events: EngineEvents): Promise<void> {
     let HlsCtor: typeof Hls;
@@ -42,6 +45,7 @@ export class HlsEngine implements PlaybackEngine {
       return;
     }
     this.video = video;
+    this.liveHint = source.live ?? false;
     const maxHeight = options.dataSaver ? Math.min(options.abr.maxHeight ?? Infinity, DATA_SAVER_MAX_HEIGHT) : options.abr.maxHeight;
     const hls = new HlsCtor({
       capLevelToPlayerSize: options.abr.capToPlayerSize ?? true,
@@ -60,24 +64,32 @@ export class HlsEngine implements PlaybackEngine {
       events.onLevels(toQualityLevels(data.levels));
     });
     hls.on(HlsCtor.Events.LEVEL_SWITCHED, (_e, data) => events.onLevelChange(data.level));
-    hls.on(HlsCtor.Events.FRAG_LOADED, () => { this.retries = 0; });
+    hls.on(HlsCtor.Events.FRAG_LOADED, () => {
+      if (this.retries > 0) events.onReconnecting?.(false);
+      this.retries = 0;
+    });
     hls.on(HlsCtor.Events.ERROR, (_e, data: ErrorData) => {
       if (!data.fatal) return;
-      if (data.type === HlsCtor.ErrorTypes.NETWORK_ERROR && this.retries < 3) {
+      const live = this.liveHint || this.isLive();
+      const network = data.type === HlsCtor.ErrorTypes.NETWORK_ERROR;
+      const delay = policyFor(live).delayFor(this.retries + 1);
+      if (delay !== null && (network || data.type === HlsCtor.ErrorTypes.MEDIA_ERROR)) {
         this.retries += 1;
-        hls.startLoad();
+        if (network) {
+          if (live) events.onReconnecting?.(true);
+          this.retryTimer = setTimeout(() => hls.startLoad(), delay);
+        } else {
+          hls.recoverMediaError();
+        }
         return;
       }
-      if (data.type === HlsCtor.ErrorTypes.MEDIA_ERROR && this.retries < 3) {
-        this.retries += 1;
-        hls.recoverMediaError();
-        return;
-      }
-      events.onError({
-        code: data.type === HlsCtor.ErrorTypes.NETWORK_ERROR ? 'NETWORK_ERROR' : 'MEDIA_ERROR',
-        message: data.type === HlsCtor.ErrorTypes.NETWORK_ERROR ? 'Check your connection.' : 'This video could not be decoded.',
-        recoverable: true,
-      });
+      events.onError(live && network
+        ? { code: 'STREAM_ENDED', message: 'The stream has ended or is unavailable.', recoverable: true }
+        : {
+            code: network ? 'NETWORK_ERROR' : 'MEDIA_ERROR',
+            message: network ? 'Check your connection.' : 'This video could not be decoded.',
+            recoverable: true,
+          });
     });
 
     hls.attachMedia(video);
@@ -98,6 +110,7 @@ export class HlsEngine implements PlaybackEngine {
     if (this.video && pos !== null && pos !== undefined) this.video.currentTime = pos;
   }
   destroy(): void {
+    clearTimeout(this.retryTimer);
     this.hls?.destroy();
     this.hls = null;
     this.video = null;

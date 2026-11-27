@@ -72,8 +72,7 @@ export function selectEngine(source: VideoSource, caps: Capabilities): EngineDec
   }
 
   if (type === 'dash') {
-    // DASH engine (Shaka) arrives in Phase 3.
-    return { ok: false, reason: 'unsupported', format: 'DASH' };
+    return caps.mse ? { ok: true, engine: 'dash', type } : { ok: false, reason: 'unsupported', format: 'DASH' };
   }
 
   const mime = MIME_BY_EXTENSION[ext];

@@ -27,7 +27,8 @@ describe('selectEngine', () => {
   it('honours playable:false', () => expect(selectEngine({ src: 'a.mp4', playable: false }, caps())).toMatchObject({ reason: 'needs-conversion' }));
   it('plays MP4 natively', () => expect(selectEngine({ src: 'a.mp4' }, caps())).toEqual({ ok: true, engine: 'native', type: 'progressive' }));
   it('rejects a container the browser cannot probe', () => expect(selectEngine({ src: 'a.webm' }, caps({ canPlayType: () => false }))).toMatchObject({ reason: 'unsupported' }));
-  it('DASH is unsupported until Phase 3', () => expect(selectEngine({ src: 'a.mpd' }, caps())).toMatchObject({ ok: false, reason: 'unsupported' }));
+  it('plays DASH through Shaka when MSE exists', () => expect(selectEngine({ src: 'a.mpd?sig=1' }, caps())).toEqual({ ok: true, engine: 'dash', type: 'dash' }));
+  it('DASH needs MSE', () => expect(selectEngine({ src: 'a.mpd' }, caps({ mse: false }))).toMatchObject({ ok: false, reason: 'unsupported', format: 'DASH' }));
 });
 
 describe('formatLabel', () => {

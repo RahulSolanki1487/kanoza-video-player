@@ -49,6 +49,7 @@ export class PlaybackController {
       onLevels: guard((l: QualityLevel[]) => listener.onLevels(l)),
       onLevelChange: guard((id: number) => listener.onLevelChange(id)),
       onError: guard((e: PlayerError) => listener.onError(e)),
+      onReconnecting: guard((on: boolean) => listener.onReconnecting?.(on)),
     });
   }
 
