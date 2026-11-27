@@ -9,13 +9,15 @@
   },
   "workspaces": [
     "packages/*",
-    "apps/*"
+    "apps/*",
+    "server/*"
   ],
   "scripts": {
     "build": "npm run build -w @kinora/player && npm run build -w @kinora/react",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm test -w @kinora/player",
-    "dev": "npm run dev -w demo-react"
+    "test": "npm test -w @kinora/player && npm test -w @kinora/video-api",
+    "dev": "npm run dev -w demo-react",
+    "dev:api": "npm run dev -w @kinora/video-api"
   },
   "devDependencies": {
     "typescript": "~5.9.2"

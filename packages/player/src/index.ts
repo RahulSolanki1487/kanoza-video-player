@@ -1,4 +1,5 @@
 export { KinoraPlayer } from './kinora-player.js';
+export { HttpProvider } from './playlist/http-provider.js';
 export { StaticProvider } from './playlist/static-provider.js';
 export { EngineRegistry } from './engines/engine-registry.js';
 export { createDefaultRegistry } from './engines/default-registry.js';

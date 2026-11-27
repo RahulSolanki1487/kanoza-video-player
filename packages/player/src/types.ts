@@ -30,6 +30,8 @@ export interface PlaylistPage {
   pageSize: number;
   /** Total number of matching items, when known. */
   totalCount?: number;
+  /** More pages exist after this one. Used for Prev/Next when `totalCount` is unknown. */
+  hasMore?: boolean;
 }
 
 export interface PlaylistQuery {
@@ -41,6 +43,8 @@ export interface PlaylistQuery {
 /** Supplies pages of playlist items. Implementations must resolve with at most `pageSize` items. */
 export interface PlaylistProvider {
   list(query: PlaylistQuery): Promise<PlaylistPage>;
+  /** Optional: returns the item with a fresh signed URL. */
+  refresh?(item: PlaylistItem): Promise<PlaylistItem>;
 }
 
 export interface QualityLevel {

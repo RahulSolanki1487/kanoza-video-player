@@ -10,7 +10,9 @@ import { createDefaultRegistry } from './engines/default-registry.js';
 import type { EngineRegistry } from './engines/engine-registry.js';
 import { nextPosition, previousPosition } from './playlist/navigation.js';
 import { pageWindow, rangeLabel, totalPages } from './playlist/pagination.js';
+import { HttpProvider } from './playlist/http-provider.js';
 import { StaticProvider } from './playlist/static-provider.js';
+import { ExpiryScheduler } from './core/refresh-scheduler.js';
 import type {
   AbrOptions, PlaylistItem, PlaylistPage, PlaylistProvider, PlayerError, QualityLevel, ThemeMode, VideoSource,
 } from './types.js';
@@ -30,6 +32,9 @@ export class KinoraPlayer extends LitElement {
   @property({ attribute: false }) source?: VideoSource;
   @property({ attribute: false }) items?: PlaylistItem[];
   @property({ attribute: false }) provider?: PlaylistProvider;
+  /** Folder to list through the backend (`provider-url`, default `/api/videos`). */
+  @property() folder = '';
+  @property({ attribute: 'provider-url' }) providerUrl = '/api/videos';
   @property({ attribute: 'page-size', type: Number }) pageSize = 10;
   @property({ attribute: 'hide-thumbnails', type: Boolean }) hideThumbnails = false;
   @property() theme?: ThemeMode;
@@ -67,6 +72,7 @@ export class KinoraPlayer extends LitElement {
   @state() private menu: MenuName = null;
   @state() private tracks: { index: number; label: string }[] = [];
   @state() private trackIndex = -1;
+  @state() private refreshing: { resumeAt: number } | null = null;
 
   @query('video') private video!: HTMLVideoElement;
 
@@ -74,6 +80,8 @@ export class KinoraPlayer extends LitElement {
   private loadToken = 0;
   private retryCount = 0;
   private pendingSelect: number | null = null;
+  private readonly expiry = new ExpiryScheduler();
+  private httpProvider?: { key: string; provider: HttpProvider };
 
   protected override createRenderRoot(): HTMLElement { return this; }
 
@@ -83,6 +91,7 @@ export class KinoraPlayer extends LitElement {
   }
 
   override disconnectedCallback(): void {
+    this.expiry.cancel();
     this.controller?.unload();
     super.disconnectedCallback();
   }
@@ -126,7 +135,7 @@ export class KinoraPlayer extends LitElement {
   // ───────── lifecycle ─────────
 
   protected override willUpdate(changed: PropertyValues<this>): void {
-    if (changed.has('items') || changed.has('provider') || changed.has('pageSize')) {
+    if (changed.has('items') || changed.has('provider') || changed.has('pageSize') || changed.has('folder') || changed.has('providerUrl')) {
       this.activeId = null;
       void this.fetchPage(1, true);
     }
@@ -146,10 +155,23 @@ export class KinoraPlayer extends LitElement {
   private activeProvider(): PlaylistProvider | null {
     if (this.provider) return this.provider;
     if (this.items) return new StaticProvider(this.items);
+    if (this.folder) {
+      const key = `${this.providerUrl}|${this.folder}|${this.withCredentials}`;
+      if (this.httpProvider?.key !== key) {
+        this.httpProvider = { key, provider: new HttpProvider({ url: this.providerUrl, folder: this.folder, withCredentials: this.withCredentials, headers: () => this.requestHeaders?.(this.providerUrl) ?? {} }) };
+      }
+      return this.httpProvider.provider;
+    }
     return null;
   }
-  private hasPlaylist(): boolean { return Boolean(this.provider || this.items); }
-  private pages(): number { return this.page?.totalCount !== undefined ? totalPages(this.page.totalCount, this.page.pageSize) : 1; }
+  private hasPlaylist(): boolean { return Boolean(this.provider || this.items || this.folder); }
+  /** Known page count; when the backend gives no total, one more page if `hasMore`. */
+  private pages(): number {
+    const p = this.page;
+    if (!p) return 1;
+    if (p.totalCount !== undefined) return totalPages(p.totalCount, p.pageSize);
+    return p.hasMore ? p.page + 1 : p.page;
+  }
   private position() {
     const index = Math.max(0, this.page?.items.findIndex((i) => i.id === this.activeId) ?? 0);
     return { page: this.page?.page ?? 1, index };
@@ -194,8 +216,13 @@ export class KinoraPlayer extends LitElement {
 
   // ───────── playback ─────────
 
-  private async loadSource(source: VideoSource, autoStart = this.autoplay): Promise<void> {
+  private async loadSource(
+    source: VideoSource,
+    autoStart = this.autoplay,
+    opts: { resumeAt?: number; keepRetries?: boolean } = {},
+  ): Promise<void> {
     if (!this.video) await this.updateComplete;
+    this.expiry.cancel();
     this.controller ??= new PlaybackController(this.video, this.registry);
     this.current = source;
     this.error = null;
@@ -203,12 +230,16 @@ export class KinoraPlayer extends LitElement {
     this.levelId = -1;
     this.auto = true;
     this.live = source.live ?? false;
-    this.time = 0;
+    this.time = opts.resumeAt ?? 0;
     this.duration = source.durationSec ?? NaN;
-    this.started = false;
-    this.retryCount = 0;
-    this.emit('kinora-source-change', { source });
+    this.started = opts.resumeAt !== undefined;
+    if (!opts.keepRetries) this.retryCount = 0;
+    if (opts.resumeAt === undefined) this.emit('kinora-source-change', { source });
     this.video.poster = source.poster ?? '';
+    if (opts.resumeAt) {
+      const at = opts.resumeAt;
+      this.video.addEventListener('loadedmetadata', () => { this.video.currentTime = at; }, { once: true });
+    }
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
     await this.controller.load(
       source,
@@ -220,6 +251,7 @@ export class KinoraPlayer extends LitElement {
         onRejected: (e) => this.fail(e),
       },
     );
+    if (!this.error) this.scheduleRefresh(source);
     if (!this.error && (autoStart || this.autoplay)) void this.video.play().catch(() => { /* autoplay blocked: user presses play */ });
     if (!this.error && source.type !== 'hls' && !/\.m3u8(\?|$)/i.test(source.src)) this.emit('kinora-ready', { source });
   }
@@ -233,7 +265,36 @@ export class KinoraPlayer extends LitElement {
   private retry(): void {
     if (!this.current) return;
     this.retryCount += 1;
-    void this.loadSource(this.current, true);
+    const expired = this.current.expiresAt && this.current.expiresAt <= Date.now();
+    if (expired && this.provider?.refresh) void this.renewAccess(true);
+    else void this.loadSource(this.current, true, { keepRetries: true, resumeAt: this.time > 0 ? this.time : undefined });
+  }
+
+  /** Renews a signed link shortly before it expires. */
+  private scheduleRefresh(source: VideoSource): void {
+    const provider = this.activeProvider();
+    if (!source.expiresAt || !provider?.refresh) return;
+    this.expiry.schedule(source.expiresAt, () => { void this.renewAccess(false); });
+  }
+
+  /** Fetches a fresh URL and resumes at the same time ("Refreshing access…"). */
+  private async renewAccess(userInitiated: boolean): Promise<void> {
+    const provider = this.activeProvider();
+    const current = this.current as PlaylistItem | null;
+    if (!provider?.refresh || !current?.id) return;
+    const resumeAt = this.video.currentTime;
+    const wasPlaying = !this.video.paused || userInitiated;
+    this.refreshing = { resumeAt };
+    try {
+      const fresh = await provider.refresh(current);
+      if (this.current !== current) return; // the viewer moved on
+      if (this.page) this.page = { ...this.page, items: this.page.items.map((i) => (i.id === fresh.id ? fresh : i)) };
+      this.refreshing = null;
+      await this.loadSource(fresh, wasPlaying, { resumeAt, keepRetries: true });
+    } catch {
+      this.refreshing = null;
+      this.fail({ code: 'NETWORK_ERROR', message: 'Could not renew access to this video.', recoverable: true });
+    }
   }
 
   private onVideoEvent = {
@@ -344,6 +405,9 @@ export class KinoraPlayer extends LitElement {
   }
 
   private renderOverlay(): TemplateResult | typeof nothing {
+    if (this.refreshing) {
+      return html`<div class="kinora-overlay" role="status"><div class="kinora-spinner"></div><div>Refreshing access…</div><small>Resumes at ${formatTime(this.refreshing.resumeAt)}</small></div>`;
+    }
     const e = this.error;
     if (e) {
       if (e.code === 'RTMP_NOT_SUPPORTED') {
@@ -431,6 +495,7 @@ export class KinoraPlayer extends LitElement {
 
   private renderPlaylist(): TemplateResult {
     const page = this.page;
+    const known = page?.totalCount !== undefined;
     const total = page?.totalCount ?? page?.items.length ?? 0;
     const pageCount = this.pages();
     const empty = !page || page.items.length === 0;
@@ -438,7 +503,7 @@ export class KinoraPlayer extends LitElement {
       <div class="kinora-card kinora-playlist">
         <div class="kinora-playlist-head">
           <div class="d-flex justify-content-between align-items-baseline">
-            <h3>${this.heading || 'Playlist'}</h3><span class="kinora-count">${total} ${total === 1 ? 'video' : 'videos'}</span>
+            <h3>${this.heading || 'Playlist'}</h3><span class="kinora-count">${total}${!known && page?.hasMore ? '+' : ''} ${total === 1 && known ? 'video' : 'videos'}</span>
           </div>
           <input class="form-control form-control-sm mt-2" type="search" placeholder="Search this folder" aria-label="Search this folder"
             .value=${this.search} @input=${(e: Event) => { this.search = (e.target as HTMLInputElement).value; void this.fetchPage(1); }} />
@@ -448,10 +513,10 @@ export class KinoraPlayer extends LitElement {
             <button class="btn btn-sm btn-outline-primary" @click=${() => this.refresh()}>Refresh</button></div>`
           : html`<ul class="kinora-list">${page!.items.map((item, i) => this.renderItem(item, i))}</ul>`}
         ${empty ? nothing : html`<div class="kinora-playlist-foot">
-          <span class="kinora-count">${rangeLabel(page!.page, page!.pageSize, total)}</span>
+          <span class="kinora-count">${known ? rangeLabel(page!.page, page!.pageSize, total) : `Page ${page!.page}`}</span>
           <nav aria-label="Playlist pages"><ul class="pagination pagination-sm mb-0">
             <li class="page-item ${page!.page <= 1 ? 'disabled' : ''}"><button class="page-link" aria-label="Previous page" @click=${() => this.goToPage(page!.page - 1)}>‹</button></li>
-            ${pageWindow(page!.page, pageCount).map((n) => n === null
+            ${(known ? pageWindow(page!.page, pageCount) : []).map((n) => n === null
               ? html`<li class="page-item disabled"><span class="page-link">…</span></li>`
               : html`<li class="page-item ${n === page!.page ? 'active' : ''}"><button class="page-link" aria-label="Page ${n}" aria-current=${n === page!.page ? 'page' : 'false'} @click=${() => this.goToPage(n)}>${n}</button></li>`)}
             <li class="page-item ${page!.page >= pageCount ? 'disabled' : ''}"><button class="page-link" aria-label="Next page" @click=${() => this.goToPage(page!.page + 1)}>›</button></li>
