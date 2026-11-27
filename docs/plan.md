@@ -67,16 +67,16 @@ The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 
 **Deliverables**
 
-- [ ] Reference backend `server/video-api` (Node.js + Fastify, TypeScript) serving `GET /api/videos?folder=&page=&pageSize=&cursor=&q=`
-- [ ] Storage adapters behind one interface: AWS S3 and S3-compatible storage (MinIO, Cloudflare R2), Azure Blob, Google Cloud Storage
-- [ ] Lists video files only, keeps fetching until a page has 10 results, and maps each storage page token to an opaque cursor
-- [ ] Prefers an HLS `master.m3u8` next to a file when one exists; marks AVI/WMV/FLV as `playable: false`
-- [ ] `accessMode: public | signed`, with signed links per cloud: S3 presigned URLs, Azure user-delegation SAS, GCS V4 signed URLs
-- [ ] Player: signed-link refresh before expiry, resuming at the same time ("Refreshing access…" state from the designs)
-- [ ] Player: `requestHeaders` / `withCredentials` documented for token-protected HLS segments
-- [ ] Pagination: Prev/Next using page tokens by default, numbered pages when the backend returns a total count
-- [ ] Docker Compose dev stack with MinIO and sample videos, so the playlist works locally without a cloud account
-- [ ] Setup guide: bucket CORS (`Range` header; expose `Content-Range`, `Accept-Ranges`), content types, `+faststart` for MP4s
+- [x] Reference backend `server/video-api` (Node.js + Fastify, TypeScript) serving `GET /api/videos?folder=&page=&pageSize=&cursor=&q=`
+- [x] Storage adapters behind one interface: AWS S3 and S3-compatible storage (MinIO, Cloudflare R2), Azure Blob, Google Cloud Storage
+- [x] Lists video files only, keeps fetching until a page has 10 results, and maps each storage page token to an opaque cursor
+- [x] Prefers an HLS `master.m3u8` next to a file when one exists; marks AVI/WMV/FLV as `playable: false`
+- [x] `accessMode: public | signed`, with signed links per cloud: S3 presigned URLs, Azure user-delegation SAS, GCS V4 signed URLs
+- [x] Player: signed-link refresh before expiry, resuming at the same time ("Refreshing access…" state from the designs)
+- [x] Player: `requestHeaders` / `withCredentials` documented for token-protected HLS segments
+- [x] Pagination: Prev/Next using page tokens by default, numbered pages when the backend returns a total count
+- [x] Docker Compose dev stack with MinIO and sample videos, so the playlist works locally without a cloud account
+- [x] Setup guide: bucket CORS (`Range` header; expose `Content-Range`, `Accept-Ranges`), content types, `+faststart` for MP4s
 - [ ] Integration tests for each adapter (MinIO in CI; Azure and GCS through their local emulators, Azurite and fake-gcs-server)
 
 **Exit criteria (gate)**

@@ -1,0 +1,33 @@
+{
+  "name": "@kinora/video-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reference backend: lists a storage folder as pages of videos, with public or signed URLs.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js",
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "seed": "tsx scripts/seed.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1178.0",
+    "@aws-sdk/s3-request-presigner": "^3.1178.0",
+    "@azure/identity": "^4.14.1",
+    "@azure/storage-blob": "^12.34.0",
+    "@fastify/cors": "^11.1.0",
+    "@google-cloud/storage": "^7.17.0",
+    "fastify": "^5.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "azurite": "^3.35.0",
+    "tsx": "^4.20.0",
+    "vitest": "^3.2.4"
+  }
+}
