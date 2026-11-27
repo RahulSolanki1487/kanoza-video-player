@@ -40,19 +40,19 @@ The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 
 **Deliverables**
 
-- [ ] Lit element rendered in light DOM, so the host site's Bootstrap theme applies
-- [ ] Engines: native `<video>` and hls.js (loaded only when a `.m3u8` plays), with automatic quality switching, a size cap and a data-saver cap
-- [ ] Control bar: play/pause, previous/next, seek, volume, time, quality menu, speed menu, captions, fullscreen
-- [ ] Theming: 10 `--kinora-*` CSS variables that fall back to Bootstrap's, `theme="light | dark | auto"`, and white or black text on the accent, whichever is more readable
-- [ ] Playlist panel: 10 per page, numbered pages, search, `hide-thumbnails`, "Needs conversion" badge, using a playlist from a local array (`StaticProvider`)
-- [ ] States: buffering, unsupported format, network error with retry, RTMP "not in v1" message, empty folder
-- [ ] Basic live HLS: LIVE badge, "behind live" readout, Go live button
-- [ ] Keyboard shortcuts: Space/K, ←/→, ↑/↓, M, F, N/P
-- [ ] Unit tests for source detection, engine choice, formatting, theme contrast and the playlist sources
-- [ ] `npm install`, type-check and build pass on your machine
-- [ ] `@kinora/react` wrapper with typed props and events
-- [ ] React demo app with sample HLS, MP4, an RTMP link (to show the message) and a playlist
-- [ ] README with quick start and theming guide
+- [x] Lit element rendered in light DOM, so the host site's Bootstrap theme applies
+- [x] Engines: native `<video>` and hls.js (loaded only when a `.m3u8` plays), with automatic quality switching, a size cap and a data-saver cap
+- [x] Control bar: play/pause, previous/next, seek, volume, time, quality menu, speed menu, captions, fullscreen
+- [x] Theming: 10 `--kinora-*` CSS variables that fall back to Bootstrap's, `theme="light | dark | auto"`, and white or black text on the accent, whichever is more readable
+- [x] Playlist panel: 10 per page, numbered pages, search, `hide-thumbnails`, "Needs conversion" badge, using a playlist from a local array (`StaticProvider`)
+- [x] States: buffering, unsupported format, network error with retry, RTMP "not in v1" message, empty folder
+- [x] Basic live HLS: LIVE badge, "behind live" readout, Go live button
+- [x] Keyboard shortcuts: Space/K, ←/→, ↑/↓, M, F, N/P
+- [x] Unit tests for source detection, engine choice, formatting, theme contrast and the playlist sources
+- [x] `npm install`, type-check and build pass on your machine
+- [x] `@kinora/react` wrapper with typed props and events
+- [x] React demo app with sample HLS, MP4, an RTMP link (to show the message) and a playlist
+- [x] README with quick start and theming guide
 
 **Exit criteria (gate)**
 
@@ -156,8 +156,8 @@ The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 | Raw uploads that browsers can't play | "Why won't my video play?" support load | Clear "Needs conversion" state now; transcode job in Phase 4 |
 | Engine libraries change | Forced upgrades | Engines behind one interface; pinned versions |
 
-## Open questions
+## Answered questions (27 Nov 2026)
 
-- Which backend language should the reference API use: Node.js (planned) or .NET as well?
-- Do your current videos sit in buckets as raw MP4s, or are they already converted to HLS? This decides how early the transcode job matters.
-- Which cloud should the first real end-to-end test use: S3 or Azure?
+- **Backend language:** Node.js (Fastify) only. No .NET version.
+- **Source videos:** raw MP4s in buckets, not HLS. Players must handle progressive MP4 well (`+faststart`, Range/CORS setup). The quality menu and Auto mode depend on the source: they appear only for adaptive sources (HLS/DASH with several levels) and are hidden for plain MP4, with no error. The FFmpeg transcode job stays in Phase 4.
+- **First real end-to-end test cloud:** Azure Blob. Build and verify the Azure adapter (user-delegation SAS) first in Phase 2, then S3 and GCS.

@@ -10,7 +10,7 @@ The player must follow the Bootstrap design standard and look right in any host 
 
 - The element renders its UI in **light DOM** (`createRenderRoot() { return this; }`), using stock Bootstrap 5.3 classes. Bootstrap is a peer dependency the host loads once.
 - **Theme tokens:** ten public CSS variables (`--kinora-accent`, `--kinora-accent-contrast`, `--kinora-bg`, `--kinora-surface`, `--kinora-text`, `--kinora-muted`, `--kinora-border`, `--kinora-radius`, `--kinora-font`, `--kinora-video-bg`). Each is read with a fallback to the matching Bootstrap variable and never set by the player, so users can define them on the element or any ancestor.
-- **Readable accent text:** unless `--kinora-accent-contrast` is set, the player picks white or black text for the accent colour, whichever has the higher WCAG contrast.
+- **Readable accent text:** unless `--kinora-accent-contrast` is set, the player uses white text on the accent colour when white meets WCAG AA (4.5:1), so Bootstrap blue stays white as designed; otherwise it picks white or black, whichever has the higher contrast.
 - **`theme="light | dark | auto"`** sets `data-bs-theme` on the player; unset inherits the site; `auto` follows the site if it sets a theme, else the device.
 - **`hide-thumbnails`** removes playlist thumbnails and moves the duration to the right of each row.
 - The approved screens in `docs/design/` are the visual spec.
