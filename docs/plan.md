@@ -91,15 +91,15 @@ The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 
 **Deliverables**
 
-- [ ] DASH engine on Shaka Player 5.3.x, loaded only when a `.mpd` plays; same quality menu and events as HLS
-- [ ] `@kinora/angular`: standalone component, `@Input`/`@Output`, engine work running outside Angular's change detection
-- [ ] `@kinora/vue`: Vue 3 wrapper with `v-model:page`, typed events
-- [ ] One demo app each for Angular and Vue, matching the React demo
-- [ ] Captions: WebVTT tracks from the source and from HLS manifests, a CC menu to pick a language
-- [ ] Live polish: reconnecting state, "stream ended" state, and a list of live, reconnecting and ended streams in the demo (from the live design)
-- [ ] Mobile settings button that combines quality, speed and captions, as in the mobile design
-- [ ] Picture-in-picture button where the browser supports it
-- [ ] Server-side rendering check: the element registers only in the browser in Next.js, Nuxt and Angular SSR
+- [x] DASH engine on Shaka Player 5.3.x, loaded only when a `.mpd` plays; same quality menu and events as HLS
+- [x] `@kinora/angular`: standalone component, `@Input`/`@Output`, engine work running outside Angular's change detection
+- [x] `@kinora/vue`: Vue 3 wrapper with `v-model:page`, typed events
+- [x] One demo app each for Angular and Vue, matching the React demo
+- [ ] Captions: WebVTT tracks from the source and from HLS manifests, a CC menu to pick a language (source `<track>` files and the CC menu are built; HLS-manifest subtitles not yet tested against a real stream)
+- [x] Live polish: reconnecting state, "stream ended" state, and a list of live, reconnecting and ended streams in the demo (from the live design)
+- [x] Mobile settings button that combines quality, speed and captions, as in the mobile design
+- [x] Picture-in-picture button where the browser supports it
+- [ ] Server-side rendering check: the element registers only in the browser in Next.js, Nuxt and Angular SSR (importing the package in plain Node is tested; the three frameworks themselves are not yet run)
 
 **Exit criteria (gate)**
 

@@ -15,6 +15,16 @@ export interface VideoSource {
   live?: boolean;
   /** Epoch ms when a signed URL expires. */
   expiresAt?: number | null;
+  /** WebVTT caption files to offer in the CC menu. */
+  tracks?: TextTrackSource[];
+}
+
+export interface TextTrackSource {
+  src: string;
+  label: string;
+  /** BCP 47 language code, e.g. `en`. */
+  lang: string;
+  default?: boolean;
 }
 
 /** An entry in the playlist panel. */
@@ -22,6 +32,10 @@ export interface PlaylistItem extends VideoSource {
   id: string;
   /** Short file-type label such as "MP4". Derived from the URL when omitted. */
   format?: string;
+  /** Live-list badge: LIVE, Reconnecting or Ended. */
+  status?: 'live' | 'reconnecting' | 'ended';
+  /** Line shown under the title for a status, e.g. "Signal dropped 0:20 ago". */
+  statusNote?: string;
 }
 
 export interface PlaylistPage {
@@ -74,6 +88,8 @@ export interface EngineEvents {
   onLevels(levels: QualityLevel[]): void;
   onLevelChange(levelId: number): void;
   onError(error: PlayerError): void;
+  /** A live stream lost its connection and is retrying (`true`), or recovered (`false`). */
+  onReconnecting?(reconnecting: boolean): void;
 }
 
 export type PlayerErrorCode =
@@ -82,7 +98,8 @@ export type PlayerErrorCode =
   | 'UNSUPPORTED_FORMAT'
   | 'NETWORK_ERROR'
   | 'MEDIA_ERROR'
-  | 'ENGINE_LOAD_FAILED';
+  | 'ENGINE_LOAD_FAILED'
+  | 'STREAM_ENDED';
 
 export interface PlayerError {
   code: PlayerErrorCode;

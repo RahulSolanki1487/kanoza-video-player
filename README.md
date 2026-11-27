@@ -41,6 +41,23 @@ import { Player } from '@kinora/react';
 <Player items={items} theme="auto" hideThumbnails autoplayNext onError={(e) => console.log(e.detail.code)} />;
 ```
 
+```vue
+<script setup>
+import { ref } from 'vue';
+import { KinoraPlayer } from '@kinora/vue';
+const page = ref(1);
+</script>
+<template><KinoraPlayer :items="items" v-model:page="page" theme="auto" @select="onSelect" /></template>
+```
+
+```ts
+// Angular (standalone component; the element runs outside Angular's zone)
+import { KinoraPlayerComponent } from '@kinora/angular';
+// template: <kinora-video [items]="items" [(page)]="page" theme="auto" (kinoraSelect)="onSelect($event)" />
+```
+
+In Vue add `isCustomElement: (tag) => tag === 'kinora-player'` to the template compiler options if you use the element directly. Live streams: set `live: true` and, for a live list, `status: 'live' | 'reconnecting' | 'ended'` on items. DASH (`.mpd`) loads Shaka only when one plays. Captions: add `tracks: [{ src, label, lang }]` to an item.
+
 Folder playlists: run the reference backend and set `folder="projects/onboarding/"` and `provider-url` (see [storage and backend setup](docs/setup/storage.md)). The quality menu appears only for adaptive sources (HLS with several levels); plain MP4 files play without it.
 
 ## Theming
@@ -81,8 +98,10 @@ npm run dev          # React demo
 docs/            plan, architecture, ADRs, approved designs
 packages/player  @kinora/player — the <kinora-player> web component (Phase 1)
 packages/react   @kinora/react — React wrapper (Phase 1)
+packages/vue     @kinora/vue — Vue 3 wrapper (Phase 3)
+packages/angular @kinora/angular — Angular standalone component (Phase 3)
 server/video-api @kinora/video-api — folder listing + signed URLs for Azure, S3, GCS (Phase 2)
-apps/            demo apps
+apps/            demo apps (React, Vue, Angular)
 ```
 
 ## License

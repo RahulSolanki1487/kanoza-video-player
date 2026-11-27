@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "verbatimModuleSyntax": false,
+    "isolatedModules": false,
+    "moduleResolution": "bundler",
+    "noEmit": false,
+    "outDir": "./out-tsc",
+    "paths": { "@kinora/angular": ["../../packages/angular/dist"] }
+  },
+  "angularCompilerOptions": { "strictTemplates": true }
+}

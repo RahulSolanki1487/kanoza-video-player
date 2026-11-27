@@ -20,7 +20,7 @@ import * as icons from './ui/icons.js';
 import { ensureStyles } from './ui/styles.js';
 
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
-type MenuName = 'quality' | 'speed' | 'captions' | null;
+type MenuName = 'quality' | 'speed' | 'captions' | 'settings' | null;
 
 /**
  * `<kinora-player>`: adaptive video player with a playlist. Renders in light DOM so the host's
@@ -73,6 +73,9 @@ export class KinoraPlayer extends LitElement {
   @state() private tracks: { index: number; label: string }[] = [];
   @state() private trackIndex = -1;
   @state() private refreshing: { resumeAt: number } | null = null;
+  @state() private reconnecting = false;
+  @state() private streamEnded = false;
+  @state() private pip = false;
 
   @query('video') private video!: HTMLVideoElement;
 
@@ -88,6 +91,12 @@ export class KinoraPlayer extends LitElement {
   override connectedCallback(): void {
     super.connectedCallback();
     ensureStyles(this.ownerDocument);
+  }
+
+  protected override firstUpdated(): void {
+    this.video.textTracks.addEventListener?.('addtrack', () => this.syncTracks());
+    this.video.addEventListener('enterpictureinpicture', () => { this.pip = true; });
+    this.video.addEventListener('leavepictureinpicture', () => { this.pip = false; });
   }
 
   override disconnectedCallback(): void {
@@ -226,6 +235,8 @@ export class KinoraPlayer extends LitElement {
     this.controller ??= new PlaybackController(this.video, this.registry);
     this.current = source;
     this.error = null;
+    this.reconnecting = false;
+    this.streamEnded = false;
     this.levels = [];
     this.levelId = -1;
     this.auto = true;
@@ -236,6 +247,7 @@ export class KinoraPlayer extends LitElement {
     if (!opts.keepRetries) this.retryCount = 0;
     if (opts.resumeAt === undefined) this.emit('kinora-source-change', { source });
     this.video.poster = source.poster ?? '';
+    this.applySourceTracks(source);
     if (opts.resumeAt) {
       const at = opts.resumeAt;
       this.video.addEventListener('loadedmetadata', () => { this.video.currentTime = at; }, { once: true });
@@ -248,6 +260,7 @@ export class KinoraPlayer extends LitElement {
         onLevels: (levels) => { this.levels = levels; this.emit('kinora-levels', { levels }); this.emit('kinora-ready', { source }); },
         onLevelChange: (id) => { this.levelId = id; this.emit('kinora-quality-change', { id, auto: this.auto }); },
         onError: (e) => this.fail(e),
+        onReconnecting: (on) => { this.reconnecting = on; },
         onRejected: (e) => this.fail(e),
       },
     );
@@ -300,9 +313,14 @@ export class KinoraPlayer extends LitElement {
   private onVideoEvent = {
     play: () => { this.playing = true; this.started = true; this.emit('kinora-play'); },
     pause: () => { this.playing = false; this.emit('kinora-pause'); },
-    ended: () => { this.playing = false; this.emit('kinora-ended'); if (this.autoplayNext) this.next(); },
+    ended: () => {
+      this.playing = false;
+      if (this.live) this.streamEnded = true;
+      this.emit('kinora-ended');
+      if (this.autoplayNext) this.next();
+    },
     waiting: () => { this.buffering = true; },
-    playing: () => { this.buffering = false; },
+    playing: () => { this.buffering = false; this.reconnecting = false; },
     canplay: () => { this.buffering = false; },
     loadedmetadata: () => { this.syncTracks(); },
     durationchange: () => {
@@ -328,6 +346,24 @@ export class KinoraPlayer extends LitElement {
     this.bufferedEnd = b.length ? b.end(b.length - 1) : 0;
   }
 
+  /** Replaces the `<track>` children with the source's WebVTT captions. */
+  private applySourceTracks(source: VideoSource): void {
+    for (const t of Array.from(this.video.querySelectorAll('track[data-kinora]'))) t.remove();
+    this.tracks = [];
+    this.trackIndex = -1;
+    for (const t of source.tracks ?? []) {
+      const el = this.ownerDocument.createElement('track');
+      el.kind = 'captions';
+      el.src = t.src;
+      el.label = t.label;
+      el.srclang = t.lang;
+      el.default = Boolean(t.default);
+      el.dataset.kinora = '';
+      this.video.append(el);
+    }
+    this.syncTracks();
+  }
+
   private syncTracks(): void {
     const list = this.video.textTracks;
     const found: { index: number; label: string }[] = [];
@@ -336,6 +372,8 @@ export class KinoraPlayer extends LitElement {
       if (t.kind === 'captions' || t.kind === 'subtitles') found.push({ index: i, label: t.label || t.language || `Track ${i + 1}` });
     }
     this.tracks = found;
+    const showing = found.find((f) => list[f.index]!.mode === 'showing');
+    this.trackIndex = showing ? showing.index : -1;
   }
 
   private setTrack(index: number): void {
@@ -368,6 +406,15 @@ export class KinoraPlayer extends LitElement {
       case 'next': this.next(); break;
       case 'previous': this.previous(); break;
     }
+  }
+
+  private get pipSupported(): boolean {
+    return Boolean(this.ownerDocument.pictureInPictureEnabled) && !this.video?.disablePictureInPicture;
+  }
+
+  private togglePip(): void {
+    if (this.ownerDocument.pictureInPictureElement) void this.ownerDocument.exitPictureInPicture();
+    else void this.video.requestPictureInPicture?.().catch(() => undefined);
   }
 
   private toggleFullscreen(): void {
@@ -408,8 +455,17 @@ export class KinoraPlayer extends LitElement {
     if (this.refreshing) {
       return html`<div class="kinora-overlay" role="status"><div class="kinora-spinner"></div><div>Refreshing access…</div><small>Resumes at ${formatTime(this.refreshing.resumeAt)}</small></div>`;
     }
+    if (this.streamEnded && !this.error) {
+      return html`<div class="kinora-overlay"><div class="alert alert-secondary" role="status"><h3 class="h6 fw-bold">This stream has ended</h3><p class="mb-0">The broadcast is over.${this.hasPlaylist() ? ' Pick another stream from the list.' : ''}</p></div></div>`;
+    }
+    if (this.reconnecting && !this.error) {
+      return html`<div class="kinora-overlay" role="status"><div class="kinora-spinner"></div><div>Reconnecting…</div><small>The signal dropped. Trying again.</small></div>`;
+    }
     const e = this.error;
     if (e) {
+      if (e.code === 'STREAM_ENDED') {
+        return html`<div class="kinora-overlay"><div class="alert alert-secondary" role="alert"><h3 class="h6 fw-bold">This stream has ended</h3><p>${e.message}</p><button class="btn btn-sm btn-outline-dark" @click=${this.retry}>Try again</button></div></div>`;
+      }
       if (e.code === 'RTMP_NOT_SUPPORTED') {
         const [title, ...rest] = e.message.split('. ');
         return html`<div class="kinora-overlay"><div class="alert alert-secondary" role="alert"><h3 class="h6 fw-bold">${title}</h3><p class="mb-0">${rest.join('. ')}</p></div></div>`;
@@ -449,7 +505,7 @@ export class KinoraPlayer extends LitElement {
           .value=${String(this.time)} style=${seekStyle} aria-label="Seek" ?disabled=${disabled}
           @input=${(e: Event) => { this.video.currentTime = Number((e.target as HTMLInputElement).value); }} />`}
         <div class="kinora-row">
-          ${hasList ? html`<button class="kinora-btn" aria-label="Previous video" @click=${() => this.previous()}>${icons.iconPrev}</button>` : nothing}
+          ${hasList ? html`<button class="kinora-btn kinora-prev" aria-label="Previous video" @click=${() => this.previous()}>${icons.iconPrev}</button>` : nothing}
           <button class="kinora-btn is-accent" aria-label=${this.playing ? 'Pause' : 'Play'} ?disabled=${disabled} @click=${this.togglePlay}>${this.playing ? icons.iconPause : icons.iconPlay}</button>
           ${hasList ? html`<button class="kinora-btn" aria-label="Next video" @click=${() => this.next()}>${icons.iconNext}</button>` : nothing}
           <button class="kinora-btn" aria-label=${this.isMuted || this.volume === 0 ? 'Unmute' : 'Mute'} @click=${() => { this.video.muted = !this.video.muted; }}>${this.isMuted || this.volume === 0 ? icons.iconMuted : icons.iconVolume}</button>
@@ -457,22 +513,47 @@ export class KinoraPlayer extends LitElement {
             @input=${(e: Event) => { const v = Number((e.target as HTMLInputElement).value); this.video.volume = v; this.video.muted = v === 0; }} />
           ${this.live
             ? html`<span class="kinora-live ${this.behindLive >= 2 ? 'is-behind' : ''}"><span aria-hidden="true">●</span> LIVE</span>
-                   <span class="kinora-time" aria-live="off">${formatBehindLive(this.behindLive)}</span>
-                   ${this.behindLive >= 2 ? html`<button class="kinora-btn" @click=${() => this.seekToLive()}>Go live</button>` : nothing}`
+                   <span class="kinora-time">${formatBehindLive(this.behindLive)}</span>
+                   ${this.behindLive >= 2 ? html`<button class="kinora-btn is-live" @click=${() => this.seekToLive()}>Go live</button>` : nothing}`
             : html`<span class="kinora-time">${formatTime(this.time)} / ${formatTime(this.duration)}</span>`}
           <span class="kinora-spacer"></span>
           ${this.buffering && this.started ? html`<span class="kinora-status">Buffering…</span>` : nothing}
-          ${this.levels.length > 1 ? this.renderMenu('quality', formatQualityLabel(this.auto, currentLevel?.height ?? 0), 'Quality',
-            [{ label: 'Auto', checked: this.auto, run: () => { this.setQuality('auto'); this.menu = null; } },
-             ...this.levels.map((l) => ({ label: l.label, checked: !this.auto && l.id === this.levelId, run: () => { this.setQuality(l.id); this.menu = null; } }))]) : nothing}
-          ${this.renderMenu('speed', formatSpeed(this.rate), 'Playback speed',
-            SPEEDS.map((r) => ({ label: formatSpeed(r), checked: r === this.rate, run: () => { this.video.playbackRate = r; this.menu = null; } })))}
-          ${this.tracks.length ? this.renderMenu('captions', 'CC', 'Captions',
-            [{ label: 'Off', checked: this.trackIndex === -1, run: () => this.setTrack(-1) },
-             ...this.tracks.map((t) => ({ label: t.label, checked: this.trackIndex === t.index, run: () => this.setTrack(t.index) }))]) : nothing}
+          <div class="kinora-desktop-only kinora-row">
+            ${this.levels.length > 1 ? this.renderMenu('quality', formatQualityLabel(this.auto, currentLevel?.height ?? 0), 'Quality', this.qualityEntries()) : nothing}
+            ${this.renderMenu('speed', formatSpeed(this.rate), 'Playback speed', this.speedEntries())}
+            ${this.tracks.length ? this.renderMenu('captions', 'CC', 'Captions', this.captionEntries()) : nothing}
+          </div>
+          <div class="kinora-mobile-only kinora-menu-wrap">${this.renderSettings()}</div>
+          ${this.pipSupported ? html`<button class="kinora-btn kinora-desktop-only" aria-label=${this.pip ? 'Exit picture-in-picture' : 'Picture-in-picture'} @click=${this.togglePip}>${icons.iconPip}</button>` : nothing}
           <button class="kinora-btn" aria-label="Fullscreen" @click=${this.toggleFullscreen}>${icons.iconFullscreen}</button>
         </div>
       </div>`;
+  }
+
+  private qualityEntries() {
+    return [{ label: 'Auto', checked: this.auto, run: () => { this.setQuality('auto'); this.menu = null; } },
+      ...this.levels.map((l) => ({ label: l.label, checked: !this.auto && l.id === this.levelId, run: () => { this.setQuality(l.id); this.menu = null; } }))];
+  }
+  private speedEntries() {
+    return SPEEDS.map((r) => ({ label: formatSpeed(r), checked: r === this.rate, run: () => { this.video.playbackRate = r; this.menu = null; } }));
+  }
+  private captionEntries() {
+    return [{ label: 'Off', checked: this.trackIndex === -1, run: () => this.setTrack(-1) },
+      ...this.tracks.map((t) => ({ label: t.label, checked: this.trackIndex === t.index, run: () => this.setTrack(t.index) }))];
+  }
+
+  /** One button that holds quality, speed and captions (phones). */
+  private renderSettings(): TemplateResult {
+    const open = this.menu === 'settings';
+    const group = (title: string, entries: { label: string; checked: boolean; run: () => void }[]) => html`<h6>${title}</h6>
+      ${entries.map((en) => html`<button role="menuitemradio" aria-checked=${en.checked} @click=${en.run}>${en.label}</button>`)}`;
+    return html`<button class="kinora-btn" aria-label="Settings" aria-haspopup="menu" aria-expanded=${open}
+        @click=${(e: Event) => { e.stopPropagation(); this.menu = open ? null : 'settings'; }}>${icons.iconSettings}</button>
+      ${open ? html`<div class="kinora-menu kinora-settings" role="menu" @click=${(e: Event) => e.stopPropagation()}>
+        ${this.levels.length > 1 ? group('Quality', this.qualityEntries()) : nothing}
+        ${group('Speed', this.speedEntries())}
+        ${this.tracks.length ? group('Captions', this.captionEntries()) : nothing}
+      </div>` : nothing}`;
   }
 
   private renderMenu(name: Exclude<MenuName, null>, buttonLabel: string, aria: string, entries: { label: string; checked: boolean; run: () => void }[]): TemplateResult {
@@ -490,7 +571,12 @@ export class KinoraPlayer extends LitElement {
     if (!s) return nothing;
     const parts = [s.src.split('?')[0], formatLabel(s) + (s.type === 'hls' || /\.m3u8/i.test(s.src) ? ' adaptive' : ''), s.durationSec ? formatTime(s.durationSec) : '']
       .filter(Boolean);
-    return html`<div class="kinora-meta"><h2>${s.title ?? s.src.split('?')[0]!.split('/').pop()}</h2><p>${parts.join(' · ')}</p></div>`;
+    const atEdge = this.live && this.behindLive < 2 && this.started && !this.streamEnded;
+    const text = this.live ? `Live ${formatLabel(s)}` : parts.join(' · ');
+    return html`<div class="kinora-meta d-flex justify-content-between align-items-start gap-2">
+      <div><h2>${s.title ?? s.src.split('?')[0]!.split('/').pop()}</h2><p>${text}</p></div>
+      ${atEdge ? html`<span class="badge text-bg-success">At live edge</span>` : nothing}
+    </div>`;
   }
 
   private renderPlaylist(): TemplateResult {
@@ -529,11 +615,18 @@ export class KinoraPlayer extends LitElement {
     const needsConversion = item.playable === false;
     const label = item.format ?? formatLabel(item);
     const dur = item.durationSec ? formatTime(item.durationSec) : '';
-    const sub = active ? `Now playing · ${label}` : `${label}${item.type === 'hls' || /\.m3u8/i.test(item.src) ? ' · Adaptive' : ''}`;
+    const status = item.status;
+    const sub = item.statusNote
+      ?? (status === 'live' && active ? 'Now watching'
+        : active ? `Now playing · ${label}`
+        : `${label}${item.type === 'hls' || /\.m3u8/i.test(item.src) ? ' · Adaptive' : ''}`);
     return html`<li><button class="kinora-item ${active ? 'is-active' : ''}" aria-current=${active ? 'true' : 'false'} @click=${() => this.selectIndex(i)}>
       ${this.hideThumbnails ? nothing : html`<span class="kinora-thumb">${item.poster ? html`<img src=${item.poster} alt="" loading="lazy" />` : nothing}${dur ? html`<span class="kinora-dur">${dur}</span>` : nothing}</span>`}
       <span class="kinora-item-body"><div class="kinora-item-title">${item.title ?? item.id}</div><div class="kinora-item-sub">${sub}</div></span>
       ${needsConversion ? html`<span class="badge text-bg-warning">Needs conversion</span>` : nothing}
+      ${status === 'live' ? html`<span class="badge text-bg-danger">LIVE</span>` : nothing}
+      ${status === 'reconnecting' ? html`<span class="badge text-bg-warning"><span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>Reconnecting</span>` : nothing}
+      ${status === 'ended' ? html`<span class="badge text-bg-secondary">Ended</span>` : nothing}
       ${this.hideThumbnails && dur ? html`<span class="kinora-dur">${dur}</span>` : nothing}
     </button></li>`;
   }

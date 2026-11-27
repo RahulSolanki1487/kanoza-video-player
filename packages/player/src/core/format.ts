@@ -9,11 +9,10 @@ export function formatTime(seconds: number | undefined | null): string {
   return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`;
 }
 
-/** Live readout: 0 → "Live", 12.4 → "12s behind live", 130 → "2:10 behind live". */
+/** Live readout: 0 → "Live", 42 → "−0:42 behind live", 130 → "−2:10 behind live". */
 export function formatBehindLive(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 2) return 'Live';
-  if (seconds < 60) return `${Math.round(seconds)}s behind live`;
-  return `${formatTime(seconds)} behind live`;
+  return `−${formatTime(seconds)} behind live`;
 }
 
 export function formatSpeed(rate: number): string {

@@ -1,3 +1,5 @@
+// Registers <kinora-player> even if a bundler tree-shakes the class import.
+import '@kinora/player/define';
 import { KinoraPlayer } from '@kinora/player';
 import { createComponent, type EventName } from '@lit/react';
 import React from 'react';
