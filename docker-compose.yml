@@ -3,14 +3,14 @@
 #   npm run seed -w @kanoza/video-api          # uploads 24 sample videos
 #   STORAGE_PROVIDER=azure ... npm run dev:api  (see server/video-api/.env.example)
 services:
-  minio:
-    image: minio/minio:latest
-    command: server /data --console-address ":9001"
+  s3:
+    # S3-compatible store (SeaweedFS). MinIO's official images are no longer published.
+    image: chrislusf/seaweedfs:latest
+    command: server -s3 -dir=/data -s3.allowedOrigins=*
     environment:
-      MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: minioadmin
-      MINIO_API_CORS_ALLOW_ORIGIN: "*"
-    ports: ["9000:9000", "9001:9001"]
+      AWS_ACCESS_KEY_ID: minioadmin
+      AWS_SECRET_ACCESS_KEY: minioadmin
+    ports: ["9000:8333"]
   azurite:
     image: mcr.microsoft.com/azure-storage/azurite:latest
     command: azurite-blob --blobHost 0.0.0.0 --skipApiVersionCheck

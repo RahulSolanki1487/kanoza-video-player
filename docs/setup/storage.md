@@ -25,17 +25,17 @@ Point the player at it: `<kanoza-player folder="projects/onboarding/" provider-u
 ## 2. Try it locally without a cloud account
 
 ```
-docker compose up -d                      # MinIO, Azurite, fake-gcs-server
-npm run seed -w @kanoza/video-api         # 24 sample videos in Azurite and MinIO
+docker compose up -d                      # SeaweedFS (S3), Azurite, fake-gcs-server
+npm run seed -w @kanoza/video-api         # 24 sample videos in Azurite and SeaweedFS (S3)
 ```
 
-Then run the backend with the Azurite or MinIO variables from `.env.example` and `npm run dev` for the React demo (`?mode=folder`).
+Then run the backend with the Azurite or S3 variables from `.env.example` and `npm run dev` for the React demo (`?mode=folder`).
 
 ## 3. Cloud-specific notes
 
 **Azure Blob.** Locally a connection string works. In production use `AZURE_STORAGE_ACCOUNT` with a managed identity (`DefaultAzureCredential`); signed mode then issues **user-delegation SAS** links, which need the *Storage Blob Delegator* role plus read access on the container. The key is cached and renewed. With a connection string (account key) the backend signs with the key instead.
 
-**AWS S3, MinIO, Cloudflare R2.** Set `S3_BUCKET`, `S3_REGION`, and `S3_ENDPOINT` for non-AWS stores. Credentials come from the usual AWS chain, or `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY`. Signed mode issues presigned GET URLs.
+**AWS S3, SeaweedFS, Cloudflare R2.** Set `S3_BUCKET`, `S3_REGION`, and `S3_ENDPOINT` for non-AWS stores. Credentials come from the usual AWS chain, or `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY`. Signed mode issues presigned GET URLs.
 
 **Google Cloud Storage.** Set `GCS_BUCKET` and use Application Default Credentials. Signed mode issues V4 signed URLs, which need a service account that can sign.
 
