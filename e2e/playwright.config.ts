@@ -6,6 +6,8 @@ export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
+  // Three browser engines plus axe are heavy; fewer workers avoids load timeouts.
+  workers: 2,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: `http://127.0.0.1:${PORT}`, trace: 'retain-on-failure' },
   // Serves harness/ with Vite. Build @kanoza/player first: the harness imports its dist.
