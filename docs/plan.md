@@ -113,7 +113,7 @@ The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 
 **Deliverables**
 
-- [ ] End-to-end tests with Playwright on Chromium, Firefox and WebKit: play, seek, quality switch, playlist paging, every error state
+- [~] End-to-end tests with Playwright on Chromium, Firefox and WebKit (`e2e/`, 16 tests per browser, all passing locally): play and pause, seek, keyboard shortcuts, speed menu, playlist paging (local array and mocked folder backend with cursors), search, next/previous, theming, and the RTMP, needs-conversion, network-error-with-retry and empty-folder states. Not covered yet: quality switching and live states (reconnecting, ended, signed-link refresh), because Playwright's browsers have no H.264 for HLS test streams; they need a local HLS fixture or branded Chrome.
 - [ ] Real-device pass on iPhone (iOS 17+ and one iOS 16 device) and Android Chrome, through BrowserStack or real phones
 - [ ] Accessibility audit: keyboard-only use, screen reader labels, contrast in light, dark and the three theme examples (axe in CI)
 - [ ] Size budget checked in CI: core without engines under 30 KB gzipped; hls.js and Shaka loaded only when needed

@@ -7,3 +7,8 @@ coverage/
 *.log
 .angular/
 out-tsc/
+
+# e2e
+e2e/harness/public/*.webm
+e2e/test-results/
+e2e/playwright-report/

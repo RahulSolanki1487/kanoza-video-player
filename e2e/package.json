@@ -1,0 +1,21 @@
+{
+  "name": "@kanoza/e2e",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright end-to-end tests for the <kanoza-player> element on Chromium, Firefox and WebKit.",
+  "scripts": {
+    "fixtures": "node scripts/fetch-fixtures.mjs",
+    "install:browsers": "playwright install chromium firefox webkit",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node scripts/fetch-fixtures.mjs && playwright test"
+  },
+  "dependencies": {
+    "@kanoza/player": "*",
+    "bootstrap": "^5.3.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "vite": "^7.0.0"
+  }
+}

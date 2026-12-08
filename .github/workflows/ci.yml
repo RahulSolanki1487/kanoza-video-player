@@ -41,3 +41,24 @@ jobs:
         env:
           GCS_TEST_ENDPOINT: http://127.0.0.1:4443
           S3_TEST_ENDPOINT: http://127.0.0.1:8333
+
+  # Playwright end-to-end tests on Chromium, Firefox and WebKit (see e2e/).
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium firefox webkit
+        working-directory: e2e
+      - run: npm run test:e2e
+        env:
+          CI: 'true'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: e2e/playwright-report
