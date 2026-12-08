@@ -146,7 +146,7 @@ interface PlaybackEngine {
 - **Cap to player size** (`capLevelToPlayerSize` in hls.js; `restrictToElementSize` in Shaka), so a small player never fetches 1080p.
 - **Respect data saver.** When `navigator.connection.saveData` is true (Chromium only), cap at 480p.
 - **Manual override.** The quality menu lists Auto plus every level; picking one locks it until the user returns to Auto.
-- **Stats** (Phase 4): bitrate, bandwidth estimate, buffer length and dropped frames in a `kanoza-stats` event.
+- **Stats:** `kanoza-stats` carries `{ engine, bandwidthBps, bitrate, height, bufferAheadSec, droppedFrames, totalFrames, currentTime, playbackRate, live }`. It fires every `stats-interval` ms (default 5000, `0` turns it off, minimum 500) while the video plays, plus one final sample on pause. `getStats()` returns the same object on demand. Unknown values are `null`: plain files have no `bandwidthBps` or `bitrate`, and `droppedFrames` is `null` where the browser has no playback-quality API. Engines report bandwidth through the optional `getStats()` on `PlaybackEngine` (hls.js `bandwidthEstimate`, Shaka `estimatedBandwidth`); the rest comes from the `<video>` element.
 
 ### RTMP via a media server (v2)
 
@@ -239,6 +239,7 @@ The approved screens are in [`docs/design/`](design/README.md). The UI is plain 
 | `load(source)`, `next()`, `previous()`, `selectIndex(i)` | `kanoza-source-change`, `kanoza-select` |
 | `goToPage(n)`, `refresh()` | `kanoza-page-change` |
 | `getQualities()`, `setQuality(id \| 'auto')` | `kanoza-levels`, `kanoza-quality-change` |
+| `getStats()` | `kanoza-stats` |
 | `refreshTheme()` | `kanoza-error` |
 
 ### Theme tokens

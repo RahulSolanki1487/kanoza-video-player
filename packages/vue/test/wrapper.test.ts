@@ -32,6 +32,14 @@ describe('@kanoza/vue', () => {
     expect((w.element as HTMLElement & { heading: string }).heading).toBe('B');
   });
 
+  it('emits stats when the element sends kanoza-stats, and passes statsInterval through', async () => {
+    const w = mountPlayer({ items, statsInterval: 2000 });
+    expect((w.element as HTMLElement & { statsInterval: number }).statsInterval).toBe(2000);
+    w.element.dispatchEvent(new CustomEvent('kanoza-stats', { detail: { engine: 'native' } }));
+    const [event] = w.emitted('stats')![0] as [CustomEvent];
+    expect(event.detail.engine).toBe('native');
+  });
+
   it('emits select with the clicked item', async () => {
     const w = mountPlayer({ items });
     await tick();

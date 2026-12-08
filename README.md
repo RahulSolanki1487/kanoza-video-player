@@ -83,6 +83,8 @@ kanoza-player {
 
 `--kanoza-accent`, `--kanoza-accent-contrast`, `--kanoza-bg`, `--kanoza-surface`, `--kanoza-text`, `--kanoza-muted`, `--kanoza-border`, `--kanoza-radius`, `--kanoza-font`, `--kanoza-video-bg`. Text on the accent is white when that passes WCAG AA, otherwise the more readable of white or black. `theme="light | dark | auto"` sets Bootstrap's colour mode on the player.
 
+Analytics: `kanoza-stats` fires every 5 s while playing (set `stats-interval` in ms, `0` to turn it off) with `bandwidthBps`, `bitrate`, `bufferAheadSec`, `droppedFrames`, `totalFrames`, `height` and more; `player.getStats()` returns the same on demand. Values the browser or engine cannot give are `null`.
+
 Keyboard: Space/K play, Left/Right seek 5 s, Up/Down volume, M mute, F fullscreen, N/P next/previous.
 
 ## Develop

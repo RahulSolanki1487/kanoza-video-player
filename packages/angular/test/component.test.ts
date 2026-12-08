@@ -50,6 +50,15 @@ describe('@kanoza/angular', () => {
     expect(picked).toEqual(['v2']);
   });
 
+  it('kanozaStats output emits the stats event, and statsInterval is passed to the element', async () => {
+    const f = create({ items, statsInterval: 2000 });
+    const engines: string[] = [];
+    f.componentInstance.kanozaStats.subscribe((e) => engines.push(e.detail.engine));
+    expect(player(f).statsInterval).toBe(2000);
+    player(f).dispatchEvent(new CustomEvent('kanoza-stats', { detail: { engine: 'native' } }));
+    expect(engines).toEqual(['native']);
+  });
+
   it('[(page)] output: pageChange emits when the viewer changes page', async () => {
     const f = create({ items, page: 1 });
     const pages: number[] = [];

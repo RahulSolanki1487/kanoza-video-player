@@ -119,7 +119,7 @@ The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 - [x] Size budget checked in CI: core without engines is 20.7 KB gzipped including lit (14.9 KB without), budget 30 KB. `npm run size` (after the build) fails if core goes over, or if hls.js or Shaka (181 and 287 KB gzipped) stop being loaded with `import()`. Measured with esbuild on `dist/define.js`; tested by lowering the budget and by adding a static import.
 - [ ] Reference transcode job: FFmpeg script and container that turn an uploaded file into an HLS ladder (240p–1080p) plus a poster image
 - [ ] Numbered paging for large folders: an optional index (SQLite or Redis) kept up to date by storage events
-- [ ] `kanoza-stats` event with bandwidth, bitrate, buffer and dropped frames, for analytics
+- [x] `kanoza-stats` event with bandwidth, bitrate, buffer and dropped frames, for analytics: every `stats-interval` ms (default 5000; 0 is off) while playing, plus a final sample on pause; `getStats()` on demand; exposed in the React (`onStats`), Vue (`@stats`) and Angular (`(kanozaStats)`) wrappers. Checked in Chromium, Firefox and WebKit on a plain file. Not checked against live HLS and DASH streams in a browser (needs H.264; see the e2e gap above): the engine hooks use hls.js `bandwidthEstimate` and Shaka `getStats().estimatedBandwidth`, which the type checker confirms exist.
 - [ ] Docs site (GitHub Pages): getting started per framework, theming, backend setup, live demos
 - [ ] Release tooling: Changesets for versions and changelog; npm publish with provenance from GitHub Actions
 - [x] Commit `package-lock.json`; CI switches to `npm ci`

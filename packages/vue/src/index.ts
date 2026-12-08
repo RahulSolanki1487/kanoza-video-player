@@ -22,12 +22,13 @@ const EVENTS = {
   'kanoza-page-change': 'pageChange',
   'kanoza-levels': 'levels',
   'kanoza-quality-change': 'qualityChange',
+  'kanoza-stats': 'stats',
   'kanoza-error': 'error',
 } as const;
 
 const PROP_KEYS = [
   'src', 'source', 'items', 'provider', 'folder', 'providerUrl', 'pageSize', 'hideThumbnails', 'theme', 'heading',
-  'autoplay', 'muted', 'autoplayNext', 'preferNativeHls', 'latencyMode', 'abr', 'withCredentials', 'requestHeaders',
+  'autoplay', 'muted', 'autoplayNext', 'preferNativeHls', 'latencyMode', 'abr', 'withCredentials', 'requestHeaders', 'statsInterval',
 ] as const;
 
 /**
@@ -52,6 +53,8 @@ export const KanozaPlayer = defineComponent({
     autoplayNext: { type: Boolean, default: undefined },
     preferNativeHls: { type: Boolean, default: undefined },
     latencyMode: String as PropType<'standard' | 'low'>,
+    /** Milliseconds between `stats` events while playing; 0 turns them off. */
+    statsInterval: Number,
     abr: Object as PropType<AbrOptions>,
     withCredentials: { type: Boolean, default: undefined },
     requestHeaders: Function as PropType<(url: string) => Record<string, string>>,
@@ -68,6 +71,7 @@ export const KanozaPlayer = defineComponent({
     pageChange: (_e: CustomEvent) => true,
     levels: (_e: CustomEvent) => true,
     qualityChange: (_e: CustomEvent) => true,
+    stats: (_e: CustomEvent) => true,
     error: (_e: CustomEvent) => true,
     'update:page': (_page: number) => true,
   },
