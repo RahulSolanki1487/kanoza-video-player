@@ -20,12 +20,13 @@ const EVENT_MAP: Record<string, keyof KanozaPlayerComponent> = {
   'kanoza-page-change': 'kanozaPageChange',
   'kanoza-levels': 'kanozaLevels',
   'kanoza-quality-change': 'kanozaQualityChange',
+  'kanoza-stats': 'kanozaStats',
   'kanoza-error': 'kanozaError',
 };
 
 const PROPS = [
   'src', 'source', 'items', 'provider', 'folder', 'providerUrl', 'pageSize', 'hideThumbnails', 'theme', 'heading',
-  'autoplay', 'muted', 'autoplayNext', 'preferNativeHls', 'latencyMode', 'abr', 'withCredentials', 'requestHeaders',
+  'autoplay', 'muted', 'autoplayNext', 'preferNativeHls', 'latencyMode', 'abr', 'withCredentials', 'requestHeaders', 'statsInterval',
 ] as const;
 
 /**
@@ -56,6 +57,8 @@ export class KanozaPlayerComponent implements AfterViewInit, OnChanges, OnDestro
   @Input() autoplayNext?: boolean;
   @Input() preferNativeHls?: boolean;
   @Input() latencyMode?: 'standard' | 'low';
+  /** Milliseconds between `kanozaStats` events while playing; 0 turns them off. */
+  @Input() statsInterval?: number;
   @Input() abr?: AbrOptions;
   @Input() withCredentials?: boolean;
   @Input() requestHeaders?: (url: string) => Record<string, string>;
@@ -71,6 +74,7 @@ export class KanozaPlayerComponent implements AfterViewInit, OnChanges, OnDestro
   @Output() readonly kanozaPageChange = new EventEmitter<CustomEvent>();
   @Output() readonly kanozaLevels = new EventEmitter<CustomEvent>();
   @Output() readonly kanozaQualityChange = new EventEmitter<CustomEvent>();
+  @Output() readonly kanozaStats = new EventEmitter<CustomEvent>();
   @Output() readonly kanozaError = new EventEmitter<CustomEvent>();
   /** Emits the new page number (the output half of `[(page)]`). */
   @Output() readonly pageChange = new EventEmitter<number>();

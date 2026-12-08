@@ -1,6 +1,6 @@
 import type shakaNs from 'shaka-player';
 import { policyFor } from '../core/reconnect.js';
-import type { EngineEvents, EngineOptions, PlaybackEngine, QualityLevel, VideoSource } from '../types.js';
+import type { EngineEvents, EngineStats, EngineOptions, PlaybackEngine, QualityLevel, VideoSource } from '../types.js';
 import { DATA_SAVER_MAX_HEIGHT } from './hls-engine.js';
 
 type Shaka = typeof shakaNs;
@@ -132,6 +132,7 @@ export class ShakaEngine implements PlaybackEngine {
     p.selectVariantTrack(track, true);
   }
 
+  getStats(): EngineStats { return { bandwidthBps: this.player?.getStats().estimatedBandwidth }; }
   isLive(): boolean { return this.player?.isLive() ?? false; }
 
   seekToLiveEdge(): void {

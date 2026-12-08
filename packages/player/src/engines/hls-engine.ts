@@ -1,7 +1,7 @@
 import type Hls from 'hls.js';
 import type { ErrorData, Level } from 'hls.js';
 import { policyFor } from '../core/reconnect.js';
-import type { EngineEvents, EngineOptions, PlaybackEngine, QualityLevel, VideoSource } from '../types.js';
+import type { EngineEvents, EngineStats, EngineOptions, PlaybackEngine, QualityLevel, VideoSource } from '../types.js';
 
 /** Maps hls.js levels into the engine-neutral shape. */
 export function toQualityLevels(levels: readonly Pick<Level, 'height' | 'bitrate'>[]): QualityLevel[] {
@@ -104,6 +104,7 @@ export class HlsEngine implements PlaybackEngine {
   setLevel(id: number | 'auto'): void {
     if (this.hls) this.hls.currentLevel = id === 'auto' ? -1 : id;
   }
+  getStats(): EngineStats { return { bandwidthBps: this.hls?.bandwidthEstimate }; }
   isLive(): boolean { return Boolean(this.hls?.levels[this.hls.currentLevel >= 0 ? this.hls.currentLevel : 0]?.details?.live); }
   seekToLiveEdge(): void {
     const pos = this.hls?.liveSyncPosition;

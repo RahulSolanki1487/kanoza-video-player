@@ -2,12 +2,12 @@
 // Next.js App Router: this wrapper uses React hooks, so it must run as a client component.
 // Registers <kanoza-player> even if a bundler tree-shakes the class import.
 import '@kanoza/player/define';
-import { KanozaPlayer } from '@kanoza/player';
+import { KanozaPlayer, type PlaybackStats } from '@kanoza/player';
 import { createComponent, type EventName } from '@lit/react';
 import React from 'react';
 
 export type {
-  AbrOptions, PlaylistItem, PlaylistPage, PlaylistProvider, PlayerError, QualityLevel, ThemeMode, VideoSource,
+  AbrOptions, PlaybackStats, PlaylistItem, PlaylistPage, PlaylistProvider, PlayerError, QualityLevel, ThemeMode, VideoSource,
 } from '@kanoza/player';
 export { StaticProvider } from '@kanoza/player';
 
@@ -28,6 +28,7 @@ export const Player = createComponent({
     onPageChange: 'kanoza-page-change' as EventName<Detail<{ page: number }>>,
     onLevels: 'kanoza-levels' as EventName<Detail<{ levels: unknown[] }>>,
     onQualityChange: 'kanoza-quality-change' as EventName<Detail<{ id: number | 'auto'; auto: boolean }>>,
+    onStats: 'kanoza-stats' as EventName<Detail<PlaybackStats>>,
     onError: 'kanoza-error' as EventName<Detail<{ code: string; message: string; recoverable: boolean }>>,
   },
 });

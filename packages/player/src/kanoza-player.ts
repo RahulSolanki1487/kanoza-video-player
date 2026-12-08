@@ -4,6 +4,7 @@ import { pickContrastColor } from './core/contrast.js';
 import { formatBehindLive, formatQualityLabel, formatSpeed, formatTime } from './core/format.js';
 import { PlaybackController } from './core/playback-controller.js';
 import { shortcutFor } from './core/shortcuts.js';
+import { collectStats, StatsReporter, type PlaybackStats } from './core/stats.js';
 import { formatLabel } from './core/source.js';
 import { resolveTheme } from './core/theme.js';
 import { createDefaultRegistry } from './engines/default-registry.js';
@@ -46,6 +47,8 @@ export class KanozaPlayer extends LitElement {
   @property({ attribute: 'latency-mode' }) latencyMode: 'standard' | 'low' = 'standard';
   @property({ attribute: false }) abr: AbrOptions = { capToPlayerSize: true };
   @property({ attribute: 'with-credentials', type: Boolean }) withCredentials = false;
+  /** Milliseconds between `kanoza-stats` events while playing. 0 turns them off. Values under 500 are raised to 500. */
+  @property({ attribute: 'stats-interval', type: Number }) statsInterval = 5000;
   @property({ attribute: false }) requestHeaders?: (url: string) => Record<string, string>;
   /** Engine registry; override to add or replace engines. */
   @property({ attribute: false }) registry: EngineRegistry = createDefaultRegistry();
@@ -100,12 +103,25 @@ export class KanozaPlayer extends LitElement {
   }
 
   override disconnectedCallback(): void {
+    this.stats.stop();
     this.expiry.cancel();
     this.controller?.unload();
     super.disconnectedCallback();
   }
 
   // ───────── public API ─────────
+
+  /** A snapshot of bandwidth, bitrate, buffer and dropped frames: what the `kanoza-stats` event carries. */
+  getStats(): PlaybackStats {
+    const engine = this.controller?.current ?? null;
+    return collectStats({
+      engine: engine?.name ?? 'none',
+      video: this.video,
+      live: this.live,
+      engineStats: engine?.getStats?.(),
+      level: this.levels.find((l) => l.id === this.levelId) ?? null,
+    });
+  }
 
   play(): Promise<void> { return this.video.play(); }
   pause(): void { this.video.pause(); }
@@ -232,6 +248,7 @@ export class KanozaPlayer extends LitElement {
   ): Promise<void> {
     if (!this.video) await this.updateComplete;
     this.expiry.cancel();
+    this.stopStats(false);
     this.controller ??= new PlaybackController(this.video, this.registry);
     this.current = source;
     this.error = null;
@@ -272,6 +289,7 @@ export class KanozaPlayer extends LitElement {
   private fail(error: PlayerError): void {
     this.error = error;
     this.buffering = false;
+    this.stopStats(false);
     this.emit('kanoza-error', { code: error.code, message: error.message, recoverable: error.recoverable });
   }
 
@@ -311,11 +329,12 @@ export class KanozaPlayer extends LitElement {
   }
 
   private onVideoEvent = {
-    play: () => { this.playing = true; this.started = true; this.emit('kanoza-play'); },
-    pause: () => { this.playing = false; this.emit('kanoza-pause'); },
+    play: () => { this.playing = true; this.started = true; this.emit('kanoza-play'); this.startStats(); },
+    pause: () => { this.playing = false; this.emit('kanoza-pause'); this.stopStats(true); },
     ended: () => {
       this.playing = false;
       if (this.live) this.streamEnded = true;
+      this.stopStats(false);
       this.emit('kanoza-ended');
       if (this.autoplayNext) this.next();
     },
@@ -421,6 +440,21 @@ export class KanozaPlayer extends LitElement {
     const stage = this.querySelector('.kanoza-stage') as HTMLElement | null;
     if (this.ownerDocument.fullscreenElement) void this.ownerDocument.exitFullscreen();
     else void stage?.requestFullscreen?.();
+  }
+
+  private readonly stats = new StatsReporter();
+
+  /** Starts the periodic `kanoza-stats` event while the video plays. */
+  private startStats(): void {
+    const every = this.statsInterval > 0 ? Math.max(500, this.statsInterval) : 0;
+    this.stats.start(every, () => this.emit('kanoza-stats', this.getStats()));
+  }
+
+  /** Stops the periodic event; `final` sends one last sample so the numbers at pause time are not lost. */
+  private stopStats(final: boolean): void {
+    const wasRunning = this.stats.active;
+    this.stats.stop();
+    if (final && wasRunning) this.emit('kanoza-stats', this.getStats());
   }
 
   private emit(name: string, detail?: unknown): void {

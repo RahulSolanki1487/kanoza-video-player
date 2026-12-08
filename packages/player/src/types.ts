@@ -1,3 +1,7 @@
+import type { EngineStats } from './core/stats.js';
+
+export type { EngineStats, PlaybackStats } from './core/stats.js';
+
 /** Kinds of media source the player understands. */
 export type SourceType = 'hls' | 'dash' | 'progressive' | 'rtmp';
 
@@ -118,6 +122,8 @@ export interface PlaybackEngine {
   setLevel(id: number | 'auto'): void;
   seekToLiveEdge(): void;
   isLive(): boolean;
+  /** Optional: network numbers for the `kanoza-stats` event. Engines that cannot tell leave this out. */
+  getStats?(): EngineStats;
   destroy(): void;
 }
 
