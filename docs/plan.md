@@ -1,10 +1,10 @@
-# Kinora v1 — Delivery Plan
+# Kanoza v1 — Delivery Plan
 
 As of 27 Nov 2026 · Owner: Rahul
 
-Kinora v1 ships in five phases over about 8 weeks with one developer and Claude. Each phase ends with a gate: working code in the demo app, tests passing, and a check against the approved designs in [`docs/design/`](design/README.md).
+Kanoza v1 ships in five phases over about 8 weeks with one developer and Claude. Each phase ends with a gate: working code in the demo app, tests passing, and a check against the approved designs in [`docs/design/`](design/README.md).
 
-> This file is the source of truth for the plan. Tick items here in PRs as they land. (Drafted in the doc [Kinora v1 — Delivery Plan](https://claude.ai/artifact/DxcR5Rfa7P1XK5WsPVtCNs).)
+> This file is the source of truth for the plan. Tick items here in PRs as they land. (Drafted in the doc [Kanoza v1 — Delivery Plan](https://claude.ai/artifact/DxcR5Rfa7P1XK5WsPVtCNs).)
 
 ## At a glance
 
@@ -26,31 +26,31 @@ Each gate means: you try the demo, and the next phase starts only when it passes
 The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 
 - [x] Research and architecture doc, with RTMP moved to v2 ([architecture.md](architecture.md))
-- [x] Name chosen (Kinora); repo `kinora-video-player`; Apache-2.0 license
+- [x] Name chosen (Kanoza); repo `kanoza-video-player`; Apache-2.0 license
 - [x] Screen designs approved and saved in `docs/design/` (desktop, mobile, live, website, states, theming)
 - [x] Monorepo with npm workspaces and shared TypeScript config
 - [ ] Move the CI workflow and PR template from `docs/setup/github/` into `.github/` (see the README there)
 - [x] Decision records 0001–0004 in [`docs/adr/`](adr/README.md)
 - [ ] Push the branch and open the first PR
-- [ ] Create the free `@kinora` organization on npm, to reserve the package names
+- [ ] Create the free `@kanoza` organization on npm, to reserve the package names
 
 ## Phase 1 — Core player (week 1–2)
 
-**Goal:** a working `<kinora-player>` that plays MP4/WebM and HLS, with the approved Bootstrap UI, theming and a local playlist, usable from plain HTML and React.
+**Goal:** a working `<kanoza-player>` that plays MP4/WebM and HLS, with the approved Bootstrap UI, theming and a local playlist, usable from plain HTML and React.
 
 **Deliverables**
 
 - [x] Lit element rendered in light DOM, so the host site's Bootstrap theme applies
 - [x] Engines: native `<video>` and hls.js (loaded only when a `.m3u8` plays), with automatic quality switching, a size cap and a data-saver cap
 - [x] Control bar: play/pause, previous/next, seek, volume, time, quality menu, speed menu, captions, fullscreen
-- [x] Theming: 10 `--kinora-*` CSS variables that fall back to Bootstrap's, `theme="light | dark | auto"`, and white or black text on the accent, whichever is more readable
+- [x] Theming: 10 `--kanoza-*` CSS variables that fall back to Bootstrap's, `theme="light | dark | auto"`, and white or black text on the accent, whichever is more readable
 - [x] Playlist panel: 10 per page, numbered pages, search, `hide-thumbnails`, "Needs conversion" badge, using a playlist from a local array (`StaticProvider`)
 - [x] States: buffering, unsupported format, network error with retry, RTMP "not in v1" message, empty folder
 - [x] Basic live HLS: LIVE badge, "behind live" readout, Go live button
 - [x] Keyboard shortcuts: Space/K, ←/→, ↑/↓, M, F, N/P
 - [x] Unit tests for source detection, engine choice, formatting, theme contrast and the playlist sources
 - [x] `npm install`, type-check and build pass on your machine
-- [x] `@kinora/react` wrapper with typed props and events
+- [x] `@kanoza/react` wrapper with typed props and events
 - [x] React demo app with sample HLS, MP4, an RTMP link (to show the message) and a playlist
 - [x] README with quick start and theming guide
 
@@ -92,8 +92,8 @@ The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 **Deliverables**
 
 - [x] DASH engine on Shaka Player 5.3.x, loaded only when a `.mpd` plays; same quality menu and events as HLS
-- [x] `@kinora/angular`: standalone component, `@Input`/`@Output`, engine work running outside Angular's change detection
-- [x] `@kinora/vue`: Vue 3 wrapper with `v-model:page`, typed events
+- [x] `@kanoza/angular`: standalone component, `@Input`/`@Output`, engine work running outside Angular's change detection
+- [x] `@kanoza/vue`: Vue 3 wrapper with `v-model:page`, typed events
 - [x] One demo app each for Angular and Vue, matching the React demo
 - [x] Captions: WebVTT tracks from the source and from HLS manifests, a CC menu to pick a language (HLS-manifest subtitles checked in Chrome, Edge and Firefox against Apple's advanced example)
 - [x] Live polish: reconnecting state, "stream ended" state, and a list of live, reconnecting and ended streams in the demo (from the live design)
@@ -119,11 +119,11 @@ The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 - [ ] Size budget checked in CI: core without engines under 30 KB gzipped; hls.js and Shaka loaded only when needed
 - [ ] Reference transcode job: FFmpeg script and container that turn an uploaded file into an HLS ladder (240p–1080p) plus a poster image
 - [ ] Numbered paging for large folders: an optional index (SQLite or Redis) kept up to date by storage events
-- [ ] `kinora-stats` event with bandwidth, bitrate, buffer and dropped frames, for analytics
+- [ ] `kanoza-stats` event with bandwidth, bitrate, buffer and dropped frames, for analytics
 - [ ] Docs site (GitHub Pages): getting started per framework, theming, backend setup, live demos
 - [ ] Release tooling: Changesets for versions and changelog; npm publish with provenance from GitHub Actions
 - [ ] Commit `package-lock.json`; CI switches to `npm ci`
-- [ ] Publish `@kinora/player`, `@kinora/react`, `@kinora/angular` and `@kinora/vue` at 1.0.0
+- [ ] Publish `@kanoza/player`, `@kanoza/react`, `@kanoza/angular` and `@kanoza/vue` at 1.0.0
 
 **Exit criteria (gate)**
 

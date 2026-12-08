@@ -1,7 +1,7 @@
 import '../src/define.js';
 import { LIVE_RECONNECT, ReconnectPolicy, VOD_RECONNECT } from '../src/core/reconnect.js';
 import { toShakaLevels } from '../src/engines/shaka-engine.js';
-import type { KinoraPlayer } from '../src/kinora-player.js';
+import type { KanozaPlayer } from '../src/kanoza-player.js';
 import type { PlaylistItem } from '../src/types.js';
 
 describe('ReconnectPolicy', () => {
@@ -34,8 +34,8 @@ describe('toShakaLevels', () => {
   });
 });
 
-async function mount(props: Partial<KinoraPlayer>): Promise<KinoraPlayer> {
-  const el = document.createElement('kinora-player') as KinoraPlayer;
+async function mount(props: Partial<KanozaPlayer>): Promise<KanozaPlayer> {
+  const el = document.createElement('kanoza-player') as KanozaPlayer;
   Object.assign(el, props);
   document.body.append(el);
   await el.updateComplete;
@@ -54,7 +54,7 @@ describe('live list statuses', () => {
       live({ id: 'w', title: 'Warehouse', status: 'reconnecting', statusNote: 'Signal dropped 0:20 ago' }),
       live({ id: 't', title: 'Town hall', status: 'ended', statusNote: 'Recording available' }),
     ] });
-    const badges = [...el.querySelectorAll('.kinora-item .badge')].map((b) => b.textContent!.trim());
+    const badges = [...el.querySelectorAll('.kanoza-item .badge')].map((b) => b.textContent!.trim());
     expect(badges).toEqual(['LIVE', 'Reconnecting', 'Ended']);
     expect(el.textContent).toContain('Signal dropped 0:20 ago');
     expect(el.textContent).toContain('Recording available');
@@ -69,7 +69,7 @@ describe('live states', () => {
     (el as unknown as { live: boolean }).live = true;
     video.dispatchEvent(new Event('ended'));
     await el.updateComplete;
-    expect(el.querySelector('.kinora-overlay')?.textContent).toContain('This stream has ended');
+    expect(el.querySelector('.kanoza-overlay')?.textContent).toContain('This stream has ended');
   });
 
   it('shows Reconnecting while an engine reports a dropped signal, and clears when playback resumes', async () => {
@@ -82,10 +82,10 @@ describe('live states', () => {
     const el = await mount({ items: [live({ src: 'https://x/live.mp4' })], registry: registry as never });
     events.onReconnecting?.(true);
     await el.updateComplete;
-    expect(el.querySelector('.kinora-overlay')?.textContent).toContain('Reconnecting');
+    expect(el.querySelector('.kanoza-overlay')?.textContent).toContain('Reconnecting');
     el.querySelector('video')!.dispatchEvent(new Event('playing'));
     await el.updateComplete;
-    expect(el.querySelector('.kinora-overlay')?.textContent ?? '').not.toContain('Reconnecting');
+    expect(el.querySelector('.kanoza-overlay')?.textContent ?? '').not.toContain('Reconnecting');
   });
 });
 
@@ -115,7 +115,7 @@ describe('captions', () => {
 describe('mobile settings + PiP', () => {
   it('renders one Settings button that opens quality, speed and captions groups', async () => {
     const fakeTracks = Object.assign([{ kind: 'captions', label: 'EN', language: 'en', mode: 'disabled' }], { addEventListener() {} });
-    const el = document.createElement('kinora-player') as KinoraPlayer;
+    const el = document.createElement('kanoza-player') as KanozaPlayer;
     el.items = [{ id: 'a', src: 'https://x/a.mp4', tracks: [{ src: 'a.vtt', label: 'EN', lang: 'en' }] }];
     document.body.append(el);
     await el.updateComplete;
@@ -127,7 +127,7 @@ describe('mobile settings + PiP', () => {
     expect(btn).not.toBeNull();
     btn.click();
     await el.updateComplete;
-    const text = el.querySelector('.kinora-settings')!.textContent!;
+    const text = el.querySelector('.kanoza-settings')!.textContent!;
     expect(text).toContain('Speed');
     expect(text).toContain('Captions');
     expect(text).not.toContain('Quality'); // single file: no quality levels

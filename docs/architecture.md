@@ -1,10 +1,10 @@
-# Kinora — Research & Architecture
+# Kanoza — Research & Architecture
 
 As of 27 Nov 2026 · Owner: Rahul · Originally drafted in the doc [Video Player Library — Research & Architecture](https://claude.ai/artifact/Bgy9pPqwUZuGxkWgKTXsuS); this file is now the source of truth.
 
 ## Summary
 
-Kinora is one framework-agnostic core, `<kinora-player>`, built as a Lit web component with a pluggable "engine" layer, plus thin Angular, React and Vue wrappers. hls.js plays HLS, Shaka Player plays DASH, the browser's `<video>` plays progressive files, and each engine loads only when needed. The UI is light-DOM markup that uses the host app's Bootstrap 5.3 styles and can be rebranded with `--kinora-*` CSS variables.
+Kanoza is one framework-agnostic core, `<kanoza-player>`, built as a Lit web component with a pluggable "engine" layer, plus thin Angular, React and Vue wrappers. hls.js plays HLS, Shaka Player plays DASH, the browser's `<video>` plays progressive files, and each engine loads only when needed. The UI is light-DOM markup that uses the host app's Bootstrap 5.3 styles and can be rebranded with `--kanoza-*` CSS variables.
 
 v1 excludes RTMP (moved to v2), which removes all media-server work. One requirement still needs a backend:
 
@@ -21,7 +21,7 @@ Key decisions (details in [`docs/adr/`](adr/README.md)):
 | RTMP | Deferred to v2 (MediaMTX → LL-HLS + WebRTC) | Removes server ops from v1; adding it later is a new engine, not an API change |
 | Folder listing | Backend API → S3 / Azure Blob / GCS adapters, 10 per page | Keeps storage keys off the browser. Cloud-agnostic. |
 | Access | Public URLs by default; signed URLs optional, issued by the backend | Matches the requirement |
-| UI | Bootstrap 5.3, light DOM, `--kinora-*` tokens, `theme` attribute | Inherits the host theme; any brand can override it. Bootstrap 6 is still alpha. |
+| UI | Bootstrap 5.3, light DOM, `--kanoza-*` tokens, `theme` attribute | Inherits the host theme; any brand can override it. Bootstrap 6 is still alpha. |
 | License | Apache-2.0 | Explicit patent grant; matches hls.js and Shaka |
 
 No player library offers multi-year LTS (Shaka's only LTS branch, v4.16, ends 31 Jan 2027). Stability comes from pinning exact versions behind an engine adapter, so an engine can be upgraded or swapped without changing the public API.
@@ -38,11 +38,11 @@ Live HLS/DASH links from any source (camera vendors, cloud streaming services) p
 | Support all online video formats | Probe with `canPlayType`; flag AVI/WMV/FLV as "Needs conversion"; convert server-side. | Browser + transcode job |
 | Adaptive streaming (HLS/DASH) | hls.js for HLS, Shaka for DASH, native HLS on iOS 16 and older | Browser |
 | List a folder's videos, 10 per page with pagination | Backend lists the storage prefix and returns pages of 10 | Backend API |
-| Click a list item to play it | Playlist emits `kinora-select`; the core loads that source | Browser |
+| Click a list item to play it | Playlist emits `kanoza-select`; the core loads that source | Browser |
 | Bootstrap design standard | Bootstrap 5.3 classes in light DOM; dark mode through `theme` / `data-bs-theme` | Browser |
 | Public by default, signed URLs optional | Backend returns short-lived URLs in signed mode; player refreshes before expiry | Backend API |
 | Optional thumbnails | `hide-thumbnails` attribute (React: `hideThumbnails`) | Browser |
-| Customisable colours and theme | `--kinora-*` CSS variables falling back to Bootstrap variables | Browser |
+| Customisable colours and theme | `--kanoza-*` CSS variables falling back to Bootstrap variables | Browser |
 
 What plays natively:
 
@@ -84,7 +84,7 @@ flowchart TB
   subgraph Wrappers
     A[Angular wrapper] & R[React wrapper] & V[Vue wrapper] & J[Plain JS / CDN]
   end
-  subgraph Core["kinora-player core · Lit, light DOM"]
+  subgraph Core["kanoza-player core · Lit, light DOM"]
     PC[Playlist controller<br/>providers, paging]
     UI[Bootstrap UI<br/>controls, list, states]
     PL[Player controller<br/>engine choice, quality, events]
@@ -105,10 +105,10 @@ The playlist controller fetches pages from your backend. The player controller h
 
 | Package | Contents | Depends on |
 | --- | --- | --- |
-| `@kinora/player` | Lit element, engines, providers, styles, TypeScript types | lit, hls.js (lazy-loaded); Shaka in Phase 3 |
-| `@kinora/react` | `createComponent` wrapper | `@kinora/player`, `@lit/react` |
-| `@kinora/angular` | Standalone component (Phase 3) | `@kinora/player` |
-| `@kinora/vue` | `defineComponent` wrapper (Phase 3) | `@kinora/player` |
+| `@kanoza/player` | Lit element, engines, providers, styles, TypeScript types | lit, hls.js (lazy-loaded); Shaka in Phase 3 |
+| `@kanoza/react` | `createComponent` wrapper | `@kanoza/player`, `@lit/react` |
+| `@kanoza/angular` | Standalone component (Phase 3) | `@kanoza/player` |
+| `@kanoza/vue` | `defineComponent` wrapper (Phase 3) | `@kanoza/player` |
 | `apps/demo-*` | One demo app per framework | wrappers |
 | `server/video-api` | Reference listing + signing service (Phase 2) | cloud SDKs |
 
@@ -146,7 +146,7 @@ interface PlaybackEngine {
 - **Cap to player size** (`capLevelToPlayerSize` in hls.js; `restrictToElementSize` in Shaka), so a small player never fetches 1080p.
 - **Respect data saver.** When `navigator.connection.saveData` is true (Chromium only), cap at 480p.
 - **Manual override.** The quality menu lists Auto plus every level; picking one locks it until the user returns to Auto.
-- **Stats** (Phase 4): bitrate, bandwidth estimate, buffer length and dropped frames in a `kinora-stats` event.
+- **Stats** (Phase 4): bitrate, bandwidth estimate, buffer length and dropped frames in a `kanoza-stats` event.
 
 ### RTMP via a media server (v2)
 
@@ -209,13 +209,13 @@ Storage APIs can't filter by extension, so the backend keeps fetching until it h
 The approved screens are in [`docs/design/`](design/README.md). The UI is plain Bootstrap 5.3 markup in light DOM, because Bootstrap's global CSS can't reach inside a shadow DOM.
 
 ```html
-<kinora-player
+<kanoza-player
   folder="courses/onboarding/"
   page-size="10"
   theme="auto"
   hide-thumbnails
   autoplay-next>
-</kinora-player>
+</kanoza-player>
 ```
 
 | Property / attribute | Type | Default | Purpose |
@@ -235,26 +235,26 @@ The approved screens are in [`docs/design/`](design/README.md). The UI is plain 
 
 | Methods | Events |
 | --- | --- |
-| `play()`, `pause()`, `seek(t)`, `seekToLive()` | `kinora-ready`, `kinora-play`, `kinora-pause`, `kinora-ended` |
-| `load(source)`, `next()`, `previous()`, `selectIndex(i)` | `kinora-source-change`, `kinora-select` |
-| `goToPage(n)`, `refresh()` | `kinora-page-change` |
-| `getQualities()`, `setQuality(id \| 'auto')` | `kinora-levels`, `kinora-quality-change` |
-| `refreshTheme()` | `kinora-error` |
+| `play()`, `pause()`, `seek(t)`, `seekToLive()` | `kanoza-ready`, `kanoza-play`, `kanoza-pause`, `kanoza-ended` |
+| `load(source)`, `next()`, `previous()`, `selectIndex(i)` | `kanoza-source-change`, `kanoza-select` |
+| `goToPage(n)`, `refresh()` | `kanoza-page-change` |
+| `getQualities()`, `setQuality(id \| 'auto')` | `kanoza-levels`, `kanoza-quality-change` |
+| `refreshTheme()` | `kanoza-error` |
 
 ### Theme tokens
 
 | Variable | Styles | Default |
 | --- | --- | --- |
-| `--kinora-accent` | Play button, progress, active item, current page | `var(--bs-primary)` |
-| `--kinora-accent-contrast` | Text and icons on the accent | auto (white or black) |
-| `--kinora-bg` | Player and playlist background | `var(--bs-body-bg)` |
-| `--kinora-surface` | Control bar and list header | `var(--bs-tertiary-bg)` |
-| `--kinora-text` | Main text and icons | `var(--bs-body-color)` |
-| `--kinora-muted` | Times, file details, counts | `var(--bs-secondary-color)` |
-| `--kinora-border` | Borders and dividers | `var(--bs-border-color)` |
-| `--kinora-radius` | Corner radius | `var(--bs-border-radius)` |
-| `--kinora-font` | Font family | inherit |
-| `--kinora-video-bg` | Area behind the video | `#000` |
+| `--kanoza-accent` | Play button, progress, active item, current page | `var(--bs-primary)` |
+| `--kanoza-accent-contrast` | Text and icons on the accent | auto (white or black) |
+| `--kanoza-bg` | Player and playlist background | `var(--bs-body-bg)` |
+| `--kanoza-surface` | Control bar and list header | `var(--bs-tertiary-bg)` |
+| `--kanoza-text` | Main text and icons | `var(--bs-body-color)` |
+| `--kanoza-muted` | Times, file details, counts | `var(--bs-secondary-color)` |
+| `--kanoza-border` | Borders and dividers | `var(--bs-border-color)` |
+| `--kanoza-radius` | Corner radius | `var(--bs-border-radius)` |
+| `--kanoza-font` | Font family | inherit |
+| `--kanoza-video-bg` | Area behind the video | `#000` |
 
 ## Platforms
 

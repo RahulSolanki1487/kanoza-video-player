@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Kinora theming and branding</title>
+<title>Kanoza theming and branding</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -53,24 +53,24 @@ button{font-family:inherit}
 <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <div>
 <h2 style="margin: 0 0 8px; font-size: 15px; font-weight: 600">Settings on the element</h2>
-<pre style="margin: 0; padding: 14px 16px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.6; white-space: pre-wrap; color: #212529">&lt;kinora-player
+<pre style="margin: 0; padding: 14px 16px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.6; white-space: pre-wrap; color: #212529">&lt;kanoza-player
   folder="courses/onboarding/"
   theme="auto"          // light | dark | auto
   hide-thumbnails&gt;      // opt out of thumbnails
-&lt;/kinora-player&gt;
+&lt;/kanoza-player&gt;
 
 // React
-&lt;KinoraPlayer folder="courses/onboarding/" theme="auto" hideThumbnails /&gt;</pre>
+&lt;KanozaPlayer folder="courses/onboarding/" theme="auto" hideThumbnails /&gt;</pre>
 </div>
 <div>
 <h2 style="margin: 0 0 8px; font-size: 15px; font-weight: 600">Brand it with CSS variables</h2>
-<pre style="margin: 0; padding: 14px 16px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.6; white-space: pre-wrap; color: #212529">kinora-player.brand-teal {
-  --kinora-accent: #0f766e;
-  --kinora-surface: #f0fdfa;
-  --kinora-text: #134e4a;
-  --kinora-border: #cce7e3;
-  --kinora-radius: 12px;
-  --kinora-font: 'Inter', sans-serif;
+<pre style="margin: 0; padding: 14px 16px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.6; white-space: pre-wrap; color: #212529">kanoza-player.brand-teal {
+  --kanoza-accent: #0f766e;
+  --kanoza-surface: #f0fdfa;
+  --kanoza-text: #134e4a;
+  --kanoza-border: #cce7e3;
+  --kanoza-radius: 12px;
+  --kanoza-font: 'Inter', sans-serif;
 }</pre>
 </div>
 </div>
@@ -121,16 +121,16 @@ class Component extends DCLogic {
       };
     });
     const tokens = [
-      { name: '--kinora-accent', what: 'Play button, progress, active item, current page', def: 'var(--bs-primary)' },
-      { name: '--kinora-accent-contrast', what: 'Text and icons on the accent', def: 'auto (white or black)' },
-      { name: '--kinora-bg', what: 'Player and playlist background', def: 'var(--bs-body-bg)' },
-      { name: '--kinora-surface', what: 'Control bar and list header', def: 'var(--bs-tertiary-bg)' },
-      { name: '--kinora-text', what: 'Main text and icons', def: 'var(--bs-body-color)' },
-      { name: '--kinora-muted', what: 'Times, file details, counts', def: 'var(--bs-secondary-color)' },
-      { name: '--kinora-border', what: 'Borders and dividers', def: 'var(--bs-border-color)' },
-      { name: '--kinora-radius', what: 'Corner radius', def: 'var(--bs-border-radius)' },
-      { name: '--kinora-font', what: 'Font family', def: 'inherit (site font)' },
-      { name: '--kinora-video-bg', what: 'Area behind the video', def: '#000' }
+      { name: '--kanoza-accent', what: 'Play button, progress, active item, current page', def: 'var(--bs-primary)' },
+      { name: '--kanoza-accent-contrast', what: 'Text and icons on the accent', def: 'auto (white or black)' },
+      { name: '--kanoza-bg', what: 'Player and playlist background', def: 'var(--bs-body-bg)' },
+      { name: '--kanoza-surface', what: 'Control bar and list header', def: 'var(--bs-tertiary-bg)' },
+      { name: '--kanoza-text', what: 'Main text and icons', def: 'var(--bs-body-color)' },
+      { name: '--kanoza-muted', what: 'Times, file details, counts', def: 'var(--bs-secondary-color)' },
+      { name: '--kanoza-border', what: 'Borders and dividers', def: 'var(--bs-border-color)' },
+      { name: '--kanoza-radius', what: 'Corner radius', def: 'var(--bs-border-radius)' },
+      { name: '--kanoza-font', what: 'Font family', def: 'inherit (site font)' },
+      { name: '--kanoza-video-bg', what: 'Area behind the video', def: '#000' }
     ];
     return { variants, tokens };
   }

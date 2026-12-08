@@ -1,5 +1,5 @@
 {
-  "name": "@kinora/video-api",
+  "name": "@kanoza/video-api",
   "version": "0.1.0",
   "private": true,
   "description": "Reference backend: lists a storage folder as pages of videos, with public or signed URLs.",

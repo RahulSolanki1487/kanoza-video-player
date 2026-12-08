@@ -1,7 +1,7 @@
 {
-  "name": "@kinora/react",
+  "name": "@kanoza/react",
   "version": "0.1.0",
-  "description": "React wrapper for the Kinora video player.",
+  "description": "React wrapper for the Kanoza video player.",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -13,7 +13,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@kinora/player": "^0.1.0",
+    "@kanoza/player": "^0.1.0",
     "@lit/react": "^1.0.8"
   },
   "peerDependencies": {

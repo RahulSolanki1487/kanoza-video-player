@@ -1,7 +1,7 @@
-# Kinora Player — approved screen designs
+# Kanoza Player — approved screen designs
 
 Approved on 27 Nov 2026. These screens are the visual spec for v1: the player should match them.
-Live, editable canvas: [Kinora Player — Screen Designs](https://claude.ai/artifact/STH8RzDWz1PAoiWwfBG5ih).
+Live, editable canvas: [Kanoza Player — Screen Designs](https://claude.ai/artifact/STH8RzDWz1PAoiWwfBG5ih).
 
 | Screen | Image | What it shows |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ Live, editable canvas: [Kinora Player — Screen Designs](https://claude.ai/arti
 ## Design rules the code must follow
 
 - **Stock Bootstrap 5.3** classes and tokens. The player renders in light DOM, so the host site's Bootstrap theme applies.
-- **Theme tokens** (`--kinora-*`) fall back to Bootstrap variables. See the table in [theming.png](images/theming.png).
+- **Theme tokens** (`--kanoza-*`) fall back to Bootstrap variables. See the table in [theming.png](images/theming.png).
 - **`theme="light | dark | auto"`** and **`hide-thumbnails`** (React: `hideThumbnails`) are part of the public API.
 - **Text on the accent colour** switches between white and black, whichever is more readable.
 - **Touch targets** are at least 44 px on mobile. Every icon-only button has an `aria-label`.

@@ -1,7 +1,7 @@
 {
-  "name": "kinora-video-player",
+  "name": "kanoza-video-player",
   "private": true,
-  "description": "Kinora: an adaptive video player web component with a folder playlist, for Angular, React and Vue.",
+  "description": "Kanoza: an adaptive video player web component with a folder playlist, for Angular, React and Vue.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -13,11 +13,11 @@
     "server/*"
   ],
   "scripts": {
-    "build": "npm run build -w @kinora/player && npm run build -w @kinora/react && npm run build -w @kinora/vue && npm run build -w @kinora/angular",
+    "build": "npm run build -w @kanoza/player && npm run build -w @kanoza/react && npm run build -w @kanoza/vue && npm run build -w @kanoza/angular",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm test -w @kinora/player && npm test -w @kinora/vue && npm test -w @kinora/angular && npm test -w @kinora/video-api",
+    "test": "npm test -w @kanoza/player && npm test -w @kanoza/vue && npm test -w @kanoza/angular && npm test -w @kanoza/video-api",
     "dev": "npm run dev -w demo-react",
-    "dev:api": "npm run dev -w @kinora/video-api"
+    "dev:api": "npm run dev -w @kanoza/video-api"
   },
   "devDependencies": {
     "typescript": "~5.9.2"
