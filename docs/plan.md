@@ -68,20 +68,20 @@ The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 **Deliverables**
 
 - [x] Reference backend `server/video-api` (Node.js + Fastify, TypeScript) serving `GET /api/videos?folder=&page=&pageSize=&cursor=&q=`
-- [x] Storage adapters behind one interface: AWS S3 and S3-compatible storage (MinIO, Cloudflare R2), Azure Blob, Google Cloud Storage
+- [x] Storage adapters behind one interface: AWS S3 and S3-compatible storage (SeaweedFS, MinIO, Cloudflare R2), Azure Blob, Google Cloud Storage
 - [x] Lists video files only, keeps fetching until a page has 10 results, and maps each storage page token to an opaque cursor
 - [x] Prefers an HLS `master.m3u8` next to a file when one exists; marks AVI/WMV/FLV as `playable: false`
 - [x] `accessMode: public | signed`, with signed links per cloud: S3 presigned URLs, Azure user-delegation SAS, GCS V4 signed URLs
 - [x] Player: signed-link refresh before expiry, resuming at the same time ("Refreshing access…" state from the designs)
 - [x] Player: `requestHeaders` / `withCredentials` documented for token-protected HLS segments
 - [x] Pagination: Prev/Next using page tokens by default, numbered pages when the backend returns a total count
-- [x] Docker Compose dev stack with MinIO and sample videos, so the playlist works locally without a cloud account
+- [x] Docker Compose dev stack with SeaweedFS (S3) and sample videos, so the playlist works locally without a cloud account
 - [x] Setup guide: bucket CORS (`Range` header; expose `Content-Range`, `Accept-Ranges`), content types, `+faststart` for MP4s
-- [ ] Integration tests for each adapter (MinIO in CI; Azure and GCS through their local emulators, Azurite and fake-gcs-server)
+- [x] Integration tests for each adapter: S3 (SeaweedFS), Azure (Azurite) and GCS (fake-gcs-server) pass locally, and run in a manual CI job. SeaweedFS replaced MinIO because MinIO no longer publishes official images.
 
 **Exit criteria (gate)**
 
-- The demo lists a MinIO folder of 24+ videos, 10 per page, and plays any item when it is clicked.
+- The demo lists a local S3 (SeaweedFS) folder of 24+ videos, 10 per page, and plays any item when it is clicked.
 - The same backend runs unchanged against a real S3 bucket and an Azure container, configured only through environment variables.
 - A signed link that expires during playback refreshes without the viewer noticing more than a brief spinner.
 

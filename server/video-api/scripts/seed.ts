@@ -43,7 +43,7 @@ async function main() {
       if (!/BucketAlreadyOwnedByYou|BucketAlreadyExists/.test(String((e as Error).name))) throw e;
     }
     for (const name of names) await s3.send(new PutObjectCommand({ Bucket: bucket, Key: name, Body: clip, ContentType: 'video/mp4' }));
-    console.log(`S3 (MinIO): uploaded ${names.length} videos to ${bucket}/${FOLDER}/`);
+    console.log(`S3 (SeaweedFS): uploaded ${names.length} videos to ${bucket}/${FOLDER}/`);
   }
 }
 

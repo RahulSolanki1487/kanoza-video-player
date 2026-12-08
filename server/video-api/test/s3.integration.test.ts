@@ -4,11 +4,11 @@ import { createS3Adapter } from '../src/adapters/s3.js';
 import { createServer } from '../src/compose.js';
 import { loadConfig } from '../src/config.js';
 
-// Needs MinIO: `docker compose up -d minio`, then S3_TEST_ENDPOINT=http://127.0.0.1:9000 npm run test:integration
+// Needs an S3 emulator: `docker compose up -d s3`, then S3_TEST_ENDPOINT=http://127.0.0.1:9000 npm run test:integration
 const endpoint = process.env.S3_TEST_ENDPOINT;
 const env = { STORAGE_PROVIDER: 's3', S3_BUCKET: 'kanoza-test', S3_ENDPOINT: endpoint, S3_ACCESS_KEY_ID: 'minioadmin', S3_SECRET_ACCESS_KEY: 'minioadmin' };
 
-describe.skipIf(!endpoint)('S3 adapter (MinIO)', () => {
+describe.skipIf(!endpoint)('S3 adapter (SeaweedFS)', () => {
   beforeAll(async () => {
     const s3 = new S3Client({ region: 'us-east-1', endpoint, forcePathStyle: true, credentials: { accessKeyId: 'minioadmin', secretAccessKey: 'minioadmin' } });
     try { await s3.send(new CreateBucketCommand({ Bucket: 'kanoza-test' })); } catch { /* already exists */ }
