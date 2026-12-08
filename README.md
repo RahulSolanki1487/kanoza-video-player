@@ -91,6 +91,8 @@ Keyboard: Space/K play, Left/Right seek 5 s, Up/Down volume, M mute, F fullscree
 npm install
 npm run typecheck && npm test && npm run build
 npm run dev          # React demo
+npm run test:integration   # storage adapters; needs `docker compose up -d` (see docs/setup/storage.md)
+npm run test:e2e           # Playwright on Chromium, Firefox, WebKit; first run: npm run install:browsers -w @kanoza/e2e
 ```
 
 ## Docs

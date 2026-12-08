@@ -8,6 +8,7 @@
     "url": "https://github.com/RahulSolanki1487/kanoza-video-player.git"
   },
   "workspaces": [
+    "e2e",
     "packages/*",
     "apps/*",
     "server/*"
@@ -16,6 +17,7 @@
     "build": "npm run build -w @kanoza/player && npm run build -w @kanoza/react && npm run build -w @kanoza/vue && npm run build -w @kanoza/angular",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test:integration": "npm run test:integration -w @kanoza/video-api",
+    "test:e2e": "npm run build -w @kanoza/player && npm test -w @kanoza/e2e",
     "test": "npm test -w @kanoza/player && npm test -w @kanoza/vue && npm test -w @kanoza/angular && npm test -w @kanoza/video-api",
     "dev": "npm run dev -w demo-react",
     "dev:api": "npm run dev -w @kanoza/video-api"
