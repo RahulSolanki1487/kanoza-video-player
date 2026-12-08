@@ -60,6 +60,16 @@ In Vue add `isCustomElement: (tag) => tag === 'kanoza-player'` to the template c
 
 Folder playlists: run the reference backend and set `folder="projects/onboarding/"` and `provider-url` (see [storage and backend setup](docs/setup/storage.md)). The quality menu appears only for adaptive sources (HLS with several levels); plain MP4 files play without it.
 
+## Bundlers and server-side rendering
+
+HLS and DASH engines are optional peer dependencies. Bundlers such as webpack (Next.js) and Vite try to resolve them even though they load only when a stream plays, so install the ones you use, or the build fails with "Can't resolve 'hls.js'" or "'shaka-player'":
+
+```sh
+npm install hls.js@~1.7.4 shaka-player@~5.3.0
+```
+
+`@kanoza/react` is marked `'use client'`, so you can import it from a Next.js App Router page without adding the directive yourself. The element registers only in the browser, and renders an empty `<kanoza-player>` tag on the server. Checked against Next.js 15 (App Router) and Nuxt 3: both build, and the page server-renders with HTTP 200.
+
 ## Theming
 
 Set any of the ten variables on the element or an ancestor. Unset ones fall back to Bootstrap's.

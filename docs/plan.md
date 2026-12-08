@@ -99,7 +99,7 @@ The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 - [x] Live polish: reconnecting state, "stream ended" state, and a list of live, reconnecting and ended streams in the demo (from the live design)
 - [x] Mobile settings button that combines quality, speed and captions, as in the mobile design
 - [x] Picture-in-picture button where the browser supports it
-- [ ] Server-side rendering check: the element registers only in the browser in Next.js, Nuxt and Angular SSR (done: plain Node import, Vue server renderer, Angular SSR in plain Node. Still to run: a real Next.js app and a real Nuxt app)
+- [x] Server-side rendering check: the element registers only in the browser. Verified with plain Node import, Vue server renderer, Angular SSR in plain Node, and real Next.js 15 (App Router) and Nuxt 3 apps installed from packed tarballs: both build and serve the page with HTTP 200. Found and fixed: `@kanoza/react` needed `'use client'`; hls.js and shaka-player must be installed for bundlers to resolve (README). Not checked: hydration in a real browser (Phase 4 end-to-end tests).
 
 **Exit criteria (gate)**
 

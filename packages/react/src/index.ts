@@ -1,3 +1,5 @@
+'use client';
+// Next.js App Router: this wrapper uses React hooks, so it must run as a client component.
 // Registers <kanoza-player> even if a bundler tree-shakes the class import.
 import '@kanoza/player/define';
 import { KanozaPlayer } from '@kanoza/player';
