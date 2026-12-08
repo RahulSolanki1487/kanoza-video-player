@@ -9,7 +9,7 @@ describe('SSR safety', () => {
 
   it('imports the package entry and the define entry without throwing', async () => {
     const index = await import('../src/index.js');
-    expect(index.KinoraPlayer).toBeTypeOf('function');
+    expect(index.KanozaPlayer).toBeTypeOf('function');
     await expect(import('../src/define.js')).resolves.toBeDefined();
   });
 

@@ -1,4 +1,4 @@
-import { Player, type PlaylistItem } from '@kinora/react';
+import { Player, type PlaylistItem } from '@kanoza/react';
 import { useState } from 'react';
 import { API_URL, FOLDER, liveItems, vodItems } from './demo-data';
 
@@ -11,7 +11,7 @@ export function App() {
   return (
     <div className="container py-4" data-bs-theme={theme === 'auto' ? undefined : theme}>
       <div className="d-flex gap-3 align-items-center mb-3 flex-wrap">
-        <h1 className="h4 mb-0 me-auto">Kinora demo (React)</h1>
+        <h1 className="h4 mb-0 me-auto">Kanoza demo (React)</h1>
         <select className="form-select form-select-sm w-auto" value={mode} onChange={(e) => setMode(e.target.value as typeof mode)} aria-label="Playlist source">
           <option value="static">Local array</option><option value="live">Live streams</option><option value="folder">Folder (API)</option>
         </select>

@@ -1,6 +1,6 @@
 # Local dev stack: storage emulators, so the folder playlist works without a cloud account.
 #   docker compose up -d
-#   npm run seed -w @kinora/video-api          # uploads 24 sample videos
+#   npm run seed -w @kanoza/video-api          # uploads 24 sample videos
 #   STORAGE_PROVIDER=azure ... npm run dev:api  (see server/video-api/.env.example)
 services:
   minio:

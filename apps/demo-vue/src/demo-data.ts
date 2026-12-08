@@ -1,6 +1,6 @@
-import type { PlaylistItem } from '@kinora/vue';
+import type { PlaylistItem } from '@kanoza/vue';
 
-const VTT = 'data:text/vtt;charset=utf-8,' + encodeURIComponent('WEBVTT\n\n00:00:00.000 --> 00:00:05.000\nHello from Kinora captions\n\n00:00:05.000 --> 00:00:10.000\nSwitch languages from the CC menu\n');
+const VTT = 'data:text/vtt;charset=utf-8,' + encodeURIComponent('WEBVTT\n\n00:00:00.000 --> 00:00:05.000\nHello from Kanoza captions\n\n00:00:05.000 --> 00:00:10.000\nSwitch languages from the CC menu\n');
 const FLOWER = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
 
 export const vodItems: PlaylistItem[] = [

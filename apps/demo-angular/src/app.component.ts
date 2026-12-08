@@ -1,5 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
-import { KinoraPlayerComponent, type PlaylistItem } from '@kinora/angular';
+import { KanozaPlayerComponent, type PlaylistItem } from '@kanoza/angular';
 import { API_URL, FOLDER, liveItems, vodItems } from './demo-data';
 
 type Mode = 'static' | 'live' | 'folder';
@@ -7,11 +7,11 @@ type Mode = 'static' | 'live' | 'folder';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [KinoraPlayerComponent],
+  imports: [KanozaPlayerComponent],
   template: `
     <div class="container py-4" [attr.data-bs-theme]="theme() === 'auto' ? null : theme()">
       <div class="d-flex gap-3 align-items-center mb-3 flex-wrap">
-        <h1 class="h4 mb-0 me-auto">Kinora demo (Angular)</h1>
+        <h1 class="h4 mb-0 me-auto">Kanoza demo (Angular)</h1>
         <select class="form-select form-select-sm w-auto" aria-label="Playlist source" [value]="mode()" (change)="mode.set($any($event.target).value)">
           <option value="static">Local array</option><option value="live">Live streams</option><option value="folder">Folder (API)</option>
         </select>
@@ -24,7 +24,7 @@ type Mode = 'static' | 'live' | 'folder';
         </div>
       </div>
       @for (m of [mode()]; track m) {
-        <kinora-video
+        <kanoza-video
           [items]="m === 'folder' ? undefined : items()"
           [folder]="m === 'folder' ? folder : undefined"
           [providerUrl]="m === 'folder' ? apiUrl : undefined"
@@ -33,8 +33,8 @@ type Mode = 'static' | 'live' | 'folder';
           [hideThumbnails]="!thumbs()"
           [autoplayNext]="true"
           [(page)]="page"
-          (kinoraSelect)="last.set('select: ' + title($event))"
-          (kinoraError)="last.set('error: ' + $event.detail.code)"
+          (kanozaSelect)="last.set('select: ' + title($event))"
+          (kanozaError)="last.set('error: ' + $event.detail.code)"
         />
       }
       <p class="text-body-secondary small mt-3 mb-0">Last event: {{ last() || '–' }} · page {{ page() }}</p>

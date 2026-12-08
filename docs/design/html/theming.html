@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="utf-8">
-<title>Kinora theming and branding</title>
+<title>Kanoza theming and branding</title>
 
 <style>
 body{margin:0}
@@ -150,24 +150,24 @@ button{font-family:inherit}
 <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <div>
 <h2 style="margin: 0 0 8px; font-size: 15px; font-weight: 600">Settings on the element</h2>
-<pre style="margin: 0; padding: 14px 16px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.6; white-space: pre-wrap; color: #212529">&lt;kinora-player
+<pre style="margin: 0; padding: 14px 16px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.6; white-space: pre-wrap; color: #212529">&lt;kanoza-player
   folder="courses/onboarding/"
   theme="auto"          // light | dark | auto
   hide-thumbnails&gt;      // opt out of thumbnails
-&lt;/kinora-player&gt;
+&lt;/kanoza-player&gt;
 
 // React
-&lt;KinoraPlayer folder="courses/onboarding/" theme="auto" hideThumbnails /&gt;</pre>
+&lt;KanozaPlayer folder="courses/onboarding/" theme="auto" hideThumbnails /&gt;</pre>
 </div>
 <div>
 <h2 style="margin: 0 0 8px; font-size: 15px; font-weight: 600">Brand it with CSS variables</h2>
-<pre style="margin: 0; padding: 14px 16px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.6; white-space: pre-wrap; color: #212529">kinora-player.brand-teal {
-  --kinora-accent: #0f766e;
-  --kinora-surface: #f0fdfa;
-  --kinora-text: #134e4a;
-  --kinora-border: #cce7e3;
-  --kinora-radius: 12px;
-  --kinora-font: 'Inter', sans-serif;
+<pre style="margin: 0; padding: 14px 16px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.6; white-space: pre-wrap; color: #212529">kanoza-player.brand-teal {
+  --kanoza-accent: #0f766e;
+  --kanoza-surface: #f0fdfa;
+  --kanoza-text: #134e4a;
+  --kanoza-border: #cce7e3;
+  --kanoza-radius: 12px;
+  --kanoza-font: 'Inter', sans-serif;
 }</pre>
 </div>
 </div>
@@ -178,43 +178,43 @@ button{font-family:inherit}
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #f8f9fa; border-bottom: 1px solid #dee2e6; font-weight: 600; padding: 8px 12px; gap: 12px"><span>Variable</span><span>Styles</span><span>Default</span></div>
 
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 7px 12px; gap: 12px; border-bottom: 1px solid #dee2e6">
-<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kinora-accent</code><span>Play button, progress, active item, current page</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">var(--bs-primary)</code>
+<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kanoza-accent</code><span>Play button, progress, active item, current page</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">var(--bs-primary)</code>
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 7px 12px; gap: 12px; border-bottom: 1px solid #dee2e6">
-<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kinora-accent-contrast</code><span>Text and icons on the accent</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">auto (white or black)</code>
+<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kanoza-accent-contrast</code><span>Text and icons on the accent</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">auto (white or black)</code>
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 7px 12px; gap: 12px; border-bottom: 1px solid #dee2e6">
-<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kinora-bg</code><span>Player and playlist background</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">var(--bs-body-bg)</code>
+<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kanoza-bg</code><span>Player and playlist background</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">var(--bs-body-bg)</code>
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 7px 12px; gap: 12px; border-bottom: 1px solid #dee2e6">
-<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kinora-surface</code><span>Control bar and list header</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">var(--bs-tertiary-bg)</code>
+<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kanoza-surface</code><span>Control bar and list header</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">var(--bs-tertiary-bg)</code>
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 7px 12px; gap: 12px; border-bottom: 1px solid #dee2e6">
-<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kinora-text</code><span>Main text and icons</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">var(--bs-body-color)</code>
+<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kanoza-text</code><span>Main text and icons</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">var(--bs-body-color)</code>
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 7px 12px; gap: 12px; border-bottom: 1px solid #dee2e6">
-<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kinora-muted</code><span>Times, file details, counts</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">var(--bs-secondary-color)</code>
+<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kanoza-muted</code><span>Times, file details, counts</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">var(--bs-secondary-color)</code>
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 7px 12px; gap: 12px; border-bottom: 1px solid #dee2e6">
-<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kinora-border</code><span>Borders and dividers</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">var(--bs-border-color)</code>
+<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kanoza-border</code><span>Borders and dividers</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">var(--bs-border-color)</code>
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 7px 12px; gap: 12px; border-bottom: 1px solid #dee2e6">
-<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kinora-radius</code><span>Corner radius</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">var(--bs-border-radius)</code>
+<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kanoza-radius</code><span>Corner radius</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">var(--bs-border-radius)</code>
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 7px 12px; gap: 12px; border-bottom: 1px solid #dee2e6">
-<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kinora-font</code><span>Font family</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">inherit (site font)</code>
+<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kanoza-font</code><span>Font family</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">inherit (site font)</code>
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 7px 12px; gap: 12px; border-bottom: 1px solid #dee2e6">
-<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kinora-video-bg</code><span>Area behind the video</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">#000</code>
+<code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #ab296a; overflow-wrap: anywhere">--kanoza-video-bg</code><span>Area behind the video</span><code style="font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #495057; overflow-wrap: anywhere">#000</code>
 </div>
 
 </div>

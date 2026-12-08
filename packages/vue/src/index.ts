@@ -1,28 +1,28 @@
 import {
-  KinoraPlayer as KinoraPlayerElement,
+  KanozaPlayer as KanozaPlayerElement,
   type AbrOptions, type PlaylistItem, type PlaylistProvider, type QualityLevel, type ThemeMode, type VideoSource,
-} from '@kinora/player';
-// Registers <kinora-player>; the bundler must keep this side-effect import.
-import '@kinora/player/define';
+} from '@kanoza/player';
+// Registers <kanoza-player>; the bundler must keep this side-effect import.
+import '@kanoza/player/define';
 import { defineComponent, h, onBeforeUnmount, onMounted, ref, watch, type PropType } from 'vue';
 
 export type {
   AbrOptions, PlaylistItem, PlaylistPage, PlaylistProvider, PlayerError, QualityLevel, ThemeMode, VideoSource,
-} from '@kinora/player';
-export { StaticProvider, HttpProvider } from '@kinora/player';
+} from '@kanoza/player';
+export { StaticProvider, HttpProvider } from '@kanoza/player';
 
 /** Element event name → Vue emit name. */
 const EVENTS = {
-  'kinora-ready': 'ready',
-  'kinora-play': 'play',
-  'kinora-pause': 'pause',
-  'kinora-ended': 'ended',
-  'kinora-source-change': 'sourceChange',
-  'kinora-select': 'select',
-  'kinora-page-change': 'pageChange',
-  'kinora-levels': 'levels',
-  'kinora-quality-change': 'qualityChange',
-  'kinora-error': 'error',
+  'kanoza-ready': 'ready',
+  'kanoza-play': 'play',
+  'kanoza-pause': 'pause',
+  'kanoza-ended': 'ended',
+  'kanoza-source-change': 'sourceChange',
+  'kanoza-select': 'select',
+  'kanoza-page-change': 'pageChange',
+  'kanoza-levels': 'levels',
+  'kanoza-quality-change': 'qualityChange',
+  'kanoza-error': 'error',
 } as const;
 
 const PROP_KEYS = [
@@ -31,11 +31,11 @@ const PROP_KEYS = [
 ] as const;
 
 /**
- * `<KinoraPlayer>` for Vue 3. Props mirror the element's properties; events are emitted in camelCase
+ * `<KanozaPlayer>` for Vue 3. Props mirror the element's properties; events are emitted in camelCase
  * (`@select`, `@error`...); `v-model:page` follows the playlist page.
  */
-export const KinoraPlayer = defineComponent({
-  name: 'KinoraPlayer',
+export const KanozaPlayer = defineComponent({
+  name: 'KanozaPlayer',
   props: {
     src: String,
     source: Object as PropType<VideoSource>,
@@ -72,7 +72,7 @@ export const KinoraPlayer = defineComponent({
     'update:page': (_page: number) => true,
   },
   setup(props, { emit, expose }) {
-    const el = ref<KinoraPlayerElement | null>(null);
+    const el = ref<KanozaPlayerElement | null>(null);
     const listeners: [string, EventListener][] = [];
 
     const applyProps = () => {
@@ -89,7 +89,7 @@ export const KinoraPlayer = defineComponent({
       for (const [name, emitName] of Object.entries(EVENTS)) {
         const fn: EventListener = (e) => {
           (emit as unknown as (n: string, e: Event) => void)(emitName, e);
-          if (name === 'kinora-page-change') emit('update:page', (e as CustomEvent<{ page: number }>).detail.page);
+          if (name === 'kanoza-page-change') emit('update:page', (e as CustomEvent<{ page: number }>).detail.page);
         };
         el.value!.addEventListener(name, fn);
         listeners.push([name, fn]);
@@ -119,6 +119,6 @@ export const KinoraPlayer = defineComponent({
       getQualities: (): QualityLevel[] => el.value?.getQualities() ?? [],
     });
 
-    return () => h('kinora-player', { ref: el });
+    return () => h('kanoza-player', { ref: el });
   },
 });

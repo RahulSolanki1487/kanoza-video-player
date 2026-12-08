@@ -6,13 +6,13 @@ import { loadConfig } from '../src/config.js';
 
 // Needs fake-gcs-server: `docker compose up -d fake-gcs`, then GCS_TEST_ENDPOINT=http://127.0.0.1:4443 npm run test:integration
 const endpoint = process.env.GCS_TEST_ENDPOINT;
-const env = { STORAGE_PROVIDER: 'gcs', GCS_BUCKET: 'kinora-test', GCS_API_ENDPOINT: endpoint, GCS_PROJECT_ID: 'test' };
+const env = { STORAGE_PROVIDER: 'gcs', GCS_BUCKET: 'kanoza-test', GCS_API_ENDPOINT: endpoint, GCS_PROJECT_ID: 'test' };
 
 describe.skipIf(!endpoint)('GCS adapter (fake-gcs-server)', () => {
   beforeAll(async () => {
     const storage = new Storage({ apiEndpoint: endpoint, projectId: 'test' });
-    const bucket = storage.bucket('kinora-test');
-    if (!(await bucket.exists())[0]) await storage.createBucket('kinora-test');
+    const bucket = storage.bucket('kanoza-test');
+    if (!(await bucket.exists())[0]) await storage.createBucket('kanoza-test');
     for (let i = 1; i <= 24; i++) await bucket.file(`projects/onboarding/${String(i).padStart(2, '0')}.mp4`).save(`v${i}`, { contentType: 'video/mp4' });
     await bucket.file('projects/onboarding/notes.txt').save('x');
   });

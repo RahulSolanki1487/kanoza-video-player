@@ -4,11 +4,11 @@ Status: Accepted · 2026-11-27
 
 ## Context
 
-Kinora must work in Angular, React and Vue apps, and also in plain HTML pages. Writing three native implementations would triple the work for every feature and bug fix.
+Kanoza must work in Angular, React and Vue apps, and also in plain HTML pages. Writing three native implementations would triple the work for every feature and bug fix.
 
 ## Decision
 
-All player logic lives in one custom element, `<kinora-player>`, built with Lit (BSD-3-Clause). `@kinora/react`, `@kinora/angular` and `@kinora/vue` are thin wrappers (under ~100 lines each) that map props and events and add TypeScript types. React uses `@lit/react` `createComponent`, which also covers React 18.
+All player logic lives in one custom element, `<kanoza-player>`, built with Lit (BSD-3-Clause). `@kanoza/react`, `@kanoza/angular` and `@kanoza/vue` are thin wrappers (under ~100 lines each) that map props and events and add TypeScript types. React uses `@lit/react` `createComponent`, which also covers React 18.
 
 ## Alternatives considered
 

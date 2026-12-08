@@ -9,8 +9,8 @@
     "typecheck": "vue-tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@kinora/player": "*",
-    "@kinora/vue": "*",
+    "@kanoza/player": "*",
+    "@kanoza/vue": "*",
     "bootstrap": "^5.3.8",
     "vue": "^3.5.0"
   },

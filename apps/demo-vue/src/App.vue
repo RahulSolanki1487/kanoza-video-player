@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { KinoraPlayer, type PlaylistItem } from '@kinora/vue';
+import { KanozaPlayer, type PlaylistItem } from '@kanoza/vue';
 import { computed, ref } from 'vue';
 import { API_URL, FOLDER, liveItems, vodItems } from './demo-data';
 
@@ -19,7 +19,7 @@ const onError = (e: CustomEvent) => { last.value = `error: ${e.detail.code}`; };
 <template>
   <div class="container py-4" :data-bs-theme="theme === 'auto' ? undefined : theme">
     <div class="d-flex gap-3 align-items-center mb-3 flex-wrap">
-      <h1 class="h4 mb-0 me-auto">Kinora demo (Vue)</h1>
+      <h1 class="h4 mb-0 me-auto">Kanoza demo (Vue)</h1>
       <select v-model="mode" class="form-select form-select-sm w-auto" aria-label="Playlist source">
         <option value="static">Local array</option><option value="live">Live streams</option><option value="folder">Folder (API)</option>
       </select>
@@ -31,7 +31,7 @@ const onError = (e: CustomEvent) => { last.value = `error: ${e.detail.code}`; };
         <label class="form-check-label" for="thumbs">Thumbnails</label>
       </div>
     </div>
-    <KinoraPlayer
+    <KanozaPlayer
       :key="mode"
       v-model:page="page"
       v-bind="mode === 'folder' ? { folder: FOLDER, providerUrl: API_URL } : { items }"

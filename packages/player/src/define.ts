@@ -1,2 +1,2 @@
-// Importing this file registers <kinora-player> (browser only).
-import './kinora-player.js';
+// Importing this file registers <kanoza-player> (browser only).
+import './kanoza-player.js';

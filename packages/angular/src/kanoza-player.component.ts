@@ -4,23 +4,23 @@ import {
   Output, PLATFORM_ID, SimpleChanges, AfterViewInit, inject,
 } from '@angular/core';
 import type {
-  AbrOptions, KinoraPlayer, PlaylistItem, PlaylistProvider, QualityLevel, ThemeMode, VideoSource,
-} from '@kinora/player';
-// Registers <kinora-player>; the bundler must keep this side-effect import.
-import '@kinora/player/define';
+  AbrOptions, KanozaPlayer, PlaylistItem, PlaylistProvider, QualityLevel, ThemeMode, VideoSource,
+} from '@kanoza/player';
+// Registers <kanoza-player>; the bundler must keep this side-effect import.
+import '@kanoza/player/define';
 
 /** Element event name → the Output that re-emits it. */
-const EVENT_MAP: Record<string, keyof KinoraPlayerComponent> = {
-  'kinora-ready': 'kinoraReady',
-  'kinora-play': 'kinoraPlay',
-  'kinora-pause': 'kinoraPause',
-  'kinora-ended': 'kinoraEnded',
-  'kinora-source-change': 'kinoraSourceChange',
-  'kinora-select': 'kinoraSelect',
-  'kinora-page-change': 'kinoraPageChange',
-  'kinora-levels': 'kinoraLevels',
-  'kinora-quality-change': 'kinoraQualityChange',
-  'kinora-error': 'kinoraError',
+const EVENT_MAP: Record<string, keyof KanozaPlayerComponent> = {
+  'kanoza-ready': 'kanozaReady',
+  'kanoza-play': 'kanozaPlay',
+  'kanoza-pause': 'kanozaPause',
+  'kanoza-ended': 'kanozaEnded',
+  'kanoza-source-change': 'kanozaSourceChange',
+  'kanoza-select': 'kanozaSelect',
+  'kanoza-page-change': 'kanozaPageChange',
+  'kanoza-levels': 'kanozaLevels',
+  'kanoza-quality-change': 'kanozaQualityChange',
+  'kanoza-error': 'kanozaError',
 };
 
 const PROPS = [
@@ -29,18 +29,18 @@ const PROPS = [
 ] as const;
 
 /**
- * Standalone wrapper for `<kinora-player>`. The element is created and driven outside Angular's zone, so
+ * Standalone wrapper for `<kanoza-player>`. The element is created and driven outside Angular's zone, so
  * playback and engine work never trigger change detection; only events you subscribe to re-enter the zone.
  * Use `[(page)]` for two-way paging.
  */
 @Component({
-  selector: 'kinora-video',
+  selector: 'kanoza-video',
   standalone: true,
   template: '',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [':host { display: block; }'],
 })
-export class KinoraPlayerComponent implements AfterViewInit, OnChanges, OnDestroy {
+export class KanozaPlayerComponent implements AfterViewInit, OnChanges, OnDestroy {
   @Input() src?: string;
   @Input() source?: VideoSource;
   @Input() items?: PlaylistItem[];
@@ -62,36 +62,36 @@ export class KinoraPlayerComponent implements AfterViewInit, OnChanges, OnDestro
   /** Current playlist page; pair with `(pageChange)` for `[(page)]`. */
   @Input() page?: number;
 
-  @Output() readonly kinoraReady = new EventEmitter<CustomEvent>();
-  @Output() readonly kinoraPlay = new EventEmitter<CustomEvent>();
-  @Output() readonly kinoraPause = new EventEmitter<CustomEvent>();
-  @Output() readonly kinoraEnded = new EventEmitter<CustomEvent>();
-  @Output() readonly kinoraSourceChange = new EventEmitter<CustomEvent>();
-  @Output() readonly kinoraSelect = new EventEmitter<CustomEvent>();
-  @Output() readonly kinoraPageChange = new EventEmitter<CustomEvent>();
-  @Output() readonly kinoraLevels = new EventEmitter<CustomEvent>();
-  @Output() readonly kinoraQualityChange = new EventEmitter<CustomEvent>();
-  @Output() readonly kinoraError = new EventEmitter<CustomEvent>();
+  @Output() readonly kanozaReady = new EventEmitter<CustomEvent>();
+  @Output() readonly kanozaPlay = new EventEmitter<CustomEvent>();
+  @Output() readonly kanozaPause = new EventEmitter<CustomEvent>();
+  @Output() readonly kanozaEnded = new EventEmitter<CustomEvent>();
+  @Output() readonly kanozaSourceChange = new EventEmitter<CustomEvent>();
+  @Output() readonly kanozaSelect = new EventEmitter<CustomEvent>();
+  @Output() readonly kanozaPageChange = new EventEmitter<CustomEvent>();
+  @Output() readonly kanozaLevels = new EventEmitter<CustomEvent>();
+  @Output() readonly kanozaQualityChange = new EventEmitter<CustomEvent>();
+  @Output() readonly kanozaError = new EventEmitter<CustomEvent>();
   /** Emits the new page number (the output half of `[(page)]`). */
   @Output() readonly pageChange = new EventEmitter<number>();
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly zone = inject(NgZone);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-  private element: KinoraPlayer | null = null;
+  private element: KanozaPlayer | null = null;
   private readonly cleanups: (() => void)[] = [];
 
   ngAfterViewInit(): void {
     if (!this.isBrowser) return; // SSR: the element registers and renders only in the browser
     this.zone.runOutsideAngular(() => {
-      const el = document.createElement('kinora-player') as KinoraPlayer;
+      const el = document.createElement('kanoza-player') as KanozaPlayer;
       this.element = el;
       this.apply(PROPS);
       for (const [name, output] of Object.entries(EVENT_MAP)) {
         const listener = (e: Event) => {
           this.zone.run(() => {
             (this[output] as EventEmitter<CustomEvent>).emit(e as CustomEvent);
-            if (name === 'kinora-page-change') this.pageChange.emit((e as CustomEvent<{ page: number }>).detail.page);
+            if (name === 'kanoza-page-change') this.pageChange.emit((e as CustomEvent<{ page: number }>).detail.page);
           });
         };
         el.addEventListener(name, listener);

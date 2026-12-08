@@ -1,7 +1,7 @@
 {
-  "name": "@kinora/vue",
+  "name": "@kanoza/vue",
   "version": "0.1.0",
-  "description": "Vue 3 wrapper for the Kinora video player.",
+  "description": "Vue 3 wrapper for the Kanoza video player.",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -21,7 +21,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@kinora/player": "^0.1.0"
+    "@kanoza/player": "^0.1.0"
   },
   "peerDependencies": {
     "vue": "^3.4.0"
