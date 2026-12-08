@@ -22,12 +22,16 @@ kanoza-player .kanoza-bigplay { width: 4.5rem; height: 4.5rem; border-radius: 50
 kanoza-player .kanoza-bigplay svg { width: 2rem; height: 2rem; }
 kanoza-player .kanoza-spinner { width: 3rem; height: 3rem; border: .3rem solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: kanoza-spin .8s linear infinite; }
 @keyframes kanoza-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { kanoza-player .kanoza-spinner { animation: none; } kanoza-player * { scroll-behavior: auto; transition-duration: .01ms !important; } }
 kanoza-player .kanoza-controls { background: var(--_surface); padding: .5rem .75rem .75rem; }
-kanoza-player .kanoza-seek { width: 100%; margin: 0 0 .5rem; accent-color: var(--_accent); background: transparent; }
+/* 24px tall hit area (WCAG 2.5.8) around the 6px track: the padding is outside the painted background. */
+kanoza-player .kanoza-seek { width: 100%; box-sizing: content-box; padding: .5625rem 0; margin: -.25rem 0 0; background-clip: content-box !important; accent-color: var(--_accent); background-color: transparent; }
 kanoza-player .kanoza-row { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
 kanoza-player .kanoza-spacer { flex: 1 1 auto; }
 kanoza-player .kanoza-btn { min-width: 2.25rem; height: 2.25rem; display: inline-flex; align-items: center; justify-content: center; padding: 0 .5rem; background: var(--_bg); color: var(--_text); border: 1px solid var(--_border); border-radius: var(--_radius); font: inherit; }
 kanoza-player .kanoza-btn:hover { background: var(--_surface); }
+kanoza-player .kanoza-root:focus-visible { outline: 2px solid var(--_accent); outline-offset: 2px; }
+kanoza-player .kanoza-menu button:focus-visible { outline: 2px solid var(--_accent); outline-offset: -2px; }
 kanoza-player .kanoza-btn:focus-visible, kanoza-player .kanoza-item:focus-visible { outline: 2px solid var(--_accent); outline-offset: 2px; }
 kanoza-player .kanoza-btn.is-accent { background: var(--_accent); border-color: var(--_accent); color: var(--_on-accent); }
 kanoza-player .kanoza-volume { width: 5rem; accent-color: var(--_accent); }
@@ -55,7 +59,7 @@ kanoza-player .kanoza-list { list-style: none; margin: 0; padding: 0; }
 kanoza-player .kanoza-item { display: flex; align-items: center; gap: .75rem; width: 100%; padding: .5rem 1rem; background: var(--_bg); color: var(--_text); border: 0; border-bottom: 1px solid var(--_border); text-align: left; font: inherit; min-height: 2.75rem; }
 kanoza-player .kanoza-item:hover { background: var(--_surface); }
 kanoza-player .kanoza-item.is-active { background: var(--_accent); color: var(--_on-accent); }
-kanoza-player .kanoza-item.is-active .kanoza-item-sub { color: inherit; opacity: .85; }
+kanoza-player .kanoza-item.is-active .kanoza-item-sub { color: inherit; }
 kanoza-player .kanoza-thumb { position: relative; flex: 0 0 4.5rem; aspect-ratio: 16 / 9; background: #343a40; border-radius: .25rem; overflow: hidden; }
 kanoza-player .kanoza-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 kanoza-player .kanoza-dur { font-variant-numeric: tabular-nums; font-size: .75rem; }
@@ -66,6 +70,7 @@ kanoza-player .kanoza-item-sub { color: var(--_muted); font-size: .8rem; }
 kanoza-player .kanoza-playlist-foot { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem 1rem; background: var(--_surface); flex-wrap: wrap; }
 kanoza-player .kanoza-empty { text-align: center; padding: 2.5rem 1rem; color: var(--_muted); }
 kanoza-player .kanoza-empty svg { width: 2.5rem; height: 2.5rem; }
+kanoza-player .kanoza-playlist .page-link { min-width: 1.75rem; min-height: 1.75rem; }
 kanoza-player .kanoza-page.is-active { background: var(--_accent); border-color: var(--_accent); color: var(--_on-accent); }
 @media (max-width: 575.98px) { kanoza-player .kanoza-controls .kanoza-row { flex-wrap: nowrap; gap: .35rem; } kanoza-player .kanoza-prev { display: none; } kanoza-player .kanoza-time { font-size: .8rem; } kanoza-player .kanoza-menu { max-width: calc(100vw - 3rem); } kanoza-player .kanoza-desktop-only { display: none; } kanoza-player .kanoza-mobile-only { display: block; } kanoza-player .kanoza-btn { min-width: 2.75rem; height: 2.75rem; } kanoza-player .kanoza-item { min-height: 2.75rem; } kanoza-player .kanoza-volume { display: none; } }
 `;

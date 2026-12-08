@@ -502,14 +502,14 @@ export class KanozaPlayer extends LitElement {
     return html`
       <div class="kanoza-controls">
         ${this.live ? nothing : html`<input class="kanoza-seek form-range" type="range" min="0" max=${Number.isFinite(this.duration) ? this.duration : 0} step="0.1"
-          .value=${String(this.time)} style=${seekStyle} aria-label="Seek" ?disabled=${disabled}
+          .value=${String(this.time)} style=${seekStyle} aria-label="Seek" aria-valuetext=${`${formatTime(this.time)} of ${formatTime(this.duration)}`} ?disabled=${disabled}
           @input=${(e: Event) => { this.video.currentTime = Number((e.target as HTMLInputElement).value); }} />`}
         <div class="kanoza-row">
           ${hasList ? html`<button class="kanoza-btn kanoza-prev" aria-label="Previous video" @click=${() => this.previous()}>${icons.iconPrev}</button>` : nothing}
           <button class="kanoza-btn is-accent" aria-label=${this.playing ? 'Pause' : 'Play'} ?disabled=${disabled} @click=${this.togglePlay}>${this.playing ? icons.iconPause : icons.iconPlay}</button>
           ${hasList ? html`<button class="kanoza-btn" aria-label="Next video" @click=${() => this.next()}>${icons.iconNext}</button>` : nothing}
           <button class="kanoza-btn" aria-label=${this.isMuted || this.volume === 0 ? 'Unmute' : 'Mute'} @click=${() => { this.video.muted = !this.video.muted; }}>${this.isMuted || this.volume === 0 ? icons.iconMuted : icons.iconVolume}</button>
-          <input class="kanoza-volume" type="range" min="0" max="1" step="0.05" aria-label="Volume" .value=${String(this.isMuted ? 0 : this.volume)}
+          <input class="kanoza-volume" type="range" min="0" max="1" step="0.05" aria-label="Volume" aria-valuetext=${`${Math.round((this.isMuted ? 0 : this.volume) * 100)}%`} .value=${String(this.isMuted ? 0 : this.volume)}
             @input=${(e: Event) => { const v = Number((e.target as HTMLInputElement).value); this.video.volume = v; this.video.muted = v === 0; }} />
           ${this.live
             ? html`<span class="kanoza-live ${this.behindLive >= 2 ? 'is-behind' : ''}"><span aria-hidden="true">●</span> LIVE</span>
@@ -545,11 +545,11 @@ export class KanozaPlayer extends LitElement {
   /** One button that holds quality, speed and captions (phones). */
   private renderSettings(): TemplateResult {
     const open = this.menu === 'settings';
-    const group = (title: string, entries: { label: string; checked: boolean; run: () => void }[]) => html`<h6>${title}</h6>
-      ${entries.map((en) => html`<button role="menuitemradio" aria-checked=${en.checked} @click=${en.run}>${en.label}</button>`)}`;
+    const group = (title: string, entries: { label: string; checked: boolean; run: () => void }[]) => html`<div role="group" aria-label=${title}><h6 aria-hidden="true">${title}</h6>
+      ${entries.map((en) => html`<button role="menuitemradio" aria-checked=${en.checked} @click=${() => this.choose(en.run)}>${en.label}</button>`)}</div>`;
     return html`<button class="kanoza-btn" aria-label="Settings" aria-haspopup="menu" aria-expanded=${open}
-        @click=${(e: Event) => { e.stopPropagation(); this.menu = open ? null : 'settings'; }}>${icons.iconSettings}</button>
-      ${open ? html`<div class="kanoza-menu kanoza-settings" role="menu" @click=${(e: Event) => e.stopPropagation()}>
+        @click=${(e: Event) => { e.stopPropagation(); this.toggleMenu('settings'); }}>${icons.iconSettings}</button>
+      ${open ? html`<div class="kanoza-menu kanoza-settings" role="menu" @keydown=${this.onMenuKey} @click=${(e: Event) => e.stopPropagation()}>
         ${this.levels.length > 1 ? group('Quality', this.qualityEntries()) : nothing}
         ${group('Speed', this.speedEntries())}
         ${this.tracks.length ? group('Captions', this.captionEntries()) : nothing}
@@ -559,12 +559,39 @@ export class KanozaPlayer extends LitElement {
   private renderMenu(name: Exclude<MenuName, null>, buttonLabel: string, aria: string, entries: { label: string; checked: boolean; run: () => void }[]): TemplateResult {
     const open = this.menu === name;
     return html`<div class="kanoza-menu-wrap">
-      <button class="kanoza-btn" aria-label=${aria} aria-haspopup="menu" aria-expanded=${open} @click=${(e: Event) => { e.stopPropagation(); this.menu = open ? null : name; }}>${buttonLabel}</button>
-      ${open ? html`<ul class="kanoza-menu" role="menu">${entries.map((en) => html`<li role="none"><button role="menuitemradio" aria-checked=${en.checked} @click=${en.run}>${en.label}</button></li>`)}</ul>` : nothing}
+      <button class="kanoza-btn" aria-label=${`${buttonLabel} ${aria.toLowerCase()}`} aria-haspopup="menu" aria-expanded=${open} @click=${(e: Event) => { e.stopPropagation(); this.toggleMenu(name); }}>${buttonLabel}</button>
+      ${open ? html`<ul class="kanoza-menu" role="menu" @keydown=${this.onMenuKey}>${entries.map((en) => html`<li role="none"><button role="menuitemradio" aria-checked=${en.checked} @click=${() => this.choose(en.run)}>${en.label}</button></li>`)}</ul>` : nothing}
     </div>`;
   }
 
   private closeMenuOnOutside = (): void => { if (this.menu) this.menu = null; };
+
+  /** Opens or closes a menu. Opening moves focus to the checked entry, so keyboard users land inside it. */
+  private toggleMenu(name: Exclude<MenuName, null>): void {
+    const opening = this.menu !== name;
+    this.menu = opening ? name : null;
+    if (opening) void this.updateComplete.then(() => (this.querySelector('.kanoza-menu [aria-checked="true"]') as HTMLElement | null)?.focus());
+  }
+
+  /** Runs a menu choice, then puts focus back on the button that opened the menu. */
+  private choose(run: () => void): void {
+    const opener = this.querySelector('[aria-haspopup="menu"][aria-expanded="true"]') as HTMLElement | null;
+    run();
+    this.menu = null;
+    void this.updateComplete.then(() => opener?.focus());
+  }
+
+  /** Arrow keys, Home and End move between entries; Escape closes the menu and refocuses its button. */
+  private onMenuKey = (e: KeyboardEvent): void => {
+    const entries = [...(e.currentTarget as HTMLElement).querySelectorAll<HTMLElement>('[role="menuitemradio"]')];
+    const at = entries.indexOf(e.target as HTMLElement);
+    const move = (to: number): void => { e.preventDefault(); e.stopPropagation(); entries[(to + entries.length) % entries.length]?.focus(); };
+    if (e.key === 'ArrowDown') move(at + 1);
+    else if (e.key === 'ArrowUp') move(at - 1);
+    else if (e.key === 'Home') move(0);
+    else if (e.key === 'End') move(entries.length - 1);
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.choose(() => undefined); }
+  };
 
   private renderMeta(): TemplateResult | typeof nothing {
     const s = this.current;
