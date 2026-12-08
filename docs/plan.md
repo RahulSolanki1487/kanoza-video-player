@@ -29,7 +29,7 @@ The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 - [x] Name chosen (Kanoza); repo `kanoza-video-player`; Apache-2.0 license
 - [x] Screen designs approved and saved in `docs/design/` (desktop, mobile, live, website, states, theming)
 - [x] Monorepo with npm workspaces and shared TypeScript config
-- [ ] Move the CI workflow and PR template from `docs/setup/github/` into `.github/` (see the README there)
+- [x] CI workflow and PR template in `.github/` (CI is manual-only for now; see the comment in `ci.yml` to turn on push and PR runs)
 - [x] Decision records 0001–0004 in [`docs/adr/`](adr/README.md)
 - [ ] Push the branch and open the first PR
 - [ ] Create the free `@kanoza` organization on npm, to reserve the package names
@@ -122,7 +122,7 @@ The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 - [ ] `kanoza-stats` event with bandwidth, bitrate, buffer and dropped frames, for analytics
 - [ ] Docs site (GitHub Pages): getting started per framework, theming, backend setup, live demos
 - [ ] Release tooling: Changesets for versions and changelog; npm publish with provenance from GitHub Actions
-- [ ] Commit `package-lock.json`; CI switches to `npm ci`
+- [x] Commit `package-lock.json`; CI switches to `npm ci`
 - [ ] Publish `@kanoza/player`, `@kanoza/react`, `@kanoza/angular` and `@kanoza/vue` at 1.0.0
 
 **Exit criteria (gate)**
