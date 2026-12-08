@@ -77,7 +77,7 @@ The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 - [x] Pagination: Prev/Next using page tokens by default, numbered pages when the backend returns a total count
 - [x] Docker Compose dev stack with MinIO and sample videos, so the playlist works locally without a cloud account
 - [x] Setup guide: bucket CORS (`Range` header; expose `Content-Range`, `Accept-Ranges`), content types, `+faststart` for MP4s
-- [ ] Integration tests for each adapter (MinIO in CI; Azure and GCS through their local emulators, Azurite and fake-gcs-server)
+- [~] Integration tests for each adapter: Azure (Azurite) and GCS (fake-gcs-server) pass locally and have a manual CI job. S3 passes against MinIO locally, but the official MinIO image is no longer on Docker Hub or Quay, so it is not in CI or the compose file yet.
 
 **Exit criteria (gate)**
 

@@ -23,3 +23,20 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  # Adapter tests against storage emulators. Azurite starts inside the test;
+  # fake-gcs-server runs as a container. The S3 test (MinIO) is skipped until
+  # S3_TEST_ENDPOINT is set: MinIO no longer publishes images on Docker Hub or Quay.
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: docker run -d -p 4443:4443 fsouza/fake-gcs-server:latest -scheme http -port 4443 -public-host localhost:4443
+      - run: npm run test:integration
+        env:
+          GCS_TEST_ENDPOINT: http://127.0.0.1:4443
