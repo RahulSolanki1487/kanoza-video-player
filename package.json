@@ -5,7 +5,7 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/RahulSolanki1487/kinora-video-player.git"
+    "url": "https://github.com/RahulSolanki1487/kanoza-video-player.git"
   },
   "workspaces": [
     "packages/*",
