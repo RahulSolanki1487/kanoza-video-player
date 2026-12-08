@@ -1,7 +1,7 @@
 import { html, svg } from 'lit';
 
 const icon = (path: ReturnType<typeof svg>) =>
-  html`<svg class="kinora-icon" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">${path}</svg>`;
+  html`<svg class="kanoza-icon" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">${path}</svg>`;
 
 export const iconPlay = icon(svg`<path d="M11.596 8.697l-6.363 3.692A.5.5 0 0 1 4.5 11.96V4.04a.5.5 0 0 1 .733-.43l6.363 3.692a.5.5 0 0 1 0 .395z"/>`);
 export const iconPause = icon(svg`<path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"/>`);

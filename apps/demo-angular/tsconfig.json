@@ -8,7 +8,7 @@
     "moduleResolution": "bundler",
     "noEmit": false,
     "outDir": "./out-tsc",
-    "paths": { "@kinora/angular": ["../../packages/angular/dist"] }
+    "paths": { "@kanoza/angular": ["../../packages/angular/dist"] }
   },
   "angularCompilerOptions": { "strictTemplates": true }
 }

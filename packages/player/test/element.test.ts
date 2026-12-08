@@ -1,5 +1,5 @@
 import '../src/define.js';
-import type { KinoraPlayer } from '../src/kinora-player.js';
+import type { KanozaPlayer } from '../src/kanoza-player.js';
 import type { PlaylistItem } from '../src/types.js';
 
 const items: PlaylistItem[] = Array.from({ length: 24 }, (_, i) => ({
@@ -8,8 +8,8 @@ const items: PlaylistItem[] = Array.from({ length: 24 }, (_, i) => ({
   ...(i === 7 ? { src: 'rtmp://h/live/cam' } : {}),
 }));
 
-async function mount(props: Partial<KinoraPlayer> = {}): Promise<KinoraPlayer> {
-  const el = document.createElement('kinora-player') as KinoraPlayer;
+async function mount(props: Partial<KanozaPlayer> = {}): Promise<KanozaPlayer> {
+  const el = document.createElement('kanoza-player') as KanozaPlayer;
   Object.assign(el, props);
   document.body.append(el);
   await el.updateComplete;
@@ -19,7 +19,7 @@ async function mount(props: Partial<KinoraPlayer> = {}): Promise<KinoraPlayer> {
 }
 afterEach(() => { document.body.innerHTML = ''; });
 
-describe('<kinora-player>', () => {
+describe('<kanoza-player>', () => {
   it('renders in light DOM with no shadow root', async () => {
     const el = await mount({ items });
     expect(el.shadowRoot).toBeNull();
@@ -28,7 +28,7 @@ describe('<kinora-player>', () => {
 
   it('shows 10 items, a count and numbered pages', async () => {
     const el = await mount({ items });
-    expect(el.querySelectorAll('.kinora-item')).toHaveLength(10);
+    expect(el.querySelectorAll('.kanoza-item')).toHaveLength(10);
     expect(el.textContent).toContain('24 videos');
     expect(el.textContent).toContain('1–10 of 24');
     expect(el.querySelectorAll('.pagination .page-item')).toHaveLength(5);
@@ -38,7 +38,7 @@ describe('<kinora-player>', () => {
     const el = await mount({ items });
     await el.goToPage(3);
     await el.updateComplete;
-    expect(el.querySelectorAll('.kinora-item')).toHaveLength(4);
+    expect(el.querySelectorAll('.kanoza-item')).toHaveLength(4);
   });
 
   it('shows the Needs conversion badge', async () => {
@@ -48,8 +48,8 @@ describe('<kinora-player>', () => {
 
   it('hide-thumbnails removes thumbs', async () => {
     const el = await mount({ items, hideThumbnails: true });
-    expect(el.querySelector('.kinora-thumb')).toBeNull();
-    expect(el.querySelector('.kinora-item .kinora-dur')).not.toBeNull();
+    expect(el.querySelector('.kanoza-thumb')).toBeNull();
+    expect(el.querySelector('.kanoza-item .kanoza-dur')).not.toBeNull();
   });
 
   it('search filters the list', async () => {
@@ -59,13 +59,13 @@ describe('<kinora-player>', () => {
     input.dispatchEvent(new Event('input'));
     await new Promise((r) => setTimeout(r, 0));
     await el.updateComplete;
-    expect(el.querySelectorAll('.kinora-item').length).toBe(6); // 2, 20-24
+    expect(el.querySelectorAll('.kanoza-item').length).toBe(6); // 2, 20-24
   });
 
-  it('shows the RTMP message and fires kinora-error', async () => {
+  it('shows the RTMP message and fires kanoza-error', async () => {
     const el = await mount({ items });
     const errors: string[] = [];
-    el.addEventListener('kinora-error', (e) => errors.push((e as CustomEvent).detail.code));
+    el.addEventListener('kanoza-error', (e) => errors.push((e as CustomEvent).detail.code));
     el.selectIndex(7);
     await new Promise((r) => setTimeout(r, 0));
     await el.updateComplete;
@@ -99,7 +99,7 @@ describe('<kinora-player>', () => {
   });
 });
 
-describe('<kinora-player> folder playlist', () => {
+describe('<kanoza-player> folder playlist', () => {
   const apiItems = (from: number, n: number) => Array.from({ length: n }, (_, i) => ({ id: `f/v${from + i}.mp4`, title: `Video ${from + i}`, src: `https://x/v${from + i}.mp4`, format: 'MP4', playable: true, expiresAt: null }));
   const stubFetch = () => {
     const calls: string[] = [];
@@ -117,13 +117,13 @@ describe('<kinora-player> folder playlist', () => {
   it('loads a folder through the backend and pages with Prev/Next when there is no total', async () => {
     stubFetch();
     const el = await mount({ folder: 'f/' });
-    expect(el.querySelectorAll('.kinora-item')).toHaveLength(10);
+    expect(el.querySelectorAll('.kanoza-item')).toHaveLength(10);
     expect(el.textContent).toContain('Page 1');
     expect(el.querySelector('[aria-label="Page 1"]')).toBeNull();
     el.querySelector<HTMLButtonElement>('[aria-label="Next page"]')!.click();
     await new Promise((r) => setTimeout(r, 0));
     await el.updateComplete;
-    expect(el.querySelectorAll('.kinora-item')).toHaveLength(4);
+    expect(el.querySelectorAll('.kanoza-item')).toHaveLength(4);
     expect(el.querySelector('[aria-label="Next page"]')!.closest('li')!.classList.contains('disabled')).toBe(true);
   });
 
@@ -163,8 +163,8 @@ describe('<kinora-player> folder playlist', () => {
     Object.defineProperty(el.querySelector('video')!, 'currentTime', { value: 362, writable: true });
     await new Promise((r) => setTimeout(r, 300));
     await el.updateComplete;
-    expect(el.querySelector('.kinora-overlay')?.textContent).toContain('Refreshing access');
-    expect(el.querySelector('.kinora-overlay')?.textContent).toContain('Resumes at 6:02');
+    expect(el.querySelector('.kanoza-overlay')?.textContent).toContain('Refreshing access');
+    expect(el.querySelector('.kanoza-overlay')?.textContent).toContain('Resumes at 6:02');
     release();
     vi.restoreAllMocks();
   });

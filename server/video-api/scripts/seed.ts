@@ -1,6 +1,6 @@
 /**
  * Fills the local dev stack with 24 sample videos so the playlist works without a cloud account.
- * Usage: `npm run seed -w @kinora/video-api` (after `docker compose up -d`).
+ * Usage: `npm run seed -w @kanoza/video-api` (after `docker compose up -d`).
  * Set SEED_TARGETS=azure,s3 to choose targets (default: both). SAMPLE_VIDEO_URL overrides the source clip.
  */
 import { PutObjectCommand, CreateBucketCommand, S3Client } from '@aws-sdk/client-s3';

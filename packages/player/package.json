@@ -1,13 +1,13 @@
 {
-  "name": "@kinora/player",
+  "name": "@kanoza/player",
   "version": "0.1.0",
-  "description": "Kinora adaptive video player web component (<kinora-player>).",
+  "description": "Kanoza adaptive video player web component (<kanoza-player>).",
   "license": "Apache-2.0",
   "type": "module",
   "sideEffects": [
-    "./src/kinora-player.ts",
+    "./src/kanoza-player.ts",
     "./src/define.ts",
-    "./dist/kinora-player.js",
+    "./dist/kanoza-player.js",
     "./dist/define.js"
   ],
   "main": "./dist/index.js",

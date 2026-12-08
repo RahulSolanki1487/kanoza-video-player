@@ -1,12 +1,12 @@
 # Storage and backend setup
 
-Kinora's folder playlist needs the reference backend, `server/video-api`. The browser never talks to storage APIs; it calls `GET /api/videos` and plays the URLs that come back.
+Kanoza's folder playlist needs the reference backend, `server/video-api`. The browser never talks to storage APIs; it calls `GET /api/videos` and plays the URLs that come back.
 
 ## 1. Run the backend
 
 ```
 cp server/video-api/.env.example server/video-api/.env   # edit, then export the variables
-npm run build -w @kinora/video-api && npm run start -w @kinora/video-api
+npm run build -w @kanoza/video-api && npm run start -w @kanoza/video-api
 ```
 
 All configuration is through environment variables (see [`.env.example`](../../server/video-api/.env.example)). The same build runs against Azure, S3 or GCS; only `STORAGE_PROVIDER` and that cloud's variables change.
@@ -20,13 +20,13 @@ All configuration is through environment variables (see [`.env.example`](../../s
 | `PUBLIC_BASE_URL` | CDN or custom domain in front of the bucket |
 | `CORS_ORIGINS` | Allowed site origins for the API (default `*`) |
 
-Point the player at it: `<kinora-player folder="projects/onboarding/" provider-url="https://api.example.com/api/videos">`.
+Point the player at it: `<kanoza-player folder="projects/onboarding/" provider-url="https://api.example.com/api/videos">`.
 
 ## 2. Try it locally without a cloud account
 
 ```
 docker compose up -d                      # MinIO, Azurite, fake-gcs-server
-npm run seed -w @kinora/video-api         # 24 sample videos in Azurite and MinIO
+npm run seed -w @kanoza/video-api         # 24 sample videos in Azurite and MinIO
 ```
 
 Then run the backend with the Azurite or MinIO variables from `.env.example` and `npm run dev` for the React demo (`?mode=folder`).
