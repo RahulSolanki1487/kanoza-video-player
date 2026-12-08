@@ -29,7 +29,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "size": "node scripts/check-size.mjs"
   },
   "dependencies": {
     "lit": "^3.3.0"
@@ -47,6 +48,7 @@
     }
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "hls.js": "~1.7.4",
     "jsdom": "^26.1.0",
     "vitest": "^3.2.4",
