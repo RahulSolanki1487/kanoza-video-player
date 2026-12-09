@@ -60,4 +60,40 @@ player.requestHeaders = (url) => ({ Authorization: `Bearer ${getToken()}` });
 
 ## 6. Paging
 
-Cloud listings page by cursor and return no total, so the playlist shows **Prev / Next**. Numbered pages and an exact count need a backend that returns `totalCount` (an optional index, Phase 4).
+Cloud listings page by cursor and return no total, so by default the playlist shows **Prev / Next**. For a folder with hundreds or thousands of videos you can turn on the **folder index**: the backend keeps a list of each folder's video files in SQLite, returns `totalCount`, and the player shows numbered pages (1, 2, … 10) that jump straight to any page, with exact counts and search totals.
+
+### Turn on the folder index
+
+1. Set `INDEX_PATH` to a file (for example `./data/index.db`; `:memory:` gives a throwaway index). This needs **Node 22.13 or newer**, because the index uses Node's built-in `node:sqlite`.
+2. Set `INDEX_EVENTS_TOKEN` to a long random secret. It protects the two index endpoints below; without it they are not served.
+3. Build the index for a folder once:
+
+   ```sh
+   curl -X POST -H "Authorization: Bearer $INDEX_EVENTS_TOKEN" "http://localhost:3000/api/index/rebuild?folder=projects/onboarding/"
+   # {"folder":"projects/onboarding/","files":2431}
+   ```
+
+   You can skip this step: the first time someone opens a folder that has no index, the backend answers with the cursor listing (Prev / Next) and scans the folder in the background. The next request is served from the index. If the scan fails (for example storage is down) it is logged and retried at most once a minute, and listing keeps working.
+
+### Keep it up to date
+
+Without events the index goes stale when files are added or deleted. Point your cloud's storage notifications at `POST /api/index/events`; each event adds or removes one file, and replaying an event does no harm.
+
+| Cloud | How to send events | Body the endpoint reads |
+| --- | --- | --- |
+| Azure Blob | Event Grid subscription for `BlobCreated` and `BlobDeleted`, webhook endpoint `https://<host>/api/index/events?token=<secret>` (Event Grid cannot set headers, so the secret goes in the URL). The validation handshake is answered automatically. | Event Grid events |
+| Google Cloud Storage | Bucket notification to a Pub/Sub topic (`OBJECT_FINALIZE`, `OBJECT_DELETE`) with a push subscription to the endpoint. | Pub/Sub push message |
+| MinIO and other S3-compatible stores | Bucket webhook notification for `s3:ObjectCreated:*` and `s3:ObjectRemoved:*`. | S3 event JSON |
+| AWS S3 | S3 cannot call a web address itself: send the event to EventBridge (an API destination) or a small Lambda that posts it here. | S3 event JSON, or the simple shape below |
+| Anything else | Post `{ "events": [{ "type": "created" \| "removed", "key": "projects/a.mp4", "size": 123 }] }`. | The simple shape |
+
+Send the secret as `Authorization: Bearer <secret>`, or as `?token=<secret>` when the sender cannot set headers (the URL can end up in logs, so use a secret meant only for this). Only video files are indexed: events for posters, manifests and segments are ignored.
+
+Events can be lost (a failed delivery, a restore from backup). As a safety net, run the rebuild call from a scheduled job, for example nightly. A rebuild replaces the folder's index in one transaction, so readers never see a half-built list.
+
+### Good to know
+
+- **One process owns the index file.** Run a single API instance against it. For several instances behind a load balancer, implement `FolderIndexReader` and `FolderIndexWriter` (`server/video-api/src/folder-index/folder-index.ts`) on Redis or a database server and register it in `compose.ts`; nothing else changes.
+- **Order is by key**, the same order storage lists in, so a page never repeats or skips a file.
+- **Storage cursors and index cursors differ.** With an index, `page` decides where the page starts. A cursor from before the index existed is ignored; a cursor issued by the index is only valid while the index exists.
+- The index stores file names and sizes only: no URLs. Signed links are still created fresh for every page.

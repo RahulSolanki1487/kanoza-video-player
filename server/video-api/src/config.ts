@@ -11,6 +11,10 @@ export interface AppConfig {
   maxPageSize: number;
   corsOrigins: string[] | true;
   storageProvider: string;
+  /** SQLite file for the folder index (`:memory:` for a throwaway one). Empty turns the index off. */
+  indexPath: string;
+  /** Secret for the index endpoints (storage events, rebuild). Empty leaves those endpoints off. */
+  indexToken: string;
 }
 
 type Env = Record<string, string | undefined>;
@@ -35,6 +39,8 @@ export function loadConfig(env: Env): AppConfig {
     maxPageSize: positiveInt(env.MAX_PAGE_SIZE, 50, 'MAX_PAGE_SIZE'),
     corsOrigins: !origins || origins === '*' ? true : origins.split(',').map((o) => o.trim()).filter(Boolean),
     storageProvider: (env.STORAGE_PROVIDER ?? '').toLowerCase(),
+    indexPath: env.INDEX_PATH ?? '',
+    indexToken: env.INDEX_EVENTS_TOKEN ?? '',
   };
 }
 

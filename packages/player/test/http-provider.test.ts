@@ -111,3 +111,45 @@ describe('ExpiryScheduler', () => {
     s.schedule(1000 + 120_000, a); s.cancel(); expect(t.pending).toHaveLength(0);
   });
 });
+
+describe('HttpProvider with a counted listing (backend has a folder index)', () => {
+  function countedFetch(total: number) {
+    const calls: URL[] = [];
+    const fn = (async (input: RequestInfo | URL) => {
+      const url = new URL(String(input), 'http://x');
+      calls.push(url);
+      const size = Number(url.searchParams.get('pageSize'));
+      const page = Number(url.searchParams.get('page'));
+      const start = (page - 1) * size;
+      const ids = Array.from({ length: Math.max(0, Math.min(size, total - start)) }, (_, i) => start + i + 1);
+      return new Response(JSON.stringify({ items: ids.map(apiItem), page, pageSize: size, nextCursor: start + size < total ? `ix${start + size}` : null, totalCount: total }), { status: 200 });
+    }) as typeof fetch;
+    return { fn, calls };
+  }
+
+  it('jumps straight to any page by number once it knows the total', async () => {
+    const { fn, calls } = countedFetch(95);
+    const p = new HttpProvider({ folder: 'f/', fetch: fn });
+    const first = await p.list({ page: 1, pageSize: 10 });
+    expect(first.totalCount).toBe(95);
+    const jump = await p.list({ page: 7, pageSize: 10 });
+    expect(jump.page).toBe(7);
+    expect(jump.items[0]!.id).toBe('f/v61.mp4');
+    expect(calls.at(-1)!.searchParams.get('page')).toBe('7');
+    expect(calls.at(-1)!.searchParams.get('cursor')).toBeNull();
+  });
+
+  it('keeps a requested page inside the known page count', async () => {
+    const { fn } = countedFetch(95);
+    const p = new HttpProvider({ folder: 'f/', fetch: fn });
+    await p.list({ page: 1, pageSize: 10 });
+    expect((await p.list({ page: 50, pageSize: 10 })).page).toBe(10);
+  });
+
+  it('forgets the total when the search or page size changes', async () => {
+    const { fn } = countedFetch(95);
+    const p = new HttpProvider({ folder: 'f/', fetch: fn });
+    await p.list({ page: 1, pageSize: 10 });
+    expect((await p.list({ page: 3, pageSize: 25 })).page).toBe(1); // new page size: starts over
+  });
+});

@@ -198,7 +198,9 @@ In the core this is a `PlaylistProvider` interface: `HttpProvider` (the contract
 | Azure Blob Storage | List Blobs | `maxresults=10` | `marker` / `NextMarker` | `prefix` + `delimiter=/` |
 | Google Cloud Storage | `objects.list` | `maxResults=10` | `pageToken` / `nextPageToken` | `prefix` + `delimiter=/` |
 
-Storage APIs can't filter by extension, so the backend keeps fetching until it has 10 videos or the listing ends. All three clouds page by cursor and return no total: the player shows Prev/Next by default and numbered pages when the backend provides `totalCount` (from an optional index, Phase 4).
+Storage APIs can't filter by extension, so the backend keeps fetching until it has 10 videos or the listing ends. All three clouds page by cursor and return no total: the player shows Prev/Next by default and numbered pages when the backend provides `totalCount` (from the optional folder index below).
+
+**Folder index (optional).** With `INDEX_PATH` set, the backend keeps each folder's video files in SQLite (`node:sqlite`) behind two small interfaces, `FolderIndexReader` and `FolderIndexWriter`. A scanned folder is served from the index: the response has `totalCount`, `page` picks the page (any page, not only the next), and `nextCursor` is an index cursor. A folder that has not been scanned yet falls back to the cursor listing while a scan runs in the background. The index stays current through `POST /api/index/events` (S3/MinIO, Azure Event Grid, Google Pub/Sub or a plain `{ events }` body; one parser per format, registered in `folder-index/events.ts`) and `POST /api/index/rebuild?folder=`; both need `INDEX_EVENTS_TOKEN`. See [ADR 0005](adr/0005-folder-index-sqlite.md) and the [setup guide](setup/storage.md#6-paging).
 
 **Signed URLs:** S3 presigned (SigV4), Azure user-delegation SAS, GCS V4 signed. Signing the `.m3u8` doesn't sign its segments: use CDN signed cookies/tokens on a path prefix, a manifest-rewriting proxy, or `requestHeaders` to add a token to every request.
 

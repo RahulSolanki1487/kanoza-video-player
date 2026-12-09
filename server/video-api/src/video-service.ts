@@ -1,4 +1,4 @@
-import type { FolderLister } from './folder-lister.js';
+import type { FolderListing } from './folder-lister.js';
 import type { StorageLister, UrlResolver, VideoItem, VideoPage } from './types.js';
 import {
   extensionOf, hlsMasterFor, isImageFile, isPlayable, itemType, posterFor, titleOf,
@@ -15,17 +15,17 @@ export interface ListVideosQuery {
 /** Turns storage entries into playlist items: prefers an HLS rendition, finds posters, resolves URLs. */
 export class VideoService {
   constructor(
-    private readonly folders: FolderLister,
+    private readonly folders: FolderListing,
     private readonly storage: StorageLister,
     private readonly urls: UrlResolver,
   ) {}
 
   async list(query: ListVideosQuery): Promise<VideoPage> {
-    const { entries, nextCursor } = await this.folders.list({
-      prefix: query.folder, pageSize: query.pageSize, cursor: query.cursor, search: query.q,
+    const { entries, nextCursor, totalCount } = await this.folders.list({
+      prefix: query.folder, pageSize: query.pageSize, page: query.page, cursor: query.cursor, search: query.q,
     });
     const items = await Promise.all(entries.map((e) => this.toItem(e.key)));
-    return { items, page: query.page, pageSize: query.pageSize, nextCursor };
+    return { items, page: query.page, pageSize: query.pageSize, nextCursor, ...(totalCount === undefined ? {} : { totalCount }) };
   }
 
   /** One item by key, with a freshly resolved URL (used to refresh expiring signed links). */

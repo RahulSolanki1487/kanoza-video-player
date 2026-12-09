@@ -20,28 +20,38 @@ interface ApiPage {
 }
 
 /**
- * Reads pages from the backend contract (`GET /api/videos`). Storage paging is by cursor, so the
- * cursor for each visited page is remembered; you can go back, or forward one page at a time.
+ * Reads pages from the backend contract (`GET /api/videos`). Without a folder index the backend pages
+ * by cursor, so the cursor for each visited page is remembered; you can go back, or forward one page
+ * at a time. When the backend has an index it also returns `totalCount`, and then any page can be
+ * requested directly by number.
  */
 export class HttpProvider implements PlaylistProvider {
   private cursors = new Map<number, string>();
   private cursorKey = '';
+  /** Total from the last response, when the backend can count (it has a folder index). */
+  private knownTotal: number | undefined;
 
   constructor(private readonly opts: HttpProviderOptions) {}
 
   async list({ page, pageSize, search }: PlaylistQuery): Promise<PlaylistPage> {
     const key = `${pageSize}|${search ?? ''}`;
-    if (key !== this.cursorKey) { this.cursors.clear(); this.cursorKey = key; }
-    // Can only reach a page whose cursor we have seen.
+    if (key !== this.cursorKey) { this.cursors.clear(); this.knownTotal = undefined; this.cursorKey = key; }
     let target = Math.max(1, Math.floor(page));
-    while (target > 1 && !this.cursors.has(target)) target--;
+    if (this.knownTotal !== undefined) {
+      // Counted listing: any page can be asked for by number.
+      target = Math.min(target, Math.max(1, Math.ceil(this.knownTotal / pageSize)));
+    } else {
+      // Cursor listing: can only reach a page whose cursor we have seen.
+      while (target > 1 && !this.cursors.has(target)) target--;
+    }
 
     const params = new URLSearchParams({ folder: this.opts.folder, page: String(target), pageSize: String(pageSize) });
-    const cursor = this.cursors.get(target);
+    const cursor = this.knownTotal === undefined ? this.cursors.get(target) : undefined;
     if (cursor) params.set('cursor', cursor);
     if (search) params.set('q', search);
 
     const data = await this.get<ApiPage>(`${this.base()}?${params}`);
+    this.knownTotal = data.totalCount;
     if (data.nextCursor) this.cursors.set(target + 1, data.nextCursor);
     else this.cursors.delete(target + 1);
     return {

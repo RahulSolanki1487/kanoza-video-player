@@ -5,6 +5,7 @@ import { AdapterRegistry } from '../src/adapter-registry.js';
 import { createAzureAdapter } from '../src/adapters/azure-blob.js';
 import { createServer } from '../src/compose.js';
 import { loadConfig } from '../src/config.js';
+import { expectNumberedPaging } from './index-scenario.js';
 
 // Azurite's well-known development account.
 const CONNECTION = 'DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10555/devstoreaccount1;';
@@ -94,6 +95,10 @@ describe('Azure Blob adapter (Azurite)', () => {
     const res = await app.inject({ method: 'GET', url: '/api/videos/item?id=projects/onboarding/02.mp4' });
     expect(res.statusCode).toBe(200);
     expect((await fetch(res.json().src)).status).toBe(200);
+  });
+
+  it('folder index: numbered pages over real blobs, kept current by a storage event', async () => {
+    await expectNumberedPaging(env, registry(), 'projects/onboarding', 25);
   });
 
   it('empty folder returns no items', async () => {

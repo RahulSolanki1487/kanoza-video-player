@@ -3,6 +3,7 @@ import { AdapterRegistry } from '../src/adapter-registry.js';
 import { createS3Adapter } from '../src/adapters/s3.js';
 import { createServer } from '../src/compose.js';
 import { loadConfig } from '../src/config.js';
+import { expectNumberedPaging } from './index-scenario.js';
 
 // Needs an S3 emulator: `docker compose up -d s3`, then S3_TEST_ENDPOINT=http://127.0.0.1:9000 npm run test:integration
 const endpoint = process.env.S3_TEST_ENDPOINT;
@@ -29,6 +30,10 @@ describe.skipIf(!endpoint)('S3 adapter (SeaweedFS)', () => {
       cursor = body.nextCursor;
     }
     expect(sizes).toEqual([10, 10, 4]);
+  });
+
+  it('folder index: numbered pages over real objects, kept current by a storage event', async () => {
+    await expectNumberedPaging(env, registry(), 'projects/onboarding', 24);
   });
 
   it('signed links play with Range; the bare URL is refused', async () => {
