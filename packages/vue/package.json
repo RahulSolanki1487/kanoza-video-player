@@ -3,6 +3,26 @@
   "version": "0.1.0",
   "description": "Vue 3 wrapper for the Kanoza video player.",
   "license": "Apache-2.0",
+  "keywords": [
+    "video",
+    "player",
+    "vue",
+    "hls",
+    "dash"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RahulSolanki1487/kanoza-video-player.git",
+    "directory": "packages/vue"
+  },
+  "homepage": "https://github.com/RahulSolanki1487/kanoza-video-player#readme",
+  "bugs": {
+    "url": "https://github.com/RahulSolanki1487/kanoza-video-player/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
