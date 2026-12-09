@@ -4,6 +4,9 @@
   "private": true,
   "description": "Reference backend: lists a storage folder as pages of videos, with public or signed URLs.",
   "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.13"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "scripts": {

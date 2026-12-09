@@ -5,6 +5,8 @@ import { baseName, isVideoFile, titleOf } from './video-files.js';
 export interface FolderQuery {
   prefix: string;
   pageSize: number;
+  /** 1-based page number. Only a counted (indexed) listing can jump to it; cursor paging ignores it. */
+  page?: number;
   cursor?: string;
   search?: string;
 }
@@ -12,6 +14,13 @@ export interface FolderQuery {
 export interface FolderPage {
   entries: StorageEntry[];
   nextCursor: string | null;
+  /** Number of matching files in the whole folder. Set only when the listing is counted (indexed). */
+  totalCount?: number;
+}
+
+/** Lists one page of a folder's video files. */
+export interface FolderListing {
+  list(query: FolderQuery): Promise<FolderPage>;
 }
 
 export class InvalidCursorError extends Error {}
@@ -23,7 +32,7 @@ const MAX_RAW_PAGES = 20;
  * Storage APIs can't filter by extension, so this keeps fetching raw pages until it has `pageSize`
  * video files or the listing ends. Resume points are encoded as opaque cursors.
  */
-export class FolderLister {
+export class FolderLister implements FolderListing {
   constructor(private readonly storage: StorageLister) {}
 
   async list({ prefix, pageSize, cursor, search }: FolderQuery): Promise<FolderPage> {

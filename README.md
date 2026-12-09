@@ -58,7 +58,7 @@ import { KanozaPlayerComponent } from '@kanoza/angular';
 
 In Vue add `isCustomElement: (tag) => tag === 'kanoza-player'` to the template compiler options if you use the element directly. Live streams: set `live: true` and, for a live list, `status: 'live' | 'reconnecting' | 'ended'` on items. DASH (`.mpd`) loads Shaka only when one plays. Captions: add `tracks: [{ src, label, lang }]` to an item.
 
-Folder playlists: run the reference backend and set `folder="projects/onboarding/"` and `provider-url` (see [storage and backend setup](docs/setup/storage.md)). The quality menu appears only for adaptive sources (HLS with several levels); plain MP4 files play without it.
+Folder playlists: run the reference backend and set `folder="projects/onboarding/"` and `provider-url` (see [storage and backend setup](docs/setup/storage.md)). The quality menu appears only for adaptive sources (HLS with several levels); plain MP4 files play without it. For big folders, turn on the optional folder index in the backend to get exact counts and numbered pages that jump to any page ([setup, section 6](docs/setup/storage.md#6-paging)).
 
 ## Bundlers and server-side rendering
 

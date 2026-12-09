@@ -3,6 +3,7 @@ import { AdapterRegistry } from '../src/adapter-registry.js';
 import { createGcsAdapter } from '../src/adapters/gcs.js';
 import { createServer } from '../src/compose.js';
 import { loadConfig } from '../src/config.js';
+import { expectNumberedPaging } from './index-scenario.js';
 
 // Needs fake-gcs-server: `docker compose up -d fake-gcs`, then GCS_TEST_ENDPOINT=http://127.0.0.1:4443 npm run test:integration
 const endpoint = process.env.GCS_TEST_ENDPOINT;
@@ -28,5 +29,9 @@ describe.skipIf(!endpoint)('GCS adapter (fake-gcs-server)', () => {
       cursor = body.nextCursor;
     }
     expect(sizes).toEqual([10, 10, 4]);
+  });
+
+  it('folder index: numbered pages over real objects, kept current by a storage event', async () => {
+    await expectNumberedPaging(env, new AdapterRegistry().register('gcs', createGcsAdapter), 'projects/onboarding', 24);
   });
 });
