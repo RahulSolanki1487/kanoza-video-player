@@ -3,6 +3,26 @@
   "version": "0.1.0",
   "description": "Angular wrapper for the Kanoza video player (standalone component).",
   "license": "Apache-2.0",
+  "keywords": [
+    "video",
+    "player",
+    "angular",
+    "hls",
+    "dash"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RahulSolanki1487/kanoza-video-player.git",
+    "directory": "packages/angular"
+  },
+  "homepage": "https://github.com/RahulSolanki1487/kanoza-video-player#readme",
+  "bugs": {
+    "url": "https://github.com/RahulSolanki1487/kanoza-video-player/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "build": "ng-packagr -p ng-package.json -c tsconfig.lib.prod.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -27,5 +47,21 @@
     "@angular/platform-server": "^21.2.0",
     "vitest": "^3.2.4",
     "jsdom": "^26.1.0"
-  }
+  },
+  "type": "module",
+  "module": "./dist/fesm2022/kanoza-angular.mjs",
+  "typings": "./dist/types/kanoza-angular.d.ts",
+  "exports": {
+    "./package.json": {
+      "default": "./package.json"
+    },
+    ".": {
+      "types": "./dist/types/kanoza-angular.d.ts",
+      "default": "./dist/fesm2022/kanoza-angular.mjs"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ]
 }

@@ -3,6 +3,28 @@
   "version": "0.1.0",
   "description": "Kanoza adaptive video player web component (<kanoza-player>).",
   "license": "Apache-2.0",
+  "keywords": [
+    "video",
+    "player",
+    "web-component",
+    "hls",
+    "dash",
+    "playlist",
+    "lit"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RahulSolanki1487/kanoza-video-player.git",
+    "directory": "packages/player"
+  },
+  "homepage": "https://github.com/RahulSolanki1487/kanoza-video-player#readme",
+  "bugs": {
+    "url": "https://github.com/RahulSolanki1487/kanoza-video-player/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "type": "module",
   "sideEffects": [
     "./src/kanoza-player.ts",
