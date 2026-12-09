@@ -27,9 +27,9 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: npm ci --no-audit --no-fund
       # Nothing is published unless these pass.
+      - run: npm run build
       - run: npm run typecheck
       - run: npm test
-      - run: npm run build
       - run: npm run size
       - uses: changesets/action@v1
         with:
