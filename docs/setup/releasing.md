@@ -45,6 +45,8 @@ Each tarball should contain only `dist/`, `README.md`, `LICENSE` and `package.js
 
 ## If a publish fails
 
+- *The run says success but `npm view` returns 404*: npm may be holding the version as a **staged release** (the package page says the version is a placeholder awaiting a staged release). Open the package on npmjs.com as an organization owner and approve it. This happened with 1.0.0. Do not re-run *Release* meanwhile.
+
 - *403 or "not allowed to publish"*: the token's scope or the organization role is missing; recreate the token (step 3).
 - *"provenance" or "repository" errors*: the repository is private, or `repository.url` in a package no longer matches this repository. Fix and run *Release* again; versions already on npm are skipped.
 - A version published by mistake can be deprecated (`npm deprecate`) but not reused; publish a new patch instead.

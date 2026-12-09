@@ -32,7 +32,7 @@ The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 - [x] CI workflow and PR template in `.github/` (CI is manual-only for now; see the comment in `ci.yml` to turn on push and PR runs)
 - [x] Decision records 0001–0004 in [`docs/adr/`](adr/README.md)
 - [ ] Push the branch and open the first PR
-- [ ] Create the free `@kanoza` organization on npm, to reserve the package names
+- [x] Create the free `@kanoza` organization on npm, to reserve the package names
 
 ## Phase 1 — Core player (week 1–2)
 
@@ -121,9 +121,9 @@ The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 - [x] Numbered paging for large folders: an optional index (SQLite through `node:sqlite`, behind `FolderIndexReader` and `FolderIndexWriter`) kept up to date by storage events (S3/MinIO webhook, Azure Event Grid, Google Pub/Sub push, or a plain `{ events }` body) and a rebuild endpoint ([ADR 0005](adr/0005-folder-index-sqlite.md)). Tested against Azurite, SeaweedFS and fake-gcs-server, and in the three browsers. Not tested: real cloud event delivery (S3, Event Grid, Pub/Sub); the parsers are checked against the documented payload shapes. Redis is not built.
 - [x] `kanoza-stats` event with bandwidth, bitrate, buffer and dropped frames, for analytics: every `stats-interval` ms (default 5000; 0 is off) while playing, plus a final sample on pause; `getStats()` on demand; exposed in the React (`onStats`), Vue (`@stats`) and Angular (`(kanozaStats)`) wrappers. Checked in Chromium, Firefox and WebKit on a plain file. Not checked against live HLS and DASH streams in a browser (needs H.264; see the e2e gap above): the engine hooks use hls.js `bandwidthEstimate` and Shaka `getStats().estimatedBandwidth`, which the type checker confirms exist.
 - [ ] Docs site (GitHub Pages): getting started per framework, theming, backend setup, live demos
-- [x] Release tooling: Changesets for versions and changelog (the four libraries versioned together), publishable manifests (metadata, LICENSE and README per package, Angular published from its package folder), and a manual Release workflow that opens the version pull request and publishes with npm provenance ([releasing.md](setup/releasing.md)). Verified locally: tarball contents, a Node import of the packed Angular package, and a trial 0.1.0 to 1.0.0 version bump (ranges and lockfile). Not verified: the workflow itself and a real publish: they need the `NPM_TOKEN` secret and a public repository, and have never run.
+- [x] Release tooling: Changesets for versions and changelog (the four libraries versioned together), publishable manifests (metadata, LICENSE and README per package, Angular published from its package folder), and a manual Release workflow that opens the version pull request and publishes with npm provenance ([releasing.md](setup/releasing.md)). Verified locally: tarball contents, a Node import of the packed Angular package, and a trial 0.1.0 to 1.0.0 version bump (ranges and lockfile). The workflow has since run for real: it opened the version pull request and published all four packages at 1.0.0 with provenance.
 - [x] Commit `package-lock.json`; CI switches to `npm ci`
-- [ ] Publish `@kanoza/player`, `@kanoza/react`, `@kanoza/angular` and `@kanoza/vue` at 1.0.0
+- [x] Publish `@kanoza/player`, `@kanoza/react`, `@kanoza/angular` and `@kanoza/vue` at 1.0.0 (published through the Release workflow on 2026-12-09, with provenance attestations; npm held the first publish as a staged release until it was approved on npmjs.com)
 
 **Exit criteria (gate)**
 
