@@ -6,7 +6,7 @@ const tick = () => new Promise((r) => setTimeout(r, 10));
 const mountPlayer = (props: Record<string, unknown>) => mount(KanozaPlayer, { props, attachTo: document.body });
 afterEach(() => { document.body.innerHTML = ''; });
 
-describe('@kanoza/vue', () => {
+describe('@kanoza/vue-video-player', () => {
   it('renders the registered element and passes props as properties', async () => {
     const w = mountPlayer({ items, heading: 'My videos', theme: 'dark', hideThumbnails: true });
     const el = w.element as HTMLElement & Record<string, unknown>;

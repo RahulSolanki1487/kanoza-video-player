@@ -4,7 +4,7 @@ const items = Array.from({ length: 24 }, (_, i) => ({ id: `v${i + 1}`, title: `V
 const tick = () => new Promise((r) => setTimeout(r, 10));
 const mountPlayer = (props) => mount(KanozaPlayer, { props, attachTo: document.body });
 afterEach(() => { document.body.innerHTML = ''; });
-describe('@kanoza/vue', () => {
+describe('@kanoza/vue-video-player', () => {
     it('renders the registered element and passes props as properties', async () => {
         const w = mountPlayer({ items, heading: 'My videos', theme: 'dark', hideThumbnails: true });
         const el = w.element;

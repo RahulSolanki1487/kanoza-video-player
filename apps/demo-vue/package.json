@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@kanoza/player": "*",
-    "@kanoza/vue": "*",
+    "@kanoza/vue-video-player": "*",
     "bootstrap": "^5.3.8",
     "vue": "^3.5.0"
   },

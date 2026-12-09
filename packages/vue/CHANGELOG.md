@@ -1,4 +1,4 @@
-# @kanoza/vue
+# @kanoza/vue-video-player
 
 ## 1.0.0
 

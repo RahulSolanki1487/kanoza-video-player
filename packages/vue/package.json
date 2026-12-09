@@ -1,5 +1,5 @@
 {
-  "name": "@kanoza/vue",
+  "name": "@kanoza/vue-video-player",
   "version": "1.0.0",
   "description": "Vue 3 wrapper for the Kanoza video player.",
   "license": "Apache-2.0",

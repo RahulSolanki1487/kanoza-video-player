@@ -9,7 +9,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@kanoza/react": "*",
+    "@kanoza/react-video-player": "*",
     "@kanoza/player": "*",
     "bootstrap": "^5.3.8",
     "react": "^19.0.0",

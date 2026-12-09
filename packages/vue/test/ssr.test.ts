@@ -2,7 +2,7 @@
 import { createSSRApp } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 
-describe('@kanoza/vue SSR', () => {
+describe('@kanoza/vue-video-player SSR', () => {
   it('imports and renders on the server without touching browser globals', async () => {
     expect(typeof document).toBe('undefined');
     const { KanozaPlayer } = await import('../src/index.js');

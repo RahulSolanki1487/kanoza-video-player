@@ -106,9 +106,9 @@ The playlist controller fetches pages from your backend. The player controller h
 | Package | Contents | Depends on |
 | --- | --- | --- |
 | `@kanoza/player` | Lit element, engines, providers, styles, TypeScript types | lit, hls.js (lazy-loaded); Shaka in Phase 3 |
-| `@kanoza/react` | `createComponent` wrapper | `@kanoza/player`, `@lit/react` |
-| `@kanoza/angular` | Standalone component (Phase 3) | `@kanoza/player` |
-| `@kanoza/vue` | `defineComponent` wrapper (Phase 3) | `@kanoza/player` |
+| `@kanoza/react-video-player` | `createComponent` wrapper | `@kanoza/player`, `@lit/react` |
+| `@kanoza/angular-video-player` | Standalone component (Phase 3) | `@kanoza/player` |
+| `@kanoza/vue-video-player` | `defineComponent` wrapper (Phase 3) | `@kanoza/player` |
 | `apps/demo-*` | One demo app per framework | wrappers |
 | `server/video-api` | Reference listing + signing service (Phase 2) | cloud SDKs |
 

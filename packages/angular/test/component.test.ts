@@ -16,7 +16,7 @@ function create(inputs: Record<string, unknown>) {
 const player = (f: ReturnType<typeof create>) => f.nativeElement.querySelector('kanoza-player') as HTMLElement & Record<string, unknown>;
 afterEach(() => { TestBed.resetTestingModule(); document.body.innerHTML = ''; });
 
-describe('@kanoza/angular', () => {
+describe('@kanoza/angular-video-player', () => {
   it('creates <kanoza-player> in the browser and passes inputs as properties', async () => {
     const f = create({ items, heading: 'My videos', theme: 'dark', hideThumbnails: true });
     const el = player(f);
