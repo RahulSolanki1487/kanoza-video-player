@@ -1,4 +1,4 @@
-# @kanoza/react
+# @kanoza/react-video-player
 
 ## 1.0.0
 

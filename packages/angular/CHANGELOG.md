@@ -1,4 +1,4 @@
-# @kanoza/angular
+# @kanoza/angular-video-player
 
 ## 1.0.0
 

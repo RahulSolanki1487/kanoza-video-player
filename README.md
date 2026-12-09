@@ -2,7 +2,7 @@
 
 An adaptive video player as a web component, with a folder playlist that reads straight from your cloud storage. One core works in plain HTML, React, Vue and Angular. It uses your site's Bootstrap 5 theme and is easy to rebrand.
 
-> **Status: 1.0.0 is on npm** ([player](https://www.npmjs.com/package/@kanoza/player), [react](https://www.npmjs.com/package/@kanoza/react), [vue](https://www.npmjs.com/package/@kanoza/vue), [angular](https://www.npmjs.com/package/@kanoza/angular)), published with provenance. Not yet done: the docs site and a pass on real devices. See the [delivery plan](docs/plan.md).
+> **Status: 1.0.0 is on npm** ([player](https://www.npmjs.com/package/@kanoza/player), [react](https://www.npmjs.com/package/@kanoza/react-video-player), [vue](https://www.npmjs.com/package/@kanoza/vue-video-player), [angular](https://www.npmjs.com/package/@kanoza/angular-video-player)), published with provenance. Not yet done: the docs site and a pass on real devices. See the [delivery plan](docs/plan.md).
 
 ![Kanoza desktop design (mockup)](docs/design/images/main.png)
 
@@ -32,7 +32,7 @@ An adaptive video player as a web component, with a folder playlist that reads s
 
 ```sh
 npm install @kanoza/player            # the <kanoza-player> web component
-npm install @kanoza/react             # or @kanoza/vue, or @kanoza/angular (each includes the player)
+npm install @kanoza/react-video-player             # or @kanoza/vue-video-player, or @kanoza/angular-video-player (each includes the player)
 
 # only for the formats you play (loaded on demand, never for plain MP4/WebM):
 npm install hls.js@~1.7.4 shaka-player@~5.3.0
@@ -61,7 +61,7 @@ A single video: `<kanoza-player src="https://example.com/video.m3u8"></kanoza-pl
 
 ```tsx
 // React (also fine in the Next.js App Router: the wrapper is marked 'use client')
-import { Player } from '@kanoza/react';
+import { Player } from '@kanoza/react-video-player';
 
 <Player items={items} theme="auto" hideThumbnails autoplayNext />;
 ```
@@ -69,7 +69,7 @@ import { Player } from '@kanoza/react';
 ```vue
 <script setup>
 import { ref } from 'vue';
-import { KanozaPlayer } from '@kanoza/vue';
+import { KanozaPlayer } from '@kanoza/vue-video-player';
 const page = ref(1);
 </script>
 <template><KanozaPlayer :items="items" v-model:page="page" theme="auto" @select="onSelect" /></template>
@@ -77,7 +77,7 @@ const page = ref(1);
 
 ```ts
 // Angular (standalone component; the element runs outside Angular's zone)
-import { KanozaPlayerComponent } from '@kanoza/angular';
+import { KanozaPlayerComponent } from '@kanoza/angular-video-player';
 // template: <kanoza-video [items]="items" [(page)]="page" theme="auto" (kanozaSelect)="onSelect($event)" />
 ```
 
@@ -148,9 +148,9 @@ npm run changeset          # describe a user-visible change for the changelog
 ```
 docs/            plan, architecture, ADRs, setup guides, approved designs
 packages/player  @kanoza/player: the <kanoza-player> web component
-packages/react   @kanoza/react: React wrapper
-packages/vue     @kanoza/vue: Vue 3 wrapper
-packages/angular @kanoza/angular: Angular standalone component
+packages/react   @kanoza/react-video-player: React wrapper
+packages/vue     @kanoza/vue-video-player: Vue 3 wrapper
+packages/angular @kanoza/angular-video-player: Angular standalone component
 server/video-api @kanoza/video-api: reference backend (folder listing, signed URLs, optional index)
 apps/            demo apps (React, Vue, Angular)
 e2e/             Playwright end-to-end and accessibility tests

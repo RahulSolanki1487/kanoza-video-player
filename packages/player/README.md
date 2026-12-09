@@ -20,7 +20,7 @@ npm install hls.js@~1.7.4 shaka-player@~5.3.0
 <kanoza-player heading="My videos" theme="auto"></kanoza-player>
 ```
 
-Framework wrappers: [`@kanoza/react`](https://www.npmjs.com/package/@kanoza/react), [`@kanoza/vue`](https://www.npmjs.com/package/@kanoza/vue), [`@kanoza/angular`](https://www.npmjs.com/package/@kanoza/angular). All four packages are versioned together.
+Framework wrappers: [`@kanoza/react-video-player`](https://www.npmjs.com/package/@kanoza/react-video-player), [`@kanoza/vue-video-player`](https://www.npmjs.com/package/@kanoza/vue-video-player), [`@kanoza/angular-video-player`](https://www.npmjs.com/package/@kanoza/angular-video-player). All four packages are versioned together.
 
 Full guide, theming, the folder-playlist backend and the `kanoza-stats` analytics event: <https://github.com/RahulSolanki1487/kanoza-video-player#readme>
 

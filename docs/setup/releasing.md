@@ -1,6 +1,6 @@
 # Releasing to npm
 
-Four packages are published together, always with the same version: `@kanoza/player`, `@kanoza/react`, `@kanoza/vue` and `@kanoza/angular`. Versions and changelogs are managed with [Changesets](https://github.com/changesets/changesets). Publishing runs in GitHub Actions with npm **provenance**, so each version on npm carries a signed statement of which repository, commit and workflow built it.
+Four packages are published together, always with the same version: `@kanoza/player`, `@kanoza/react-video-player`, `@kanoza/vue-video-player` and `@kanoza/angular-video-player`. Versions and changelogs are managed with [Changesets](https://github.com/changesets/changesets). Publishing runs in GitHub Actions with npm **provenance**, so each version on npm carries a signed statement of which repository, commit and workflow built it.
 
 The demo apps, the e2e tests and the reference backend are private and are never published or versioned.
 

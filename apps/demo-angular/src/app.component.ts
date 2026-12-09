@@ -1,5 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
-import { KanozaPlayerComponent, type PlaylistItem } from '@kanoza/angular';
+import { KanozaPlayerComponent, type PlaylistItem } from '@kanoza/angular-video-player';
 import { API_URL, FOLDER, liveItems, vodItems } from './demo-data';
 
 type Mode = 'static' | 'live' | 'folder';

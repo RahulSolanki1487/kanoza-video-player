@@ -1,4 +1,4 @@
-import { Player, type PlaylistItem } from '@kanoza/react';
+import { Player, type PlaylistItem } from '@kanoza/react-video-player';
 import { useState } from 'react';
 import { API_URL, FOLDER, liveItems, vodItems } from './demo-data';
 

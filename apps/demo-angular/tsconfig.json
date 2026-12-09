@@ -8,7 +8,7 @@
     "moduleResolution": "bundler",
     "noEmit": false,
     "outDir": "./out-tsc",
-    "paths": { "@kanoza/angular": ["../../packages/angular/dist"] }
+    "paths": { "@kanoza/angular-video-player": ["../../packages/angular/dist"] }
   },
   "angularCompilerOptions": { "strictTemplates": true }
 }

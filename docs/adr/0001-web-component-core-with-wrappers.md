@@ -8,7 +8,7 @@ Kanoza must work in Angular, React and Vue apps, and also in plain HTML pages. W
 
 ## Decision
 
-All player logic lives in one custom element, `<kanoza-player>`, built with Lit (BSD-3-Clause). `@kanoza/react`, `@kanoza/angular` and `@kanoza/vue` are thin wrappers (under ~100 lines each) that map props and events and add TypeScript types. React uses `@lit/react` `createComponent`, which also covers React 18.
+All player logic lives in one custom element, `<kanoza-player>`, built with Lit (BSD-3-Clause). `@kanoza/react-video-player`, `@kanoza/angular-video-player` and `@kanoza/vue-video-player` are thin wrappers (under ~100 lines each) that map props and events and add TypeScript types. React uses `@lit/react` `createComponent`, which also covers React 18.
 
 ## Alternatives considered
 

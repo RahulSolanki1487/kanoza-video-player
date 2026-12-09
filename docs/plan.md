@@ -50,7 +50,7 @@ The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 - [x] Keyboard shortcuts: Space/K, ←/→, ↑/↓, M, F, N/P
 - [x] Unit tests for source detection, engine choice, formatting, theme contrast and the playlist sources
 - [x] `npm install`, type-check and build pass on your machine
-- [x] `@kanoza/react` wrapper with typed props and events
+- [x] `@kanoza/react-video-player` wrapper with typed props and events
 - [x] React demo app with sample HLS, MP4, an RTMP link (to show the message) and a playlist
 - [x] README with quick start and theming guide
 
@@ -92,14 +92,14 @@ The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 **Deliverables**
 
 - [x] DASH engine on Shaka Player 5.3.x, loaded only when a `.mpd` plays; same quality menu and events as HLS
-- [x] `@kanoza/angular`: standalone component, `@Input`/`@Output`, engine work running outside Angular's change detection
-- [x] `@kanoza/vue`: Vue 3 wrapper with `v-model:page`, typed events
+- [x] `@kanoza/angular-video-player`: standalone component, `@Input`/`@Output`, engine work running outside Angular's change detection
+- [x] `@kanoza/vue-video-player`: Vue 3 wrapper with `v-model:page`, typed events
 - [x] One demo app each for Angular and Vue, matching the React demo
 - [x] Captions: WebVTT tracks from the source and from HLS manifests, a CC menu to pick a language (HLS-manifest subtitles checked in Chrome, Edge and Firefox against Apple's advanced example)
 - [x] Live polish: reconnecting state, "stream ended" state, and a list of live, reconnecting and ended streams in the demo (from the live design)
 - [x] Mobile settings button that combines quality, speed and captions, as in the mobile design
 - [x] Picture-in-picture button where the browser supports it
-- [x] Server-side rendering check: the element registers only in the browser. Verified with plain Node import, Vue server renderer, Angular SSR in plain Node, and real Next.js 15 (App Router) and Nuxt 3 apps installed from packed tarballs: both build and serve the page with HTTP 200. Found and fixed: `@kanoza/react` needed `'use client'`; hls.js and shaka-player must be installed for bundlers to resolve (README). Not checked: hydration in a real browser (Phase 4 end-to-end tests).
+- [x] Server-side rendering check: the element registers only in the browser. Verified with plain Node import, Vue server renderer, Angular SSR in plain Node, and real Next.js 15 (App Router) and Nuxt 3 apps installed from packed tarballs: both build and serve the page with HTTP 200. Found and fixed: `@kanoza/react-video-player` needed `'use client'`; hls.js and shaka-player must be installed for bundlers to resolve (README). Not checked: hydration in a real browser (Phase 4 end-to-end tests).
 
 **Exit criteria (gate)**
 
@@ -123,7 +123,7 @@ The research, design and repo setup are finished, on branch `feat/phase-1-core`.
 - [ ] Docs site (GitHub Pages): getting started per framework, theming, backend setup, live demos
 - [x] Release tooling: Changesets for versions and changelog (the four libraries versioned together), publishable manifests (metadata, LICENSE and README per package, Angular published from its package folder), and a manual Release workflow that opens the version pull request and publishes with npm provenance ([releasing.md](setup/releasing.md)). Verified locally: tarball contents, a Node import of the packed Angular package, and a trial 0.1.0 to 1.0.0 version bump (ranges and lockfile). The workflow has since run for real: it opened the version pull request and published all four packages at 1.0.0 with provenance.
 - [x] Commit `package-lock.json`; CI switches to `npm ci`
-- [x] Publish `@kanoza/player`, `@kanoza/react`, `@kanoza/angular` and `@kanoza/vue` at 1.0.0 (published through the Release workflow on 2026-12-09, with provenance attestations; npm held the first publish as a staged release until it was approved on npmjs.com)
+- [x] Publish `@kanoza/player`, `@kanoza/react-video-player`, `@kanoza/angular-video-player` and `@kanoza/vue-video-player` at 1.0.0. The Release workflow first published `@kanoza/react`, `vue` and `angular` (2026-12-09, with provenance; npm held the first publish as a staged release until approved on npmjs.com). Those were renamed to `<framework>-video-player` and the first three unpublished within npm's 72-hour window.
 
 **Exit criteria (gate)**
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { KanozaPlayer, type PlaylistItem } from '@kanoza/vue';
+import { KanozaPlayer, type PlaylistItem } from '@kanoza/vue-video-player';
 import { computed, ref } from 'vue';
 import { API_URL, FOLDER, liveItems, vodItems } from './demo-data';
 

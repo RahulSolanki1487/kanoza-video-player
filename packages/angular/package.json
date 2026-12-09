@@ -1,5 +1,5 @@
 {
-  "name": "@kanoza/angular",
+  "name": "@kanoza/angular-video-player",
   "version": "1.0.0",
   "description": "Angular wrapper for the Kanoza video player (standalone component).",
   "license": "Apache-2.0",
@@ -49,15 +49,15 @@
     "jsdom": "^26.1.0"
   },
   "type": "module",
-  "module": "./dist/fesm2022/kanoza-angular.mjs",
-  "typings": "./dist/types/kanoza-angular.d.ts",
+  "module": "./dist/fesm2022/kanoza-angular-video-player.mjs",
+  "typings": "./dist/types/kanoza-angular-video-player.d.ts",
   "exports": {
     "./package.json": {
       "default": "./package.json"
     },
     ".": {
-      "types": "./dist/types/kanoza-angular.d.ts",
-      "default": "./dist/fesm2022/kanoza-angular.mjs"
+      "types": "./dist/types/kanoza-angular-video-player.d.ts",
+      "default": "./dist/fesm2022/kanoza-angular-video-player.mjs"
     }
   },
   "sideEffects": false,

@@ -5,7 +5,7 @@ import { Component, provideZonelessChangeDetection } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideServerRendering, renderApplication } from '@angular/platform-server';
 import assert from 'node:assert/strict';
-import { KanozaPlayerComponent } from '../dist/fesm2022/kanoza-angular.mjs';
+import { KanozaPlayerComponent } from '../dist/fesm2022/kanoza-angular-video-player.mjs';
 
 assert.equal(typeof globalThis.document, 'undefined', 'test must start with no document');
 
