@@ -2,7 +2,7 @@
 
 An adaptive video player as a web component, with a folder playlist that reads straight from your cloud storage. One core works in plain HTML, React, Vue and Angular. It uses your site's Bootstrap 5 theme and is easy to rebrand.
 
-> **Status: pre-release.** Feature-complete for v1 and tested, but not published to npm yet; the install commands below work once `1.0.0` is out. Progress and what is left: the [delivery plan](docs/plan.md).
+> **Status: 1.0.0 is on npm** ([player](https://www.npmjs.com/package/@kanoza/player), [react](https://www.npmjs.com/package/@kanoza/react), [vue](https://www.npmjs.com/package/@kanoza/vue), [angular](https://www.npmjs.com/package/@kanoza/angular)), published with provenance. Not yet done: the docs site and a pass on real devices. See the [delivery plan](docs/plan.md).
 
 ![Kanoza desktop design (mockup)](docs/design/images/main.png)
 
@@ -162,7 +162,7 @@ Issues and pull requests are welcome. Work on a branch (`feature/<name>` or `fix
 
 ## Roadmap
 
-v1 is feature-complete; what remains before `1.0.0` is the docs site, a reference FFmpeg transcode job, a pass on real devices, and the first npm publish. After 1.0: RTMP live through a media server (MediaMTX), a WebRTC engine for sub-second latency, and optional DRM. Details and status: [delivery plan](docs/plan.md).
+`1.0.0` is out; still to do is the docs site, a reference FFmpeg transcode job, and a pass on real devices. After 1.0: RTMP live through a media server (MediaMTX), a WebRTC engine for sub-second latency, and optional DRM. Details and status: [delivery plan](docs/plan.md).
 
 ## Docs
 
